@@ -125,7 +125,7 @@ def offer(rel, current, pages):
             '  <div class="copy">\n'
             '    <span class="kicker">Keep it going</span>\n'
             '    <h2>A reflection is the start. The plan is what keeps you aligned.</h2>\n'
-            '    <p>The Alignment Plan takes what you have just worked out and turns it into one focus for the year '
+            '    <p>The Alignment Plan takes what you have just worked out and turns it into one main goal '
             'and a step for every month. A tap every Friday and ten minutes on the first of the month keep you on it.</p>\n'
             '    <div class="actions"><a class="btn btn-primary" href="{rel}#ask">Join the waiting list</a>'
             '<a class="btn btn-ghost" href="{rel}#how">How it works</a></div>\n'
@@ -139,23 +139,43 @@ def faq_html(faq):
         "    <details><summary>{q}</summary><p>{a}</p></details>".format(q=esc(q), a=esc(a)) for q, a in faq) + "\n  </div>"
 
 
+def rate_field(key, scale, labelled_by, extra=False):
+    """A 0 to 10 slider with a label at each end. Unset until the visitor moves it."""
+    return ('<div class="rate unset"><input type="range" data-q="{k}"{x} aria-labelledby="{lb}" min="{lo}" max="{hi}" step="1" value="{mid}">'
+            '<output>Not scored</output>'
+            '<div class="ends"><span>{lo} · {low}</span><span>{hi} · {high}</span></div></div>').format(
+                k=key, x=" data-extra" if extra else "", lb=labelled_by, lo=scale["min"], hi=scale["max"],
+                mid=(scale["min"] + scale["max"]) // 2, low=esc(scale["low"]), high=esc(scale["high"]))
+
+
 def questions_html(parts):
+    """Each part is a numbered list of questions. A part with a "scale" is scored on a slider instead of written,
+    and may end with a "closing" question that sits outside the numbering (so the count stays at 45)."""
     out, n = [], 0
-    for part in parts:
+    for i, part in enumerate(parts):
         items = []
+        scale = part.get("scale")
         for q, why in part["questions"]:
             n += 1
-            items.append(
-                '    <li><h3 id="q{n}">{q}</h3><p class="why">{why}</p>'
-                '<textarea data-q="q{n}" aria-labelledby="q{n}" rows="3" placeholder="Write your answer"></textarea></li>'.format(
-                    n=n, q=esc(q), why=esc(why)))
+            if scale:
+                field = rate_field("q{}".format(n), scale, "q{}".format(n))
+            else:
+                field = ('<textarea data-q="q{n}" aria-labelledby="q{n}" rows="3" placeholder="Write your answer"></textarea>').format(n=n)
+            items.append('    <li{c}><h3 id="q{n}">{q}</h3><p class="why">{why}</p>{f}</li>'.format(
+                c=' class="scored"' if scale else "", n=n, q=esc(q), why=esc(why), f=field))
         start = n - len(part["questions"])
+        closing = ""
+        if part.get("closing"):
+            q, why = part["closing"]
+            closing = ('  <div class="q-closing"><h3 id="q-overall">{q}</h3><p class="why">{why}</p>{f}</div>\n').format(
+                q=esc(q), why=esc(why), f=rate_field("overall", scale, "q-overall", extra=True))
         out.append(
             '<section class="part gutter" id="{id}"><div class="wrap">\n'
             '  <div style="display:grid; gap:8px;"><span class="kicker {cls}">{kicker}</span><h2>{title}</h2><p class="intro">{intro}</p></div>\n'
-            '  <ol class="qs" style="--start:{start};">\n{items}\n  </ol>\n'
-            '</div></section>'.format(id=part["id"], cls=part["class"], kicker=esc(part["kicker"]), title=esc(part["title"]),
-                                      intro=esc(part["intro"]), start=start, items="\n".join(items)))
+            '  <ol class="qs" style="--start:{start};">\n{items}\n  </ol>\n{closing}'
+            '</div></section>'.format(id=part["id"], cls=part.get("class") or "k{}".format(i % 3 + 1), kicker=esc(part["kicker"]),
+                                      title=esc(part["title"]), intro=esc(part["intro"]), start=start, items="\n".join(items),
+                                      closing=closing))
     return "\n\n".join(out), n
 
 

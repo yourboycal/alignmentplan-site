@@ -388,3 +388,23 @@ ol.pills { list-style: none; margin: 0; padding: 0; }
   .badge { border: 0; background: none; padding: 0; text-align: center; text-wrap: balance; display: block; }
   .badge i { display: inline-block; margin-right: 8px; vertical-align: 1px; }
 }
+
+/* ---- Method v1 (24 Nov 2026): six-part reflection, seven areas, research block ---- */
+.tabs.six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2px; }
+.matters { display: grid; border-top: 1px solid var(--line); }
+.matters p { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+.matters i { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); }
+.msg .q .opts { margin-top: 4px; }
+.research { padding-block: 72px; border-top: 1px solid var(--line); }
+.research .wrap { display: grid; gap: 28px; }
+.proofs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
+.proofs li { display: grid; gap: 6px; align-content: start; padding: 20px 0; }
+.proofs b { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; }
+.proofs span { color: var(--ink-2); font-size: 15px; }
+.research .more { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+@media (max-width: 900px) {
+  .research { padding-block: 52px; }
+  .research .wrap { max-width: 640px; }
+  .proofs { grid-template-columns: 1fr; }
+  .proofs li { border-bottom: 1px solid var(--line); padding: 16px 0; }
+}

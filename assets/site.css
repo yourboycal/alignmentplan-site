@@ -462,3 +462,32 @@ ol.prompts li.answered::before { color: var(--s3-ink); }
 
 /* The serif italic accent inside any headline */
 h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.1em; letter-spacing: -0.01em; }
+
+/* Scored questions: a 0 to 10 slider with a label at each end */
+.rate { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
+.rate input[type="range"] { width: 100%; margin: 0; height: 30px; accent-color: var(--s3); }
+.rate output { font-family: var(--serif); font-size: 28px; line-height: 1; min-width: 2ch; text-align: right; }
+.rate.unset output { font-family: var(--body); font-size: 13px; color: var(--ink-2); }
+.rate.unset input[type="range"] { opacity: 0.55; }
+.rate .ends { grid-column: 1; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-2); }
+.q-closing { background: var(--s3-tint); border-radius: 14px; padding: 18px; display: grid; gap: 8px; }
+.q-closing h3 { font-family: var(--body); font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.q-closing .why { font-size: 14px; color: var(--ink-2); }
+@media print {
+  .rate input[type="range"], .rate .ends { display: none; }
+  .rate output::after { content: " out of 10"; font-family: var(--body); font-size: 10pt; }
+  .rate.unset output { font-size: 0; }
+  .rate.unset output::after { content: "Score, 0 to 10: ________"; font-size: 10pt; }
+  .q-closing { background: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+
+/* The research page: one block per part of the method, with a strength label */
+.prose ul.evidence { list-style: none; padding: 0; gap: 14px; }
+ul.evidence li { background: var(--paper-2); border-radius: 14px; padding: 18px; display: grid; gap: 8px; }
+ul.evidence h3 { margin: 0; font-family: var(--body); font-size: 18px; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+ul.evidence p { font-size: 16px; }
+.strength span { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--ink-2); }
+.strength.s-strong span { background: var(--s3-tint); color: var(--s3-ink); border-color: transparent; }
+.strength.s-mod span { background: var(--s1-tint); color: var(--s1-ink); border-color: transparent; }
+.prose ol.sources { font-size: 15px; gap: 6px; }
+ol.sources a { overflow-wrap: anywhere; }

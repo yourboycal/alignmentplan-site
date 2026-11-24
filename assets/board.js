@@ -1,5 +1,8 @@
 /* The Alignment Plan: vision board maker.
    Eight squares around a centre square. Each takes a few words, a photo, or both.
+   The centre square holds the year and your main goal. A box under the board holds what might
+   get in the way and one if-then plan. The box saves with the board and prints under it, but it is
+   left out of the picture you save.
    Words are kept in this browser with localStorage. Photos are shrunk on the device and kept there too.
    Nothing is uploaded. The board is drawn on a canvas so the picture you save is the picture you see. */
 (function () {
@@ -20,7 +23,11 @@
   var toast = document.getElementById("toast");
   var list = document.getElementById("tiles");
   var titleIn = document.getElementById("b-title");
-  var wordIn = document.getElementById("b-word");
+  var goalIn = document.getElementById("b-goal") || document.getElementById("b-word");
+  var wayBox = document.getElementById("way-box");
+  // The box under the board: [the input, the name it is saved under].
+  var WAY = [["b-way", "way"], ["b-if", "ifWhen"], ["b-then", "ifThen"]].map(function (p) { return { el: document.getElementById(p[0]), key: p[1] }; })
+    .filter(function (f) { return f.el; });
   var shapeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-shape]"));
   var imgs = [null, null, null, null, null, null, null, null];
   var mode = null; // null, "export" or "blank"
@@ -32,12 +39,16 @@
       var w = JSON.parse(window.localStorage.getItem("ap-wheel-v1"));
       if (w && Array.isArray(w.labels) && w.labels.length === 8) labels = w.labels.map(function (l, i) { return String(l || DEFAULT[i]).slice(0, 18); });
     } catch (e) {}
-    return { title: "2027", word: "", shape: "board", tiles: labels.map(function (l) { return { label: l, text: "" }; }) };
+    return { title: "2027", goal: "", way: "", ifWhen: "", ifThen: "", shape: "board", tiles: labels.map(function (l) { return { label: l, text: "" }; }) };
   }
   var state = null;
   try { state = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { state = null; }
   if (!state || typeof state !== "object" || !Array.isArray(state.tiles) || state.tiles.length !== 8) state = fresh();
   if (state.shape !== "phone") state.shape = "board";
+  // Boards saved before the middle square held a goal kept a "word for the year". It becomes the main goal.
+  if (typeof state.goal !== "string") state.goal = typeof state.word === "string" ? state.word : "";
+  delete state.word;
+  ["way", "ifWhen", "ifThen"].forEach(function (k) { if (typeof state[k] !== "string") state[k] = ""; });
 
   function say(msg) { toast.textContent = msg; window.clearTimeout(say.t); say.t = window.setTimeout(function () { toast.textContent = ""; }, 6000); }
   var timer;
@@ -100,7 +111,7 @@
       }
     });
 
-    // The centre square: the year, and a word for it.
+    // The centre square: the year, and the main goal under it.
     var c = box(4), cx = c.x + tw / 2;
     K.rr(ctx, c.x, c.y, tw, th, 26);
     if (blank) { ctx.fillStyle = "#ffffff"; ctx.fill(); K.rr(ctx, c.x + 1, c.y + 1, tw - 2, th - 2, 26); ctx.strokeStyle = "#8a8a94"; ctx.lineWidth = 2; ctx.stroke(); }
@@ -109,17 +120,22 @@
     ctx.beginPath(); ctx.arc(cx, c.y + 52, 16, 0, Math.PI * 2); ctx.fillStyle = blank ? INK : "#f5f0e7"; ctx.fill();
     ctx.fillStyle = blank ? "#ffffff" : INK; ctx.fillRect(cx - 19, c.y + 53.5, 38, 3.1);
     var title = String(state.title || "").trim() || "2027";
-    var word = blank ? "" : String(state.word || "").trim();
+    var word = blank ? "" : String(state.goal || "").replace(/\s+/g, " ").trim();
     ctx.textAlign = "center";
     var ft = K.fit(ctx, title, 800, K.DISPLAY, tw - 40, th * 0.36, 124, 34, 1.02);
     var fw = word ? K.fit(ctx, word, 700, K.DISPLAY, tw - 44, th * 0.2, 44, 22) : null;
+    // A longer goal needs several lines. When it would come out small, the year gives up some of its room.
+    if (fw && fw.size < 30) {
+      ft = K.fit(ctx, title, 800, K.DISPLAY, tw - 40, th * 0.26, 96, 30, 1.02);
+      fw = K.fit(ctx, word, 700, K.DISPLAY, tw - 44, th * 0.34, 40, 20);
+    }
     var blockH = ft.lines.length * ft.lh + (fw ? 14 + fw.lines.length * fw.lh : 0);
     var ty = c.y + th / 2 - blockH / 2 + 26 + ft.size * 0.82;
     ctx.font = K.font(800, ft.size, K.DISPLAY); ctx.fillStyle = blank ? INK : "#ffffff";
     ft.lines.forEach(function (line, n) { ctx.fillText(line, cx, ty + n * ft.lh); });
     if (fw) {
       var wy = ty + (ft.lines.length - 1) * ft.lh + 18 + fw.size;
-      ctx.font = K.font(700, fw.size, K.DISPLAY); ctx.fillStyle = "#f6a04a";
+      ctx.font = K.font(700, fw.size, K.DISPLAY); ctx.fillStyle = "#f1b98c";
       fw.lines.forEach(function (line, n) { ctx.fillText(line, cx, wy + n * fw.lh); });
     }
 
@@ -206,9 +222,15 @@
   shapeBtns.forEach(function (b) { b.addEventListener("click", function () { setShape(b.getAttribute("data-shape")); }); });
 
   titleIn.value = state.title || "2027";
-  wordIn.value = state.word || "";
   titleIn.addEventListener("input", function () { state.title = titleIn.value; draw(); save(); });
-  wordIn.addEventListener("input", function () { state.word = wordIn.value; draw(); save(); });
+  if (goalIn) {
+    goalIn.value = state.goal;
+    goalIn.addEventListener("input", function () { state.goal = goalIn.value; draw(); save(); });
+  }
+  WAY.forEach(function (f) {
+    f.el.value = state[f.key];
+    f.el.addEventListener("input", function () { state[f.key] = f.el.value; save(); });
+  });
 
   document.getElementById("save-image").addEventListener("click", function () {
     mode = "export"; draw();
@@ -220,16 +242,20 @@
     });
     mode = null; draw();
   });
-  function printAs(m) { mode = m; draw(); window.print(); }
+  // A blank template prints the box under the board empty, ready for a pen.
+  function boxBlank(on) { if (wayBox) wayBox.classList.toggle("is-blank", on); }
+  function printAs(m) { mode = m; draw(); boxBlank(m === "blank"); window.print(); }
   document.getElementById("print").addEventListener("click", function () { printAs("export"); });
   document.getElementById("print-blank").addEventListener("click", function () { printAs("blank"); });
-  window.addEventListener("afterprint", function () { if (mode) { mode = null; draw(); } });
+  window.addEventListener("afterprint", function () { boxBlank(false); if (mode) { mode = null; draw(); } });
 
   document.getElementById("clear").addEventListener("click", function () {
     if (!window.confirm("Delete your words and photos from this browser and start again? This cannot be undone.")) return;
     try { window.localStorage.removeItem(KEY); for (var i = 0; i < 8; i++) window.localStorage.removeItem(IMG + i); } catch (e) {}
     imgs = [null, null, null, null, null, null, null, null];
-    state = fresh(); titleIn.value = state.title; wordIn.value = "";
+    state = fresh(); titleIn.value = state.title;
+    if (goalIn) goalIn.value = "";
+    WAY.forEach(function (f) { f.el.value = ""; });
     build(); setShape("board"); say("Cleared. A fresh board.");
   });
 

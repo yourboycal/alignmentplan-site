@@ -1,16 +1,41 @@
-{"slug": "yearly-goals-template", "nav": "Goals template", "title": "Yearly goals template and goal setting worksheet, free", "description": "A free yearly goals template and goal setting worksheet. One focus, up to three goals and a step for every month. Fill in online or print as a PDF.", "crumb": "Yearly goals template", "kind": "tool", "app_name": "Yearly goals template", "script": "goals.js", "og_title": "Yearly goals template", "og_sub": "One focus. Three goals. A step for every month.", "tag": "15 minutes", "card_sub": "One focus, up to three goals, and a step for every month. Fill in online or print.", "faq": [["How many goals should I set for the year?", "Fewer than you think. This template gives you one focus and up to three goals. A list of ten goals reads well in January and gets ignored by March, because every goal competes with the others for the same hours."], ["How do I break a yearly goal into monthly steps?", "Work backwards. Decide the month the goal should be finished, then ask what has to be true the month before, and the month before that, until you reach January. Each answer is one step. Keep every step small enough to finish in the month."], ["Is this yearly goals template free?", "Yes. It is free, needs no sign-up, and works in your browser. You can print it or save it as a PDF."], ["Can I download the goals template as a PDF?", "Yes. Press Print or save as PDF and choose Save as PDF in the print window. If you leave the boxes empty you get a blank template to fill in by hand."], ["What is the difference between a focus and a goal?", "A focus is the theme of your year in a few words, such as \"finally start the business\". A goal is something you can finish and tick off, such as \"launch to ten customers by September\". The focus tells you what to say no to. The goals tell you what to do."], ["Where is my plan saved?", "In your own browser, on this device. Nothing is sent to us. Clearing your browsing data removes it, so print a copy if you want to keep it."]], "order": 4, "nav_short": "Goals", "related": ["year-planner", "bingo-card"]}
+{"slug": "yearly-goals-template", "nav": "Goals template", "title": "Yearly goals template and goal setting worksheet, free", "description": "A free yearly goals template and goal setting worksheet. One main goal, a weekly action, the obstacle named and a step for every month. Fill in or print.", "crumb": "Yearly goals template", "kind": "tool", "app_name": "Yearly goals template", "script": "goals.js", "og_title": "Yearly goals template", "og_sub": "One main goal. A weekly action. A step for every month.", "tag": "20 minutes", "card_sub": "One main goal, up to two more, and a step for every month, sketched in pencil. Fill in online or print.", "faq": [["How many goals should I set for the year?", "Fewer than you think. This template gives you one main goal and room for up to two more. A list of ten goals reads well in January and gets ignored by March, because every goal competes with the others for the same hours. No study gives a best number, so we keep the ceiling low."], ["What is the difference between a goal and a weekly action?", "A goal is where you want to get to, such as \"finally start the business\". A weekly action is what you do each week to get there, such as \"two mornings a week on the business\". You cannot do a goal on a Tuesday. You can do the action, and you can check whether you did."], ["How do I break a yearly goal into monthly steps?", "Work backwards. Decide the month the goal should be finished, then write a milestone for each quarter on the way there. Then sketch a step for each month. Keep every step small enough to finish in the month."], ["What does it mean that the year is in pencil?", "It means the plan is a sketch. Only next month's step is fixed, which the template calls in ink. Every later step is a best guess, and you rewrite it on the first of its own month, when you know more."], ["Why does the template ask what might get in the way?", "Because picturing success on its own makes people work less hard. Picturing it and then naming what stands in the way does better. So you write one line on the best result, name the obstacle, and make one plan in the form \"If (obstacle), then I will (action)\"."], ["Is this yearly goals template free?", "Yes. It is free, needs no sign-up, and works in your browser. You can print it or save it as a PDF."], ["Can I download the goal setting worksheet as a PDF?", "Yes. Press Print or save as PDF and choose Save as PDF in the print window. If you leave the boxes empty you get a blank worksheet to fill in by hand."], ["Where is my plan saved?", "In your own browser, on this device. Nothing is sent to us. Clearing your browsing data removes it, so print a copy if you want to keep it."]], "order": 4, "nav_short": "Goals", "related": ["year-planner", "bingo-card"]}
+<style>
+.pencil-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: end; }
+.pencil-bar .field select { width: auto; justify-self: start; }
+.goal-card.main .row input[type="text"] { font-weight: 700; }
+.goal-card .field textarea { resize: vertical; line-height: 1.4; }
+.if-then { display: grid; gap: 6px; }
+.if-then label { display: grid; grid-template-columns: 78px 1fr; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.if-then input[type="text"] { font-size: 15px; padding: 8px 10px; }
+.steps-list label.ink { color: var(--ink); }
+.steps-list label.ink input[type="text"] { border: 2px solid var(--ink); font-weight: 600; }
+.steps-list label.pencil input[type="text"] { border-style: dashed; color: var(--ink-2); font-style: italic; }
+@media (max-width: 640px) {
+  .pencil-bar { grid-template-columns: 1fr; }
+}
+@media print {
+  .pencil-bar { grid-template-columns: 1fr; }
+  .pencil-bar .field select, .goal-card .field textarea { border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 2px 0; }
+  .goal-card .field textarea { resize: none; }
+  .goal-card ::placeholder { color: transparent; }
+  .goal-card .steps-list { grid-auto-flow: column; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+  .goal-card .steps-list.by-month { grid-template-rows: repeat(6, auto); }
+  .goal-card .steps-list.by-quarter { grid-template-rows: repeat(2, auto); }
+  .steps-list label.ink input[type="text"] { border: 0; border-bottom: 2px solid var(--ink); }
+  .steps-list label.pencil input[type="text"] { border: 0; border-bottom: 1px dashed #999; }
+}
+</style>
 <section class="page-head gutter"><div class="wrap">
   <h1>Yearly goals template</h1>
-  <p class="lede">One focus for the year, up to three goals, and a step for every month. Fill it in here, or print it blank and use a pen. It takes about fifteen minutes.</p>
+  <p class="lede">A yearly goals template and goal setting worksheet in one. One main goal, a weekly action, the thing most likely to get in the way, and a step for every month. Fill it in here, or print it blank and use a pen. It takes about twenty minutes.</p>
   <div class="facts"><span>Free</span><span>No sign-up</span><span>Saves in your browser</span><span>Print or save as PDF</span></div>
 </div></section>
 
 <section class="tool gutter"><div class="wrap">
   <div class="panel">
-    <div class="goal-focus">
-      <label class="lbl" for="focus">Your focus for the year</label>
-      <input id="focus" type="text" maxlength="60" placeholder="Finally start the business">
-      <p class="note">A few words. It is the thing you want this year to be about.</p>
+    <div class="pencil-bar">
+      <p class="note"><b>The year is in pencil. One month is in ink.</b> Sketch a step for every month, but fix only the next one. You rewrite each later step when you get to it, so move the ink on at the start of each month.</p>
+      <div class="field"><label class="lbl" for="ink-month">The month in ink</label><select id="ink-month"></select></div>
     </div>
     <div class="goals-grid" id="goals-grid"></div>
     <div class="tool-foot">
@@ -25,22 +50,39 @@
 <section class="prose gutter"><div class="wrap">
   <h2>How to use this yearly goals template</h2>
   <ol>
-    <li><b>Write your focus first.</b> If you cannot name what the year is about, you are not ready to set goals. The <a href="{{REL}}reflection-questions/">reflection questions</a> will help.</li>
-    <li><b>Add one goal.</b> Make it something you can finish, with a month to finish it by.</li>
-    <li><b>Work backwards.</b> Start at the finish month and fill in the steps towards January.</li>
-    <li><b>Add a second or third goal only if you need to.</b> One finished goal beats three abandoned ones.</li>
-    <li><b>Print it.</b> A plan you can see on a wall gets more attention than one in a tab.</li>
+    <li><b>Write your main goal.</b> Word it as something to move towards, such as "Finally start the business". If you cannot choose one, the <a href="{{REL}}reflection-questions/">reflection questions</a> will help.</li>
+    <li><b>Give it a weekly action.</b> "Two mornings a week on the business." It is the thing you either did this week or did not.</li>
+    <li><b>Write the best result, then the obstacle.</b> One line on the best thing about getting there. Then the thing in you that is most likely to get in the way.</li>
+    <li><b>Make one plan for the obstacle.</b> Use the form "If (obstacle), then I will (action)". For example: "If I am too tired after work, then I will do twenty minutes before dinner."</li>
+    <li><b>Work backwards.</b> Pick the month the goal should be finished. Write a milestone for each quarter, then a step for each month.</li>
+    <li><b>Put one month in ink.</b> Only next month's step is fixed. The rest of the year stays in pencil.</li>
+    <li><b>Add a second or third goal only if you need to.</b> Then print it. A plan on a wall gets more attention than one in a tab.</li>
   </ol>
 
-  <h2>Why one focus and only three goals</h2>
-  <p>Most yearly goal lists fail for the same reason. They are too long. Ten goals feel ambitious on the first of January, but each one has to compete with the other nine for the same evenings and weekends.</p>
-  <p>A single focus solves the choosing. When something new comes up in May, you ask one question: does this serve the focus? If not, you have your answer.</p>
-  <p>Three goals is a ceiling, not a target. The template marks the second and third as optional on purpose.</p>
+  <h2>Why one main goal and only two more</h2>
+  <p>Every extra goal has to compete with the others for the same evenings and weekends. So the template has one main goal, and it marks the second and third as optional on purpose.</p>
+  <p>No study gives a best number of goals. What there is points one way: in one set of experiments, if-then plans stopped helping when people made them for several goals at once.<sup><a href="#source-1">1</a></sup> That is thin evidence, so treat three as a ceiling, not a target.</p>
+  <p>The wording matters too. In a Swedish study that followed New Year's resolutions for a year, goals worded as something to move towards did better than goals about stopping something.<sup><a href="#source-2">2</a></sup> It is one study, but rewording is free.</p>
 
-  <h2>How to break a goal into monthly steps</h2>
+  <h2>A goal and a weekly action are different things</h2>
+  <p>"Finally start the business" is a goal. You cannot do it on a Tuesday. "Two mornings a week on the business" is a weekly action, and you can.</p>
+  <p>The action is what you check each week. Did you do it, a bit, or not at all? That question has a clear answer, which "am I closer to my goal?" rarely does.</p>
+
+  <h2>Best result, then the obstacle</h2>
+  <p>The order is the point. Picturing success on its own makes people work less hard.<sup><a href="#source-3">3</a></sup> Picturing it and then naming what stands in the way does better.<sup><a href="#source-4">4</a></sup> The lift is modest, and it shows up when people believe the goal is within reach.</p>
+  <p>So the template asks for one line on the best result, and straight after it asks: what in you is most likely to get in the way? Tiredness, doubt, a phone, saying yes to everything. Name the real one.</p>
+  <p>Then you write one plan for it: "If (obstacle), then I will (action)". Plans in this form have been tested hundreds of times. On average they help, though less outside the lab than in it.<sup><a href="#source-5">5</a></sup></p>
+
+  <h2>The year in pencil, next month in ink</h2>
+  <p>A plan written in January knows nothing about your April. So you sketch the whole year in pencil, and only next month's step is in ink.</p>
+  <p>On the first of each month, open the template. Rewrite the step for the month ahead so it fits what has happened, then move the ink on to it. The dashed boxes are the pencil. The solid one is the ink.</p>
+  <p>The evidence for planning this way is thin, and we would rather say so. In one small, old study, monthly plans beat daily plans at a one-year follow-up.<sup><a href="#source-6">6</a></sup></p>
+
+  <h2>How to break a goal into quarter milestones and monthly steps</h2>
   <p>Big goals stall because nobody knows what to do about them this week. Working backwards fixes that.</p>
-  <p>Take "launch to ten customers by September". Ten customers by September means the first paying customer by about June. That means a waitlist by May, conversations with likely customers in April, and a first version built in March. Which means a one-page offer in February, and the time blocked out in January.</p>
-  <p>Now January's step is "block Friday mornings". That is small enough to do, and it is plainly connected to the thing you want.</p>
+  <p>Take "Finally start the business", finished by September. Start at the end. By the end of September you want ten paying customers. That means the first paying customer by the end of June, and something people can try by the end of March. Those are your quarter milestones.</p>
+  <p>Now the months. Something to try by March means a first version built in March, a one-page offer written in February, and five conversations with likely customers in January.</p>
+  <p>January's step is in ink: "talk to five likely customers". It is small enough to do, and it is plainly connected to the thing you want. February's step is still pencil. What you hear in January may change it.</p>
   <h3>Rules for a good monthly step</h3>
   <ul>
     <li>You can finish it inside the month.</li>
@@ -51,10 +93,21 @@
 
   <h2>What to do when a month goes wrong</h2>
   <p>One will. A step gets missed, and the usual reaction is to feel behind and quietly stop looking at the plan.</p>
-  <p>Do the opposite. On the first of the month, open the template and move things. A missed step either rolls into this month, or it was the wrong step and should be replaced. A plan that changes every month is working. A plan that has not been opened since January is not.</p>
-  <p>For the thinking behind the template, read <a href="{{REL}}how-to-plan-your-year/">how to plan your year</a>. It covers why three goals is the limit and how to stop a plan fading by February.</p>
-  <p>It also helps to know whether your life as a whole is moving. Rate the <a href="{{REL}}wheel-of-life/">wheel of life</a> on the same day and compare it with last month.</p>
+  <p>Do the opposite. On the first of the month, open the template and move things. A missed step either rolls into this month, or it was the wrong step and should be replaced. That is what the pencil is for. A plan that changes every month is working. A plan that has not been opened since January is not.</p>
+  <p>It helps to build in some slack as well. The <a href="{{REL}}year-planner/">year planner</a> can mark two pass weeks in each quarter: weeks you can skip without the plan counting as broken.</p>
+  <p>For the thinking behind the template, read <a href="{{REL}}how-to-plan-your-year/">how to plan your year</a>. Every study we lean on, and how strong it is, is on <a href="{{REL}}the-research/">the research page</a>.</p>
+  <p>It also helps to know whether your life as a whole is moving. Score the <a href="{{REL}}wheel-of-life/">wheel of life</a> on the day you plan, then again each quarter.</p>
 
   <h2>Questions about yearly goals</h2>
   {{FAQ}}
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="source-1">Dalton and Spiller (2012). <a href="https://doi.org/10.1086/664500" rel="noopener">doi.org/10.1086/664500</a></li>
+    <li id="source-2">Oscarsson, M., Carlbring, P., Andersson, G. and Rozental, A. (2020). A large-scale experiment on New Year's resolutions: approach-oriented goals are more successful than avoidance-oriented goals. <i>PLOS ONE</i>, 15(12), e0234097. <a href="https://doi.org/10.1371/journal.pone.0234097" rel="noopener">doi.org/10.1371/journal.pone.0234097</a></li>
+    <li id="source-3">Kappes, H. B. and Oettingen, G. (2011). Positive fantasies about idealized futures sap energy. <i>Journal of Experimental Social Psychology</i>, 47(4), 719 to 729. <a href="https://doi.org/10.1016/j.jesp.2011.02.003" rel="noopener">doi.org/10.1016/j.jesp.2011.02.003</a></li>
+    <li id="source-4">Cross and Sheffield (2019). <a href="https://doi.org/10.1080/17437199.2019.1594332" rel="noopener">doi.org/10.1080/17437199.2019.1594332</a></li>
+    <li id="source-5">Sheeran, Listrom and Gollwitzer (2024). <a href="https://doi.org/10.1080/10463283.2024.2334563" rel="noopener">doi.org/10.1080/10463283.2024.2334563</a></li>
+    <li id="source-6">Kirschenbaum et al (1981). <a href="https://doi.org/10.1037/0022-3514.40.5.941" rel="noopener">doi.org/10.1037/0022-3514.40.5.941</a></li>
+  </ol>
 </div></section>

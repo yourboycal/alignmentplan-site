@@ -1,10 +1,24 @@
 /* The Alignment Plan: interactive wheel of life.
    No account and no server. Scores are kept in this browser with localStorage.
-   A wheel can also be shared as a link: the eight scores travel in the address. */
+   A wheel can also be shared as a link: the scores travel in the address.
+
+   Two sets of areas. "seven" is the default (the seven we use). "eight" is the standard eight.
+   Scores run from 0 to 10.
+
+   What is kept under ap-wheel-v1:
+     labels, draft, entries   the standard eight, in exactly the shape the first version of this page saved
+     set                      "seven" or "eight": the set last on screen
+     seven                    { labels, draft, entries } for the seven
+   Data saved by the first version (eight areas, scores 1 to 10) has no "set" and no "seven".
+   It loads as the standard eight. audit.js and board.js read this key too, so keep the shape. */
 (function () {
   "use strict";
   var KEY = "ap-wheel-v1";
-  var DEFAULT_LABELS = ["Career", "Money", "Health", "Family and friends", "Love", "Personal growth", "Fun", "Home"];
+  var SETS = {
+    seven: ["How you live", "Health", "Progress", "People", "Safety", "Belonging", "The future"],
+    eight: ["Career", "Money", "Health", "Family and friends", "Love", "Personal growth", "Fun", "Home"]
+  };
+  var SET_NAMES = { seven: "The seven we use", eight: "The standard eight" };
   var NS = "http://www.w3.org/2000/svg";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -15,39 +29,93 @@
   var toast = document.getElementById("toast");
   var compareSel = document.getElementById("compare");
   var savedBox = document.getElementById("saved");
+  var compareRow = document.getElementById("compare-row");
+  var savedOther = document.getElementById("saved-other");
   var editGrid = document.getElementById("edit-grid");
   var legendThen = document.getElementById("legend-then");
+  var setBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set]"));
 
-  var store = load();
-  var labels = store.labels.slice();
-  var now = store.draft ? store.draft.slice() : [5, 5, 5, 5, 5, 5, 5, 5];
-  var compareId = null;
-  var blank = false;
+  function clamp(v) { v = Math.round(+v); if (!(v >= 0)) v = 0; if (v > 10) v = 10; return v; }
+  function fives(n) { var a = []; for (var i = 0; i < n; i++) a.push(5); return a; }
+  function other(set) { return set === "seven" ? "eight" : "seven"; }
 
-  // A shared link wins over the saved draft.
-  var fromLink = readLink();
-  if (fromLink) now = fromLink;
+  function cleanLabels(a, set) {
+    var d = SETS[set];
+    if (!Array.isArray(a) || a.length !== d.length) return d.slice();
+    return d.map(function (name, i) {
+      var v = typeof a[i] === "string" ? a[i].replace(/\s+/g, " ").trim() : "";
+      return v || name;
+    });
+  }
+  function cleanScores(a, n) {
+    if (!Array.isArray(a) || a.length !== n) return null;
+    return a.map(clamp);
+  }
+  function cleanEntries(a, n) {
+    var out = [];
+    if (!Array.isArray(a)) return out;
+    a.forEach(function (e) {
+      if (!e || typeof e !== "object" || typeof e.id !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(e.id)) return;
+      var s = cleanScores(e.scores, n);
+      if (s) out.push({ id: e.id, date: typeof e.date === "string" ? e.date : "", scores: s });
+    });
+    return out;
+  }
 
   function load() {
-    var s = null;
-    try { s = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { s = null; }
-    if (!s || typeof s !== "object") s = {};
-    if (!Array.isArray(s.labels) || s.labels.length !== 8) s.labels = DEFAULT_LABELS.slice();
-    if (!Array.isArray(s.entries)) s.entries = [];
-    if (!Array.isArray(s.draft) || s.draft.length !== 8) s.draft = null;
-    return s;
+    var raw = null;
+    try { raw = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { raw = null; }
+    if (!raw || typeof raw !== "object") raw = {};
+    var seven = raw.seven && typeof raw.seven === "object" ? raw.seven : {};
+    var d = {
+      seven: { labels: cleanLabels(seven.labels, "seven"), draft: cleanScores(seven.draft, 7), entries: cleanEntries(seven.entries, 7) },
+      eight: { labels: cleanLabels(raw.labels, "eight"), draft: cleanScores(raw.draft, 8), entries: cleanEntries(raw.entries, 8) }
+    };
+    var set = raw.set === "seven" || raw.set === "eight" ? raw.set : null;
+    // No "set" but eight saved names: this was saved by the first version of the page. Carry on with the eight.
+    if (!set) set = ((Array.isArray(raw.labels) && raw.labels.length === 8) || d.eight.draft || d.eight.entries.length) ? "eight" : "seven";
+    return { data: d, set: set };
   }
-  function persist() {
-    store.labels = labels.slice();
-    store.draft = now.slice();
-    try { window.localStorage.setItem(KEY, JSON.stringify(store)); return true; } catch (e) { return false; }
-  }
-  function clamp(v) { v = Math.round(+v); if (!(v >= 1)) v = 1; if (v > 10) v = 10; return v; }
+
+  // A link carries seven scores (the seven) or eight scores (the standard eight).
   function readLink() {
     var m = /[#&]w=([0-9-]+)/.exec(window.location.hash || "");
     if (!m) return null;
-    var parts = m[1].split("-").map(clamp);
-    return parts.length === 8 ? parts : null;
+    var parts = m[1].split("-");
+    if (parts.length !== 7 && parts.length !== 8) return null;
+    for (var i = 0; i < parts.length; i++) if (parts[i] === "") return null;
+    return parts.map(clamp);
+  }
+
+  var loaded = load();
+  var data = loaded.data;
+  var active = loaded.set;
+  var cur = {
+    seven: data.seven.draft ? data.seven.draft.slice() : fives(7),
+    eight: data.eight.draft ? data.eight.draft.slice() : fives(8)
+  };
+  // A wheel opened from a link is somebody's scores, not yet yours. It replaces your saved
+  // draft only once you move a slider or press Save.
+  var own = { seven: true, eight: true };
+  var fromLink = readLink();
+  if (fromLink) {
+    active = fromLink.length === 7 ? "seven" : "eight";
+    cur[active] = fromLink;
+    own[active] = false;
+  }
+  var labels = data[active].labels;
+  var now = cur[active];
+  var compareId = null;
+  var blank = false;
+
+  function persist() {
+    if (own[active]) data[active].draft = now.slice();
+    var out = {
+      labels: data.eight.labels, draft: data.eight.draft, entries: data.eight.entries,
+      set: active,
+      seven: { labels: data.seven.labels, draft: data.seven.draft, entries: data.seven.entries }
+    };
+    try { window.localStorage.setItem(KEY, JSON.stringify(out)); return true; } catch (e) { return false; }
   }
   function monthId(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2); }
   function monthName(id) { var p = id.split("-"); return MONTHS[+p[1] - 1] + " " + p[0]; }
@@ -70,19 +138,20 @@
 
   function draw() {
     var cx = 220, cy = 200, R = 112, font = 16, lh = 18;
+    var n = labels.length; // seven spokes or eight
     svg.setAttribute("viewBox", "0 0 440 400");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     function pt(i, v) {
-      var a = -Math.PI / 2 + (i / 8) * Math.PI * 2;
+      var a = -Math.PI / 2 + (i / n) * Math.PI * 2;
       var r = (v / 10) * R;
       return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     }
-    function poly(vals) { return vals.map(function (v, i) { return pt(i, v).map(function (n) { return n.toFixed(1); }).join(","); }).join(" "); }
+    function poly(vals) { return vals.map(function (v, i) { return pt(i, v).map(function (x) { return x.toFixed(1); }).join(","); }).join(" "); }
     for (var ring = 2; ring <= 10; ring += 2) {
       svg.appendChild(el("circle", { cx: cx, cy: cy, r: (ring / 10) * R, fill: "none", stroke: "#5d6170", "stroke-opacity": 0.25, "stroke-width": 1 }));
     }
-    [5, 10].forEach(function (n) {
-      svg.appendChild(el("text", { x: cx + 4, y: cy - (n / 10) * R + 13, fill: "#5d6170", "font-size": 11, "font-family": "Instrument Sans, Arial, sans-serif" }, String(n)));
+    [5, 10].forEach(function (v) {
+      svg.appendChild(el("text", { x: cx + 4, y: cy - (v / 10) * R + 13, fill: "#5d6170", "font-size": 11, "font-family": "Instrument Sans, Arial, sans-serif" }, String(v)));
     });
     labels.forEach(function (name, i) {
       var p = pt(i, 10);
@@ -96,7 +165,7 @@
       else if (middle) y = lp[1] + font;                                       // bottom: stack downwards
       else y = lp[1] + font * 0.35 - (lines.length - 1) * lh / 2;              // sides: centre on the spoke
       var t = el("text", { x: lp[0].toFixed(1), y: y.toFixed(1), "text-anchor": anchor, fill: "#1c1f2a", "font-size": font, "font-family": "Instrument Sans, Arial, sans-serif", "font-weight": 600 });
-      lines.forEach(function (line, n) { t.appendChild(el("tspan", { x: lp[0].toFixed(1), dy: n ? lh : 0 }, line)); });
+      lines.forEach(function (line, k) { t.appendChild(el("tspan", { x: lp[0].toFixed(1), dy: k ? lh : 0 }, line)); });
       svg.appendChild(t);
       // A long custom name is shrunk to fit inside the picture instead of being cut off.
       try {
@@ -105,7 +174,7 @@
         if (box.width > room && box.width > 0) t.setAttribute("font-size", Math.max(8, Math.floor(font * room / box.width * 10) / 10));
       } catch (e) {}
     });
-    if (blank) return;
+    if (blank) { svg.setAttribute("aria-label", "A blank wheel of life with " + n + " areas: " + labels.join(", ") + "."); return; }
     var cmp = entryById(compareId);
     if (cmp) svg.appendChild(el("polygon", { points: poly(cmp.scores), fill: "#2c3766", "fill-opacity": 0.16, stroke: "#2c3766", "stroke-width": 1.5 }));
     svg.appendChild(el("polygon", { points: poly(now), fill: "#2f5a45", "fill-opacity": 0.28, stroke: "#2f5a45", "stroke-width": 2.5 }));
@@ -113,9 +182,17 @@
     svg.setAttribute("aria-label", "Your wheel of life. " + labels.map(function (l, i) { return l + " " + now[i]; }).join(", ") + ".");
   }
 
+  // Saved months belong to one set of areas. Only the months for the set on screen are offered.
   function entryById(id) {
-    for (var i = 0; i < store.entries.length; i++) if (store.entries[i].id === id) return store.entries[i];
+    var entries = data[active].entries;
+    for (var i = 0; i < entries.length; i++) if (entries[i].id === id) return entries[i];
     return null;
+  }
+  // The most recent month before this one, if there is one.
+  function latestEarlier() {
+    var thisMonth = monthId(new Date());
+    var earlier = data[active].entries.filter(function (e) { return e.id < thisMonth; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
+    return earlier.length ? earlier[0].id : null;
   }
 
   function buildSliders() {
@@ -126,9 +203,10 @@
       var label = document.createElement("label"); label.htmlFor = id; label.textContent = name;
       var out = document.createElement("output"); out.id = id + "-out"; out.htmlFor = id; out.textContent = now[i];
       var input = document.createElement("input");
-      input.type = "range"; input.id = id; input.min = 1; input.max = 10; input.step = 1; input.value = now[i];
+      input.type = "range"; input.id = id; input.min = 0; input.max = 10; input.step = 1; input.value = now[i];
       input.addEventListener("input", function () {
         now[i] = clamp(input.value); out.textContent = now[i];
+        own[active] = true;
         draw(); summarise(); persist();
       });
       row.appendChild(label); row.appendChild(out); row.appendChild(input);
@@ -137,9 +215,9 @@
   }
 
   function summarise() {
+    var n = now.length;
     var order = now.map(function (v, i) { return { v: v, i: i }; }).sort(function (a, b) { return a.v - b.v || a.i - b.i; });
-    var avg = now.reduce(function (a, b) { return a + b; }, 0) / 8;
-    var low = order[0], low2 = order[1], high = order[7];
+    var low = order[0], low2 = order[1], high = order[n - 1];
     var gap = high.v - low.v;
     var head, body;
     if (gap === 0) {
@@ -147,7 +225,7 @@
       body = "Every area has the same score. Move each slider until it feels true for this month, not for a good week.";
     } else {
       head = "Lowest: " + labels[low.i] + " (" + low.v + ") and " + labels[low2.i] + " (" + low2.v + ").";
-      body = "Your average is " + avg.toFixed(1) + " and the gap between your highest and lowest area is " + gap + " points. " +
+      body = "Your highest is " + labels[high.i] + " (" + high.v + "), so the gap between your highest and lowest area is " + gap + (gap === 1 ? " point. " : " points. ") +
         (gap >= 5 ? "That is a lopsided wheel. One low area is usually pulling on the others." : "That is a fairly even wheel.") +
         " Pick one low area to work on this month, not all of them.";
     }
@@ -164,37 +242,57 @@
   }
 
   function refreshSaved() {
+    var entries = data[active].entries;
+    var elsewhere = data[other(active)].entries.length;
     var thisMonth = monthId(new Date());
-    store.entries.sort(function (a, b) { return a.id < b.id ? 1 : -1; });
+    entries.sort(function (a, b) { return a.id < b.id ? 1 : -1; });
     compareSel.innerHTML = "";
     var none = document.createElement("option"); none.value = ""; none.textContent = "Nothing";
     compareSel.appendChild(none);
-    store.entries.forEach(function (e) {
+    entries.forEach(function (e) {
       var o = document.createElement("option"); o.value = e.id; o.textContent = monthName(e.id) + (e.id === thisMonth ? " (saved this month)" : "");
       compareSel.appendChild(o);
     });
     if (compareId && !entryById(compareId)) compareId = null;
     compareSel.value = compareId || "";
-    savedBox.hidden = store.entries.length === 0;
+    savedBox.hidden = entries.length + elsewhere === 0;
+    if (compareRow) compareRow.hidden = entries.length === 0;
+    // Months saved under the other set are not lost. Say where they are.
+    if (savedOther) {
+      savedOther.hidden = !(entries.length === 0 && elsewhere > 0);
+      savedOther.textContent = savedOther.hidden ? "" : "Your saved months are under \"" + SET_NAMES[other(active)] + "\". Switch back to compare them.";
+    }
     legendThen.hidden = !compareId;
     if (compareId) legendThen.textContent = monthName(compareId);
   }
 
-  // Start by comparing with the most recent earlier month, if there is one.
-  (function () {
-    var thisMonth = monthId(new Date());
-    var earlier = store.entries.filter(function (e) { return e.id < thisMonth; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
-    if (earlier.length) compareId = earlier[0].id;
-  })();
+  function syncSet() {
+    setBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set") === active ? "true" : "false"); });
+  }
+  function renderAll() { syncSet(); buildSliders(); buildEdit(); refreshSaved(); draw(); summarise(); }
+
+  function setActive(set) {
+    if (set === active || !SETS[set]) return;
+    active = set;
+    labels = data[active].labels;
+    now = cur[active];
+    compareId = latestEarlier();
+    persist();
+    renderAll();
+  }
+  setBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setActive(b.getAttribute("data-set")); });
+  });
 
   document.getElementById("save").addEventListener("click", function () {
     var id = monthId(new Date());
     var existing = entryById(id);
+    own[active] = true;
     if (existing) { existing.scores = now.slice(); existing.date = new Date().toISOString(); }
-    else store.entries.push({ id: id, date: new Date().toISOString(), scores: now.slice() });
+    else data[active].entries.push({ id: id, date: new Date().toISOString(), scores: now.slice() });
     var ok = persist();
     refreshSaved();
-    say(ok ? (existing ? "Updated your wheel for " + monthName(id) + "." : "Saved for " + monthName(id) + ". Come back next month and rate again.") : "Your browser would not save it. Private windows often block this. Copy the link instead.");
+    say(ok ? (existing ? "Updated your wheel for " + monthName(id) + "." : "Saved for " + monthName(id) + ". Come back next month and score again.") : "Your browser would not save it. Private windows often block this. Copy the link instead.");
   });
 
   compareSel.addEventListener("change", function () {
@@ -204,7 +302,7 @@
 
   document.getElementById("forget").addEventListener("click", function () {
     if (!window.confirm("Delete every saved month from this browser? This cannot be undone.")) return;
-    store.entries = []; compareId = null; persist(); refreshSaved(); draw(); summarise(); say("Saved months deleted.");
+    data.seven.entries = []; data.eight.entries = []; compareId = null; persist(); refreshSaved(); draw(); summarise(); say("Saved months deleted.");
   });
 
   document.getElementById("copy").addEventListener("click", function () {
@@ -231,15 +329,18 @@
       input.type = "text"; input.value = name; input.maxLength = 18; input.setAttribute("aria-label", "Name of area " + (i + 1));
       input.addEventListener("change", function () {
         var v = input.value.replace(/\s+/g, " ").trim();
-        labels[i] = v || DEFAULT_LABELS[i]; input.value = labels[i];
+        labels[i] = v || SETS[active][i]; input.value = labels[i];
         persist(); buildSliders(); draw(); summarise();
       });
       editGrid.appendChild(input);
     });
   }
+  // Puts back the original names for the set on screen. The other set is left alone.
   document.getElementById("reset-areas").addEventListener("click", function () {
-    labels = DEFAULT_LABELS.slice(); persist(); buildEdit(); buildSliders(); draw(); summarise();
+    data[active].labels = SETS[active].slice(); labels = data[active].labels;
+    persist(); buildEdit(); buildSliders(); draw(); summarise();
   });
 
-  buildSliders(); buildEdit(); refreshSaved(); draw(); summarise();
+  compareId = latestEarlier();
+  renderAll();
 })();

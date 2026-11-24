@@ -1,6 +1,7 @@
 /* The Alignment Plan: printable year planner.
    Two layouts (a wall planner with a column for each month, or twelve month grids), UK bank holidays,
-   and your own dates. Everything is kept in this browser with localStorage. Nothing is sent anywhere. */
+   and your own dates. Pass weeks are optional: two boxes for each quarter, to tick when a week is skipped.
+   Everything is kept in this browser with localStorage. Nothing is sent anywhere. */
 (function () {
   "use strict";
   var box = document.getElementById("planner");
@@ -10,6 +11,7 @@
   var DOW = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var REGIONS = { ew: "England and Wales", sc: "Scotland", ni: "Northern Ireland" };
+  var QUARTERS = ["January to March", "April to June", "July to September", "October to December"];
   // Bank holidays as published at gov.uk/bank-holidays, read on 20 November 2026.
   var HOLS = {
     ew: {
@@ -39,6 +41,9 @@
   var credit = document.getElementById("p-credit");
   var status = document.getElementById("save-status");
   var toast = document.getElementById("toast");
+  var passBtns = Array.prototype.slice.call(document.querySelectorAll("[data-pass]"));
+  var passRow = document.getElementById("p-pass-row");
+  var headPass = document.getElementById("p-head-pass");
 
   var state = null;
   try { state = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { state = null; }
@@ -49,6 +54,9 @@
   if (typeof state.focus !== "string") state.focus = "";
   if (!Array.isArray(state.dates)) state.dates = [];
   state.dates = state.dates.filter(function (x) { return x && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && typeof x.label === "string"; });
+  // Pass weeks are off unless switched on. Planners saved before they existed have neither of these.
+  if (state.pass !== true) state.pass = false;
+  if (!state.passUsed || typeof state.passUsed !== "object" || Array.isArray(state.passUsed)) state.passUsed = {};
 
   function save() {
     var ok = true;
@@ -66,6 +74,40 @@
     return out;
   }
   function nice(key) { var m = +key.slice(0, 2) - 1, d = +key.slice(3); return DAYS[new Date(state.year, m, d).getDay()] + " " + d + " " + MONTHS[m]; }
+
+  // Which of this year's eight pass weeks have been used: two for each quarter, in order.
+  function used() {
+    var u = state.passUsed[state.year];
+    if (!Array.isArray(u) || u.length !== 8) u = state.passUsed[state.year] = [false, false, false, false, false, false, false, false];
+    return u;
+  }
+  // Two boxes for each quarter. On screen they are buttons to tick. In print they sit in the line above the planner.
+  function passes() {
+    passBtns.forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-pass") === "on") === state.pass)); });
+    if (passRow) { passRow.innerHTML = ""; passRow.hidden = !state.pass; }
+    if (headPass) headPass.innerHTML = "";
+    if (!state.pass) return;
+    var u = used();
+    if (passRow) passRow.appendChild(el("span", "pass-name", "Pass weeks"));
+    if (headPass) headPass.appendChild(el("span", "pass-name", "Pass weeks"));
+    QUARTERS.forEach(function (name, q) {
+      var group = el("span", "pass-q", "Q" + (q + 1)), printed = el("span", "pass-q", "Q" + (q + 1));
+      [0, 1].forEach(function (n) {
+        var i = q * 2 + n, b = el("button"), mark = el("i");
+        b.type = "button";
+        function show() {
+          b.textContent = mark.textContent = u[i] ? "×" : "";
+          b.setAttribute("aria-pressed", String(!!u[i]));
+          b.setAttribute("aria-label", name + ", pass week " + (n + 1) + (u[i] ? ": used" : ": not used"));
+        }
+        b.addEventListener("click", function () { u[i] = !u[i]; show(); save(); });
+        show();
+        group.appendChild(b); printed.appendChild(mark);
+      });
+      if (passRow) passRow.appendChild(group);
+      if (headPass) headPass.appendChild(printed);
+    });
+  }
 
   function wall(h, own) {
     var t = el("table", "wall");
@@ -132,7 +174,9 @@
     document.body.classList.toggle("wall-print", state.layout === "wall");
     headYear.textContent = state.year + " year planner";
     headFocus.textContent = state.focus.trim();
-    credit.textContent = (state.region === "none" ? "" : "Bank holidays shown for " + REGIONS[state.region] + ", from gov.uk. ") + "Made with The Alignment Plan.";
+    credit.textContent = (state.region === "none" ? "" : "Bank holidays shown for " + REGIONS[state.region] + ", from gov.uk. ") +
+      (state.pass ? "A pass week is a week you can skip without the plan counting as broken. " : "") + "Made with The Alignment Plan.";
+    passes();
 
     keyBox.innerHTML = "";
     Object.keys(own).sort().forEach(function (k) { var li = el("li", "mine"); li.appendChild(el("b", null, nice(k))); li.appendChild(document.createTextNode(" " + own[k])); keyBox.appendChild(li); });
@@ -159,6 +203,7 @@
   var timer;
   focusIn.addEventListener("input", function () { state.focus = focusIn.value; headFocus.textContent = state.focus.trim(); window.clearTimeout(timer); timer = window.setTimeout(save, 400); });
   layoutBtns.forEach(function (b) { b.addEventListener("click", function () { state.layout = b.getAttribute("data-layout"); save(); render(); }); });
+  passBtns.forEach(function (b) { b.addEventListener("click", function () { state.pass = b.getAttribute("data-pass") === "on"; save(); render(); }); });
 
   document.getElementById("p-add").addEventListener("submit", function (ev) {
     ev.preventDefault();

@@ -1,7 +1,12 @@
-{"slug": "wheel-of-life", "nav": "Wheel of life", "title": "Wheel of Life: free online assessment and template", "description": "A free online wheel of life assessment. Rate eight areas from 1 to 10, see your wheel, save it and compare next month. No sign-up. Printable PDF template.", "crumb": "Wheel of life", "kind": "tool", "app_name": "Wheel of Life", "script": "wheel.js", "og_title": "Wheel of Life", "og_sub": "Free online assessment. Save it and compare next month.", "faq": [["What are the 8 areas of the wheel of life?", "The usual eight are career, money, health, family and friends, love, personal growth, fun, and home. They are a starting point, not a rule. This wheel lets you rename any area so it fits your life."], ["How do I score my wheel of life?", "Give each area a score from 1 to 10 for how satisfied you are with it right now. 1 means it needs urgent attention and 10 means you would not change a thing. Score the last month, not your best week, and do not compare yourself with anyone else."], ["What is a good wheel of life score?", "There is no pass mark. A wheel is useful for its shape, not its total. Look for the lowest areas and for a big gap between your highest and lowest scores, because that gap is where the wheel wobbles."], ["How often should I do the wheel of life?", "Once a month is enough. More often and the scores follow your mood. Less often and you lose the thread. Save this month, come back on the first of next month and compare the two shapes."], ["Is this wheel of life free?", "Yes. It is free to use, there is no sign-up and no email is needed. You can save months, compare them, copy a link and print."], ["Can I print the wheel of life or save it as a PDF?", "Yes. Use Print my wheel for your scored wheel, or Print a blank wheel for an empty template to fill in by hand. Choose Save as PDF in the print window to keep a copy."], ["Where are my scores stored?", "In your own browser, on this device. Nothing is sent to us. If you clear your browsing data or use a private window, the saved months go with it, so copy the link if you want a backup."], ["Who created the wheel of life?", "The exercise is credited to Paul J. Meyer, who founded Success Motivation Institute in 1960. Coaches have used versions of it ever since."]], "order": 1, "tag": "5 minutes", "card_sub": "Rate eight areas of your life, see the shape, and compare it month by month.", "related": ["life-audit", "vision-board"]}
+{"slug": "wheel-of-life", "nav": "Wheel of life", "title": "Wheel of Life: free online assessment and template", "description": "A free online wheel of life assessment. Score seven or eight areas from 0 to 10, see your wheel, save it and compare. No sign-up. Printable PDF template.", "crumb": "Wheel of life", "kind": "tool", "app_name": "Wheel of Life", "script": "wheel.js", "og_title": "Wheel of Life", "og_sub": "Free online assessment. Save it and compare next month.", "faq": [["What are the 8 areas of the wheel of life?", "The usual eight are career, money, health, family and friends, love, personal growth, fun, and home. They are a custom, not a rule. This wheel opens on a set of seven that we use instead. You can switch to the standard eight with one tap, and rename any area so it fits your life."], ["What are the seven areas on this wheel?", "How you live, health, progress, people, safety, belonging and the future. They follow the seven domains of the Personal Wellbeing Index, a published wellbeing scale, put in our own words. We are not affiliated with it."], ["How do I score my wheel of life?", "Give each area a score from 0 to 10 for how satisfied you are with it right now. 0 means not at all satisfied and 10 means completely satisfied. Score the last month, not your best week, and do not compare yourself with anyone else."], ["What is a good wheel of life score?", "There is no pass mark. A wheel is useful for its shape, not its total. Look for the lowest areas and for a big gap between your highest and lowest scores, because that gap is where the wheel wobbles."], ["How often should I do the wheel of life?", "Once a month at most, and once a quarter is enough. A single score is partly noise, so a move of a point or two in one month means little. Save your wheel, come back later and look for changes that are large or that last."], ["Is the wheel of life backed by research?", "Not directly. The wheel of life is a coaching tool and has no published validation. The seven areas this page opens on follow the Personal Wellbeing Index, which has been tested in published research. The wording of the areas is our own and has not been tested."], ["Is this wheel of life free?", "Yes. It is free to use, there is no sign-up and no email is needed. You can save months, compare them, copy a link and print."], ["Can I print the wheel of life or save it as a PDF?", "Yes. Use Print my wheel for your scored wheel, or Print a blank wheel for an empty template to fill in by hand. Both work with the seven areas or the standard eight. Choose Save as PDF in the print window to keep a copy."], ["Where are my scores stored?", "In your own browser, on this device. Nothing is sent to us. If you clear your browsing data or use a private window, the saved months go with it, so copy the link if you want a backup."], ["Who created the wheel of life?", "The exercise is credited to Paul J. Meyer, who founded Success Motivation Institute in 1960. Coaches have used versions of it ever since."]], "order": 1, "tag": "5 minutes", "card_sub": "Score seven areas of your life from 0 to 10, see the shape, and compare it over time.", "related": ["life-audit", "vision-board"]}
+<style>
+/* Wheel of life page only. Lets the hidden attribute win over the grid and flex rows in the side column, and fits the two-way switch on a phone. */
+.wheel-side [hidden] { display: none !important; }
+.set-pick .seg button { padding: 8px 10px; font-size: 14px; }
+</style>
 <section class="page-head gutter"><div class="wrap">
   <h1>Wheel of Life: a free online assessment</h1>
-  <p class="lede">Rate eight areas of your life from 1 to 10 and see the shape it makes. Save it, then come back next month and compare. It takes about five minutes.</p>
+  <p class="lede">Score the areas of your life from 0 to 10 and see the shape they make. Use the seven areas we use, or the standard eight. Save your wheel, then come back and compare. It takes about five minutes.</p>
   <div class="facts"><span>Free</span><span>No sign-up</span><span>Saves in your browser</span><span>Printable</span></div>
 </div></section>
 
@@ -11,12 +16,20 @@
       <div class="wheel-view">
         <svg id="wheel" viewBox="0 0 440 400" role="img" aria-label="Your wheel of life"></svg>
         <div class="legend"><span class="then" id="legend-then" hidden>Earlier</span><span class="now">This month</span></div>
-        <div class="blank-lines" aria-hidden="true"><span>Date:</span><span>Lowest area:</span><span>One step this month:</span><span>Rate again on:</span></div>
+        <p class="note center print-only">The centre of the wheel is 0 and the outer ring is 10.</p>
+        <div class="blank-lines" aria-hidden="true"><span>Date:</span><span>Lowest area:</span><span>One step this month:</span><span>Score again on:</span></div>
       </div>
       <div class="wheel-side">
+        <div class="field set-pick no-print">
+          <span class="lbl" id="set-lbl">Which areas?</span>
+          <div class="seg" role="group" aria-labelledby="set-lbl">
+            <button type="button" data-set="seven" aria-pressed="false">The seven we use</button>
+            <button type="button" data-set="eight" aria-pressed="false">The standard eight</button>
+          </div>
+        </div>
         <div>
-          <span class="lbl">How satisfied are you, 1 to 10?</span>
-          <p class="note">Score the last month, not your best week.</p>
+          <span class="lbl">How satisfied are you, 0 to 10?</span>
+          <p class="note">0 is not at all. 10 is completely. Score the last month, not your best week.</p>
         </div>
         <div class="sliders" id="sliders"></div>
         <div class="result" id="result" aria-live="polite"></div>
@@ -27,14 +40,16 @@
           <button class="btn btn-ghost" id="print-blank" type="button">Print a blank wheel</button>
         </div>
         <p class="toast" id="toast" role="status"></p>
+        <p class="note no-print">Small moves from one month to the next mean little. A single score is partly noise.</p>
         <div class="saved" id="saved" hidden>
-          <div class="saved-row"><label class="lbl" for="compare">Compare this month with</label><select id="compare"></select></div>
+          <div class="saved-row" id="compare-row"><label class="lbl" for="compare">Compare this month with</label><select id="compare"></select></div>
+          <p class="note" id="saved-other" hidden></p>
           <button class="linkish" id="forget" type="button">Delete my saved months</button>
         </div>
         <details class="edit">
-          <summary>Rename the eight areas</summary>
+          <summary>Rename the areas</summary>
           <div class="edit-grid" id="edit-grid"></div>
-          <p class="note" style="margin-top:10px;">Up to 18 letters each. <button class="linkish" id="reset-areas" type="button">Put the standard eight back</button></p>
+          <p class="note" style="margin-top:10px;">Up to 18 letters each. <button class="linkish" id="reset-areas" type="button">Put the original names back</button></p>
         </details>
       </div>
     </div>
@@ -43,12 +58,25 @@
 
 <section class="prose gutter"><div class="wrap">
   <h2>What is the wheel of life?</h2>
-  <p>The wheel of life is a one-page picture of how your life feels right now. You split a circle into eight areas, give each a score out of ten, and join the dots. The shape you get is your wheel.</p>
+  <p>The wheel of life is a one-page picture of how your life feels right now. You split a circle into areas, give each a score out of ten, and join the dots. The shape you get is your wheel.</p>
   <p>If the shape is round, the areas of your life are in step with each other. If it has flat sides or deep dents, some areas are being fed while others are going without. A wheel like that still turns, but you feel every bump.</p>
-  <p>It is popular with coaches because it is quick and honest. You do not need to write anything or explain yourself. Eight numbers are enough to show you where to look.</p>
+  <p>It is popular with coaches because it is quick. You do not need to write anything or explain yourself. A handful of numbers is enough to show you where to look.</p>
 
-  <h2 id="areas">The eight areas of the wheel of life</h2>
-  <p>These are the eight areas most wheels use. Change any of them with "Rename the eight areas" under the wheel.</p>
+  <h2 id="areas">The areas of the wheel of life</h2>
+  <p>This wheel comes with two sets of areas. Choose one under "Which areas?" next to the wheel. You can change any name with "Rename the areas".</p>
+  <h3>The seven we use</h3>
+  <p>This is the set the wheel opens on. Where the seven come from is explained in the next section.</p>
+  <div class="areas">
+    <div class="area"><b>How you live</b><span>Your standard of living. Your home, your comforts and what your money lets you do.</span></div>
+    <div class="area"><b>Health</b><span>Body and mind, as they are this month. Sleep, energy and mood all count.</span></div>
+    <div class="area"><b>Progress</b><span>What you are getting done in life. Work counts. So does anything else you are building.</span></div>
+    <div class="area"><b>People</b><span>Your close relationships. Partner, family and the friends you would ring first.</span></div>
+    <div class="area"><b>Safety</b><span>How safe and settled you feel, at home, at work and day to day.</span></div>
+    <div class="area"><b>Belonging</b><span>Feeling part of something. A neighbourhood, a team, a club or a group of friends.</span></div>
+    <div class="area"><b>The future</b><span>How secure the years ahead feel. Money, work and health, looked at from here.</span></div>
+  </div>
+  <h3>The standard eight areas of the wheel of life</h3>
+  <p>These are the eight areas most wheels use. Choose "The standard eight" to score them.</p>
   <div class="areas">
     <div class="area"><b>Career</b><span>Your work, paid or not. Do you find it worthwhile, and is it going somewhere you want to go?</span></div>
     <div class="area"><b>Money</b><span>Income, savings and debt. Can you cover what you need, and do you feel in control of it?</span></div>
@@ -60,35 +88,45 @@
     <div class="area"><b>Home</b><span>Where you live and work. Does the space around you help, or does it get in your way?</span></div>
   </div>
 
+  <h2 id="research">How well tested is the wheel of life?</h2>
+  <p>Not very, and it is worth being honest about that. The wheel of life is a coaching tool. It has no published validation. We could not find a study that tests whether the usual eight areas are the right ones, or whether the scores measure what they seem to.</p>
+  <p>It is still a useful picture, which is why this page exists. But the areas can be swapped for a set that has been tested. That is what "The seven we use" is.</p>
+  <p>The seven follow the seven domains of the Personal Wellbeing Index: standard of living, health, achieving in life, relationships, safety, community and future security. It is a short scale that asks how satisfied you are with each one, from 0 to 10 (<a href="https://doi.org/10.1023/A:1024704320683" rel="noopener">Cummins et al 2003</a>). The scale has been tested in published research. The names and descriptions on this page are our own words and have not been tested, so treat them as a plain version of the idea and not as the scale itself. We are not affiliated with the Personal Wellbeing Index or its authors.</p>
+  <p>The scores run from 0 to 10 with a label at each end only. That is the format the OECD guidelines recommend for satisfaction questions (<a href="https://doi.org/10.1787/9789264191655-en" rel="noopener">OECD 2013</a>).</p>
+  <p>If you came for the classic wheel, choose "The standard eight". Everything on this page works the same way with either set.</p>
+  <p>The studies behind the rest of the method, and how strong each one is, are on <a href="{{REL}}the-research/">the research page</a>.</p>
+
   <h2>How to score your wheel honestly</h2>
   <ol>
+    <li><b>Know the two ends.</b> 0 means not at all satisfied. 10 means completely satisfied. Nothing in between has a label, so do not hunt for the perfect number.</li>
     <li><b>Score satisfaction, not achievement.</b> A modest salary you are happy with can be an 8. A big one that leaves you anxious can be a 4.</li>
     <li><b>Use the last month.</b> One great weekend or one bad Tuesday should not set the score.</li>
     <li><b>Go with your first number.</b> If you spend more than ten seconds on an area, you are negotiating with yourself.</li>
-    <li><b>Do not compare.</b> Your 6 is not anyone else's 6. The only fair comparison is you, last month.</li>
+    <li><b>Do not compare.</b> Your 6 is not anyone else's 6. The only fair comparison is you, last time.</li>
     <li><b>Avoid the safe middle.</b> If every area is a 5 or a 6, push each one up or down until it feels true.</li>
   </ol>
 
   <h2>What your wheel is telling you</h2>
-  <p>Do not add the scores up. A total hides the one thing the wheel is good at showing, which is the shape.</p>
+  <p>Do not add the scores up or take an average. A total hides the one thing the wheel is good at showing, which is the shape.</p>
   <h3>Look at the lowest two areas</h3>
-  <p>These are where a small change will be felt most. The tool names them for you under the sliders. Pick one. Working on all your low areas at once is how plans fall over by February.</p>
+  <p>These are where a small change will be felt most. The tool names them for you under the sliders. Pick one. Working on all your low areas at once is how plans fall over.</p>
   <h3>Look at the gap</h3>
   <p>The gap is your highest score minus your lowest. A gap of five or more means one part of your life is running well ahead of another. Often the high area is paying for itself with time taken from the low one.</p>
   <h3>Look at what surprised you</h3>
-  <p>The most useful score is the one you did not expect. If you gave Fun a 3 without thinking, that is worth more attention than a 3 you have known about for years.</p>
+  <p>The most useful score is the one you did not expect. If you gave Health a 3 without thinking, that is worth more attention than a 3 you have known about for years.</p>
 
   <h2>Why saving it and coming back matters</h2>
-  <p>A single wheel is a photograph. It tells you where you are today. Two wheels a month apart tell you which way you are moving, and that is the part you can act on.</p>
-  <p>That is why this page has a Save button. Save this month, and next month the earlier wheel appears behind the new one in blue. You can see at a glance what has grown and what you have let slide. Most online wheels let you fill one in once and leave. This one is built to be repeated.</p>
-  <p>The first of the month is a good day for it. It takes five minutes, and after three or four months you will have a clearer record of your year than any diary gives you.</p>
+  <p>A single wheel is a photograph. It tells you where you are today. Two wheels some time apart tell you which way you are moving, and that is the part you can act on.</p>
+  <p>That is why this page has a Save button. Save this month, and when you come back the earlier wheel appears behind the new one in blue. You can compare with any month you have saved. Most online wheels let you fill one in once and leave. This one is built to be repeated.</p>
+  <p>Read the comparison with care. Small moves from one month to the next mean little, because a single score is partly noise. Your mood on the day moves it, and first-time scores tend to run high (<a href="https://doi.org/10.1073/pnas.1712277115" rel="noopener">Shrout et al 2018</a>). Nobody has studied monthly scores of life areas, so take this as caution and not as a rule. A move of a point or two in one month is not news. A bigger move, or a small one that holds for a few months, is worth a look.</p>
+  <p>Once a quarter is often enough. The first day of a month is easy to remember. It takes five minutes, and after a few saves you have a simple record of your year.</p>
 
   <h2>A wheel of life template to print</h2>
-  <p>If you would rather use pen and paper, press "Print a blank wheel" under the tool. You get an empty wheel with your eight area names and lines for the date, your lowest area and one step for the month. Choose "Save as PDF" in the print window if you want a file to keep or send to someone.</p>
+  <p>If you would rather use pen and paper, press "Print a blank wheel" under the tool. You get an empty wheel with the area names on screen, seven or eight, and lines for the date, your lowest area and one step for the month. Choose "Save as PDF" in the print window if you want a file to keep or send to someone.</p>
   <p>"Print my wheel" prints the wheel with your scores on it.</p>
 
   <h2>Questions about the wheel of life</h2>
   {{FAQ}}
 
-  <p class="credit">The wheel of life exercise is credited to Paul J. Meyer, founder of Success Motivation Institute. "Wheel of Life" is a registered trade mark of its owner in some countries. This page is an independent tool and is not connected with them.</p>
+  <p class="credit">The wheel of life exercise is credited to Paul J. Meyer, founder of Success Motivation Institute. "Wheel of Life" is a registered trade mark of its owner in some countries. This page is an independent tool and is not connected with them. The seven areas follow the seven domains of the Personal Wellbeing Index, put in our own words. We are not affiliated with the Personal Wellbeing Index or its authors.</p>
 </div></section>

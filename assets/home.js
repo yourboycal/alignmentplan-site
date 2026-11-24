@@ -1,9 +1,9 @@
-/* Home page: draws the two life wheels in the product screens and wires the sliders under the big one.
-   The eight areas are the same standard coaching areas the wheel of life tool uses. */
+/* Home page: draws the life wheels in the product screens and wires the sliders under the big one.
+   Seven areas, scored 0 to 10. They are the seven the method uses (see method/alignment-method.md). */
 (function () {
-  var areas = ["Career", "Money", "Health", "Family and friends", "Love", "Personal growth", "Fun", "Home"];
-  var DEC = [8, 5, 4, 7, 6, 6, 5, 7];
-  var NOW = [8, 5, 6, 7, 6, 7, 4, 7];
+  var areas = ["How you live", "Health", "Progress", "People", "Safety", "Belonging", "The future"];
+  var DEC = [6, 4, 5, 7, 7, 6, 5];
+  var NOW = [6, 6, 6, 7, 7, 7, 5];
   var now = NOW;
   var NS = "http://www.w3.org/2000/svg";
 
@@ -56,7 +56,7 @@
     var row = document.createElement("div"); row.className = "dial";
     var id = "area-" + i;
     row.innerHTML = '<label for="' + id + '">' + name + '</label><output id="' + id + '-out" for="' + id + '">' + now[i] + '</output>' +
-      '<input id="' + id + '" type="range" min="1" max="10" step="1" value="' + now[i] + '">';
+      '<input id="' + id + '" type="range" min="0" max="10" step="1" value="' + now[i] + '">';
     box.appendChild(row);
     var input = row.querySelector("input"), out = row.querySelector("output");
     input.addEventListener("input", function () {

@@ -1,5 +1,20 @@
-{"slug": "vision-board", "nav": "Vision board", "order": 2, "kind": "tool", "app_name": "Vision board maker", "script": ["canvas-kit.js", "board.js"], "crumb": "Vision board", "tag": "15 minutes", "title": "How to make a vision board: free online maker and template", "description": "Make a vision board online with your own photos and words. Free maker and printable template, no sign-up. Save as an image or a phone wallpaper.", "og_title": "Vision board maker", "og_sub": "Your photos, your words. Save it as an image or a wallpaper.", "card_sub": "Eight squares for your own photos and words. Save as an image, a phone wallpaper or a print.", "related": ["yearly-goals-template", "bingo-card"], "faq": [["How do I make a vision board online for free?", "Use the maker at the top of this page. Type a few words into each of the eight squares, add your own photos where you have them, and put the year and one word in the middle. Then press Save as image. It is free and needs no sign-up."], ["What should I put on my vision board?", "One thing you want for each area of your life: career, money, health, family and friends, love, personal growth, fun and home. Be specific. A distance to run, a number to save or a place to visit works better than a general wish, because you will know when it has happened."], ["Do vision boards actually work?", "Not on their own. Research suggests that picturing a result, without picturing the work, does little and can even reduce the energy you put in. A vision board helps when each picture is paired with a next step and you look at the board often."], ["How do I make a vision board on my phone?", "Open this page on your phone, fill in the squares and add photos from your camera roll. Set the shape to Phone wallpaper, press Save as image and choose Save Image. Then set it as your lock screen from your photos app."], ["Is there a vision board template I can print?", "Yes. Press Print a blank template to get nine empty squares with your area names, ready for cuttings and a pen. Choose Save as PDF in the print window to keep it as a file. Print my board prints your finished board."], ["Are my photos uploaded anywhere?", "No. Your photos are shrunk and stored in your own browser on this device. They are never sent to us or to anyone else. Clearing your browsing data removes them, so save your board as an image if you want to keep it."], ["When is the best time to make a vision board?", "Any time you have a quiet hour. Late December and early January are popular because a new year is a natural point to take stock. It works just as well on a birthday, after a big change, or on an ordinary Sunday."]]}
-<section class="page-head gutter"><div class="wrap">
+{"slug": "vision-board", "nav": "Vision board", "order": 2, "kind": "tool", "app_name": "Vision board maker", "script": ["canvas-kit.js", "board.js"], "crumb": "Vision board", "tag": "15 minutes", "title": "How to make a vision board: free online maker and template", "description": "Make a vision board online with your own photos and words. Free maker and printable template, no sign-up. Save as an image or a phone wallpaper.", "og_title": "Vision board maker", "og_sub": "Your photos, your words. Save it as an image or a wallpaper.", "card_sub": "Eight squares for your photos and words, with your main goal in the middle. Save as an image, a wallpaper or a print.", "related": ["yearly-goals-template", "bingo-card"], "faq": [["How do I make a vision board online for free?", "Use the maker at the top of this page. Type a few words into each of the eight squares, add your own photos where you have them, and put the year and your main goal in the middle. Then press Save as image. It is free and needs no sign-up."], ["What should I put on my vision board?", "One thing you want for each area of your life: career, money, health, family and friends, love, personal growth, fun and home. Be specific. A distance to run, a number to save or a place to visit works better than a general wish, because you will know when it has happened."], ["Do vision boards actually work?", "Not on their own. Research suggests that picturing success on its own makes people work less hard. Picturing it and then naming what stands in the way does better. That is why this board has a box underneath for the obstacle and one plan for it."], ["What is the box under the board for?", "It is for the thing most likely to get in the way of your main goal, and what you will do when it happens. You write it as one line: \"If (obstacle), then I will (action)\". It prints under your board. It is left out of the saved image, so your wallpaper stays clean."], ["How do I make a vision board on my phone?", "Open this page on your phone, fill in the squares and add photos from your camera roll. Set the shape to Phone wallpaper, press Save as image and choose Save Image. Then set it as your lock screen from your photos app."], ["Is there a vision board template I can print?", "Yes. Press Print a blank template to get nine empty squares with your area names, and an empty box underneath for what might get in the way. It is ready for cuttings and a pen. Choose Save as PDF in the print window to keep it as a file. Print my board prints your finished board."], ["Are my photos uploaded anywhere?", "No. Your photos are shrunk and stored in your own browser on this device. They are never sent to us or to anyone else. Clearing your browsing data removes them, so save your board as an image if you want to keep it."], ["When is the best time to make a vision board?", "Any time you have a quiet hour. Late December and early January are popular because a new year is a natural point to take stock. It works just as well on a birthday, after a big change, or on an ordinary Sunday."]]}
+<style>
+.mid-row { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); gap: 12px; }
+.way-box { margin-top: 24px; gap: 12px; }
+@media (max-width: 480px) {
+  .mid-row { grid-template-columns: 1fr; }
+}
+@media print {
+  .way-box { background: none; padding: 0; margin: 5mm auto 0; max-width: 165mm; gap: 2mm; break-inside: avoid; }
+  .way-box .field-row { grid-template-columns: 1fr; gap: 2mm; }
+  .way-box .field { gap: 0; }
+  .way-box .field input[type="text"] { border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 1mm 0; font-size: 10pt; background: none; }
+  .way-box ::placeholder { color: transparent; }
+  .way-box.is-blank .field input[type="text"] { color: transparent; }
+}
+</style>
+<section class="page-head gutter no-print"><div class="wrap">
   <h1>How to make a vision board</h1>
   <p class="lede">Make one right here, with your own photos and words. It is a free online vision board maker and a printable template in one. Save it as an image, set it as your phone wallpaper, or print it for the wall.</p>
   <div class="facts"><span>Free</span><span>No sign-up</span><span>Your photos stay on your device</span><span>Image, wallpaper or print</span></div>
@@ -13,9 +28,9 @@
         <p class="note center no-print">This is your board. It changes as you type.</p>
       </div>
       <div class="duo-side">
-        <div class="field-row">
+        <div class="mid-row">
           <div class="field"><label class="lbl" for="b-title">In the middle</label><input id="b-title" type="text" maxlength="12" value="2027" autocomplete="off"></div>
-          <div class="field"><label class="lbl" for="b-word">Your word for the year</label><input id="b-word" type="text" maxlength="22" placeholder="Steady" autocomplete="off"></div>
+          <div class="field"><label class="lbl" for="b-goal">Your main goal</label><input id="b-goal" type="text" maxlength="60" placeholder="Finally start the business" autocomplete="off"></div>
         </div>
         <div>
           <span class="lbl">Your eight squares</span>
@@ -38,6 +53,18 @@
         <p class="note">Your words and photos stay in this browser. Nothing is uploaded. <button class="linkish" id="clear" type="button">Start again</button></p>
       </div>
     </div>
+    <div class="callout way-box" id="way-box">
+      <div class="field">
+        <label class="lbl" for="b-way">What might get in the way</label>
+        <p class="note no-print" id="b-way-note">Think of your main goal. What in you is most likely to stop you? Name it, then decide now what you will do when it happens.</p>
+        <input id="b-way" type="text" maxlength="90" placeholder="I get home tired and put it off" autocomplete="off" aria-describedby="b-way-note">
+      </div>
+      <div class="field-row">
+        <div class="field"><label class="lbl" for="b-if">If</label><input id="b-if" type="text" maxlength="80" placeholder="I am too tired after work" autocomplete="off"></div>
+        <div class="field"><label class="lbl" for="b-then">Then I will</label><input id="b-then" type="text" maxlength="80" placeholder="do twenty minutes before dinner" autocomplete="off"></div>
+      </div>
+      <p class="note no-print">This box saves with your board and prints under it. It is left out of the image you save.</p>
+    </div>
   </div>
 </div></section>
 
@@ -46,14 +73,15 @@
   <p>A vision board is a single page of pictures and words that shows the life you are working towards. You choose an image or a phrase for each thing you want, put them together, and keep the result where you will see it every day.</p>
   <p>People used to make them with magazines, scissors and glue. Most are now made on a screen and kept as a phone wallpaper. The point is the same. It is a daily reminder of what you decided mattered, on a day when you had time to think about it.</p>
 
-  <h2>How to make a vision board in six steps</h2>
+  <h2>How to make a vision board in seven steps</h2>
   <ol>
     <li><b>Decide what you want before you look for pictures.</b> Start with words. If you begin with images, you end up with a board of things that look nice. The <a href="{{REL}}wheel-of-life/">wheel of life</a> takes five minutes and shows you which areas of your life need the most attention.</li>
     <li><b>Give each area of your life one square.</b> The maker above starts with eight: career, money, health, family and friends, love, personal growth, fun and home. Rename any that do not fit you.</li>
     <li><b>Write a few words in each square.</b> Be specific. "Run 5k without stopping" is better than "get fit", because you will know when it has happened.</li>
     <li><b>Add a photo where you have a good one.</b> Your own photos work best: the place, the person, the house, the finish line. A stock picture of a stranger on a beach is easy to ignore.</li>
-    <li><b>Put the year in the middle, and one word for it.</b> The word is your focus. It is the thing you want the whole year to be about.</li>
-    <li><b>Save it and put it where you will see it.</b> Press "Save as image" for a picture, or switch the shape to "Phone wallpaper" first. Press "Print my board" for the fridge or the wall by your desk.</li>
+    <li><b>Put the year in the middle, with your main goal under it.</b> One goal, in a few words. If the year is about one thing, this is it.</li>
+    <li><b>Name what might get in the way.</b> The box under the board asks what is most likely to stop you, and what you will do when it does. It takes two minutes, and it is the part most vision boards leave out.</li>
+    <li><b>Save it and put it where you will see it.</b> Press "Save as image" for a picture, or switch the shape to "Phone wallpaper" first. Press "Print my board" for the fridge or the wall by your desk. The print includes the box. The image does not.</li>
   </ol>
 
   <h2>What to put on a vision board: ideas for each area</h2>
@@ -70,15 +98,17 @@
   </div>
 
   <h2>Do vision boards work? What the research says</h2>
-  <p>A vision board on its own will not change much, and it is worth being honest about that. Two studies explain why, and what to do about it.</p>
+  <p>A vision board on its own will not change much, and it is worth being honest about that. Three pieces of research explain why, and what to do about it.</p>
   <p>The first looked at students before an exam. Those who spent a few minutes each day picturing themselves studying went on to study more and get better grades. Picturing the good grade itself did not bring the same gain. Imagining the work helped more than imagining the result.<sup><a href="#source-1">1</a></sup></p>
   <p>The second found that daydreaming about an ideal future can leave you with less energy to chase it. Across four experiments, people who imagined everything going perfectly were less energised afterwards than people who pictured the future more critically. A lovely daydream can feel like the job is already done.<sup><a href="#source-2">2</a></sup></p>
-  <p>Neither study tested vision boards directly. But together they point the same way. Pictures of the result are a start. What moves you is knowing the next step.</p>
+  <p>The third compared people who only pictured the result with people who pictured it and then thought about what stood in the way. The second group committed more firmly to the goal, as long as they expected to be able to reach it.<sup><a href="#source-3">3</a></sup> Later reviews put the lift at modest, and most of this work comes from one research group.<sup><a href="#source-4">4</a></sup></p>
+  <p>None of these studies tested vision boards directly. But together they point the same way. Picturing success on its own makes people work less hard. Picturing it and then naming what stands in the way does better. That is why this maker has a box under the board.</p>
 
   <h2>How to make a vision board that actually works</h2>
   <ol>
-    <li><b>Give every square a first step.</b> Under "Run 5k without stopping", the step might be "walk for twenty minutes on Monday". The <a href="{{REL}}yearly-goals-template/">yearly goals template</a> breaks a goal into a step for every month.</li>
-    <li><b>Name what will get in the way.</b> For each square, ask what usually stops you. Then decide now what you will do when it happens.</li>
+    <li><b>Give every square a first step.</b> Under "Run 5k without stopping", the step might be "walk for twenty minutes on Monday". The <a href="{{REL}}yearly-goals-template/">yearly goals template</a> turns a goal into a weekly action and a step for every month.</li>
+    <li><b>Name what will get in the way of your main goal.</b> Use the box under the board. Write the obstacle, then one plan: "If (obstacle), then I will (action)". Plans in this form have been tested hundreds of times. On average they help, though less outside the lab than in it.<sup><a href="#source-5">5</a></sup></li>
+    <li><b>Make one plan, not eight.</b> In one set of experiments, if-then plans stopped helping when people made them for several goals at once.<sup><a href="#source-6">6</a></sup> That is thin evidence, but it is why the box is about your main goal only.</li>
     <li><b>Keep it in sight.</b> A board in a drawer does nothing. A lock screen gets looked at dozens of times a day.</li>
     <li><b>Check it on the first of the month.</b> Ask one question of each square: did I do anything about this? Ten minutes is enough.</li>
     <li><b>Change it when you change.</b> If a square stops mattering, replace it. The board should describe what you want, not what you wanted in January.</li>
@@ -89,8 +119,8 @@
   <p>The wallpaper shape leaves space at the top for the clock and at the bottom for the buttons on your lock screen. Set it from your photos app in the usual way.</p>
 
   <h2>A vision board template to print</h2>
-  <p>If you would rather use scissors and glue, press "Print a blank template". You get nine empty squares with your eight area names and the year in the middle, ready for magazine cuttings and a pen. Choose "Save as PDF" in the print window if you want a file.</p>
-  <p>"Print my board" prints the board as you have made it, photos included.</p>
+  <p>If you would rather use scissors and glue, press "Print a blank template". You get nine empty squares with your eight area names and the year in the middle, ready for magazine cuttings and a pen. Under them is an empty box for what might get in the way. Choose "Save as PDF" in the print window if you want a file.</p>
+  <p>"Print my board" prints the board as you have made it, photos included, with your obstacle and your plan underneath.</p>
 
   <h2>Questions about vision boards</h2>
   {{FAQ}}
@@ -99,5 +129,9 @@
   <ol class="sources">
     <li id="source-1">Pham, L. B. and Taylor, S. E. (1999). From thought to action: effects of process-versus outcome-based mental simulations on performance. <i>Personality and Social Psychology Bulletin</i>, 25(2), 250 to 260. <a href="https://doi.org/10.1177/0146167299025002010" rel="noopener">doi.org/10.1177/0146167299025002010</a></li>
     <li id="source-2">Kappes, H. B. and Oettingen, G. (2011). Positive fantasies about idealized futures sap energy. <i>Journal of Experimental Social Psychology</i>, 47(4), 719 to 729. <a href="https://doi.org/10.1016/j.jesp.2011.02.003" rel="noopener">doi.org/10.1016/j.jesp.2011.02.003</a></li>
+    <li id="source-3">Oettingen et al (2001). <a href="https://doi.org/10.1037/0022-3514.80.5.736" rel="noopener">doi.org/10.1037/0022-3514.80.5.736</a></li>
+    <li id="source-4">Cross and Sheffield (2019). <a href="https://doi.org/10.1080/17437199.2019.1594332" rel="noopener">doi.org/10.1080/17437199.2019.1594332</a></li>
+    <li id="source-5">Sheeran, Listrom and Gollwitzer (2024). <a href="https://doi.org/10.1080/10463283.2024.2334563" rel="noopener">doi.org/10.1080/10463283.2024.2334563</a></li>
+    <li id="source-6">Dalton and Spiller (2012). <a href="https://doi.org/10.1086/664500" rel="noopener">doi.org/10.1086/664500</a></li>
   </ol>
 </div></section>

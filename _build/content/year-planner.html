@@ -1,5 +1,25 @@
-{"slug": "year-planner", "nav": "Year planner 2027", "in_nav": false, "order": 5, "kind": "tool", "app_name": "Year planner 2027", "script": "planner.js", "crumb": "Year planner 2027", "tag": "Printable", "title": "Year planner 2027: free printable PDF, A4 or A3", "description": "A free printable year planner for 2027 with UK bank holidays. Add your own dates, choose a wall planner or month grids, then print or save as a PDF.", "og_title": "Year planner 2027", "og_sub": "Free and printable, with UK bank holidays.", "card_sub": "The whole of 2027 on one page with UK bank holidays. Add your dates, then print or save as a PDF.", "related": ["yearly-goals-template", "bingo-card"], "faq": [["Is this 2027 year planner free to print?", "Yes. It is free, needs no sign-up and has no watermark across the page. Press Print or save as PDF and it prints in landscape on one sheet of A4. It can be scaled up to A3."], ["How do I save the year planner as a PDF?", "Press Print or save as PDF, then choose Save as PDF as the printer in the print window. On a phone, choose Print and then share or save the preview as a PDF."], ["Does the planner show UK bank holidays?", "Yes. It shows the bank holidays for England and Wales, and you can switch to Scotland or Northern Ireland or hide them. The dates come from the official list on gov.uk."], ["Can I add my own dates to the planner?", "Yes. Choose a date, give it a short name and press Add to planner. Your dates are marked in green and saved in your own browser, so they are still there when you come back on the same device."], ["Can I print the year planner on A3?", "Yes. Choose A3 as the paper size in the print window and set the scale to 140, so the planner fills the larger sheet. If your printer only takes A4, save it as a PDF and take the file to a print shop."], ["Does the week start on Monday?", "Yes. In the month grids the week runs Monday to Sunday, which is the usual layout in the UK. The wall planner shows the day of the week beside every date."], ["Is there a 2028 year planner?", "Yes. Change the year to 2028 at the top of the planner. The bank holidays and the days of the week update to match."]]}
-<style>@page { size: landscape; margin: 8mm; }</style>
+{"slug": "year-planner", "nav": "Year planner 2027", "in_nav": false, "order": 5, "kind": "tool", "app_name": "Year planner 2027", "script": "planner.js", "crumb": "Year planner 2027", "tag": "Printable", "title": "Year planner 2027: free printable PDF, A4 or A3", "description": "A free printable year planner for 2027 with UK bank holidays. Add your own dates, choose a wall planner or month grids, then print or save as a PDF.", "og_title": "Year planner 2027", "og_sub": "Free and printable, with UK bank holidays.", "card_sub": "The whole of 2027 on one page with UK bank holidays. Add your dates, then print or save as a PDF.", "related": ["yearly-goals-template", "bingo-card"], "faq": [["Is this 2027 year planner free to print?", "Yes. It is free, needs no sign-up and has no watermark across the page. Press Print or save as PDF and it prints in landscape on one sheet of A4. It can be scaled up to A3."], ["How do I save the year planner as a PDF?", "Press Print or save as PDF, then choose Save as PDF as the printer in the print window. On a phone, choose Print and then share or save the preview as a PDF."], ["Does the planner show UK bank holidays?", "Yes. It shows the bank holidays for England and Wales, and you can switch to Scotland or Northern Ireland or hide them. The dates come from the official list on gov.uk."], ["Can I add my own dates to the planner?", "Yes. Choose a date, give it a short name and press Add to planner. Your dates are marked in green and saved in your own browser, so they are still there when you come back on the same device."], ["What is a pass week?", "A pass week is a week you can skip without the plan counting as broken. Switch on pass weeks and the planner shows two boxes for each quarter. Tick one when you use it. They print at the top of the page."], ["Can I print the year planner on A3?", "Yes. Choose A3 as the paper size in the print window and set the scale to 140, so the planner fills the larger sheet. If your printer only takes A4, save it as a PDF and take the file to a print shop."], ["Does the week start on Monday?", "Yes. In the month grids the week runs Monday to Sunday, which is the usual layout in the UK. The wall planner shows the day of the week beside every date."], ["Is there a 2028 year planner?", "Yes. Change the year to 2028 at the top of the planner. The bank holidays and the days of the week update to match."]]}
+<style>
+@page { size: landscape; margin: 8mm; }
+.pass-opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; align-items: end; margin-top: 16px; }
+.pass-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-top: 16px; font-size: 14px; }
+.pass-row[hidden] { display: none; }
+.pass-row .pass-name { font-weight: 600; }
+.pass-row .pass-q { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink-2); }
+.pass-row button { font: inherit; font-size: 18px; font-weight: 700; line-height: 1; width: 32px; height: 32px; padding: 0; border-radius: 8px; border: 2px solid var(--line); background: var(--card); color: #fff; cursor: pointer; }
+.pass-row button:hover { border-color: var(--ink-2); }
+.pass-row button[aria-pressed="true"] { background: var(--s3); border-color: var(--s3); }
+@media (max-width: 640px) {
+  .pass-opt { grid-template-columns: 1fr; }
+}
+@media print {
+  .pass-print { display: inline-flex; align-items: center; gap: 5mm; font-size: 8pt; white-space: nowrap; }
+  .pass-print:empty { display: none; }
+  .pass-print .pass-name { font-weight: 600; }
+  .pass-print .pass-q { display: inline-flex; align-items: center; gap: 1.2mm; }
+  .pass-print i { display: inline-block; box-sizing: border-box; width: 3.4mm; height: 3.4mm; border: 1px solid #555; font-style: normal; font-size: 8pt; line-height: 3mm; text-align: center; }
+}
+</style>
 <section class="page-head gutter no-print"><div class="wrap">
   <h1>Year planner 2027: free and printable</h1>
   <p class="lede">The whole of 2027 on one page, with UK bank holidays marked. Add your own dates, then print it or save it as a PDF. It fits A4 and scales up to A3.</p>
@@ -20,13 +40,18 @@
       <button class="btn btn-ghost" type="submit">Add to planner</button>
     </form>
     <ul class="chips" id="p-chips" aria-label="Your dates"></ul>
+    <div class="pass-opt no-print">
+      <div class="field"><span class="lbl" id="pass-lbl">Pass weeks (optional)</span><div class="seg" role="group" aria-labelledby="pass-lbl"><button type="button" data-pass="off" aria-pressed="true">Off</button><button type="button" data-pass="on" aria-pressed="false">Two a quarter</button></div></div>
+      <p class="note">A pass week is a week you can skip without the plan counting as broken. You get two in each quarter. Tick a box when you use one.</p>
+    </div>
     <div class="actions" style="margin-top:16px;">
       <button class="btn btn-green" id="print" type="button">Print or save as PDF</button>
     </div>
     <p class="toast" id="toast" role="status"></p>
     <p class="note no-print"><span id="save-status">Your dates stay in this browser</span>. Nothing you type is sent to us. <button class="linkish" id="clear" type="button">Clear my dates</button></p>
 
-    <div class="planner-head print-only"><b id="p-head-year">2027 year planner</b><span id="p-head-focus"></span></div>
+    <div class="planner-head print-only"><b id="p-head-year">2027 year planner</b><span class="pass-print" id="p-head-pass"></span><span id="p-head-focus"></span></div>
+    <div class="pass-row no-print" id="p-pass-row" hidden></div>
     <div class="planner-wrap" id="planner" tabindex="0" role="region" aria-label="Year planner"></div>
     <ul class="key" id="p-key"></ul>
     <p class="print-only planner-credit" id="p-credit"></p>
@@ -43,6 +68,10 @@
     <li><b>For a PDF,</b> choose "Save as PDF" as the printer. You can then send the file to a print shop or keep it on your phone.</li>
   </ol>
   <p>If the colours do not print, switch on "Background graphics" in the print window. It is under "More settings" in most browsers.</p>
+
+  <h2>Pass weeks: two a quarter</h2>
+  <p>A pass week is a week you can skip without the plan counting as broken. Switch on "Pass weeks" and the planner shows two boxes for each quarter, on screen and at the top of the printed page. Tick one when you use it, and carry on the week after.</p>
+  <p>Plans with a little slack built in tend to be kept to for longer than plans that need a perfect run. <a href="{{REL}}the-research/">The research page</a> has the study behind that.</p>
 
   <h2>UK bank holidays in 2027</h2>
   <p>England and Wales have eight bank holidays in 2027. Christmas Day falls on a Saturday and Boxing Day on a Sunday, so both days off move to the following Monday and Tuesday.</p>

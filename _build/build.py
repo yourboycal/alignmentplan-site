@@ -48,6 +48,45 @@ def step(p):
     return p.get("kind") == "step"
 
 
+def hub(p):
+    """The guides page: one page that lists every written guide, in groups. Its groups are set in its settings line."""
+    return p.get("kind") == "hub"
+
+
+def listed(p):
+    """What the home page cards, the footer and the 404 page show: the free tools and the comparison.
+    Written guides are not listed there one by one; they are reached from the guides page."""
+    return p.get("kind") in ("tool", "article")
+
+
+def guides_page(pages):
+    return next((p for p in pages if hub(p)), None)
+
+
+def guides_html(page, pages, rel):
+    """The body of the guides page: a heading and a grid of cards for each group named in its settings line."""
+    by_slug = {p["slug"]: p for p in pages}
+    guides = [p["slug"] for p in pages if p.get("kind") == "guide"]
+    seen, out = [], []
+    for title, intro, slugs in page["groups"]:
+        cards = []
+        for x in slugs:
+            if x not in by_slug or by_slug[x].get("kind") != "guide":
+                problems.append("guides page lists something that is not a guide: " + x)
+                continue
+            seen.append(x)
+            g = by_slug[x]
+            cards.append('<a href="{rel}{slug}/"><span class="tag">{tag}</span><b>{name}</b><span class="sub">{sub}</span><span class="go">Read</span></a>'.format(
+                rel=rel, slug=x, tag=esc(g["tag"]), name=esc(g["og_title"]), sub=esc(g["card_sub"])))
+        out.append('<section class="guide-group gutter"><div class="wrap">\n'
+                   '  <div class="sec-head"><h2>{t}</h2><p>{i}</p></div>\n'
+                   '  <div class="hub">\n    {c}\n  </div>\n</div></section>'.format(t=esc(title), i=esc(intro), c="\n    ".join(cards)))
+    for x in guides:
+        if seen.count(x) != 1:
+            problems.append("guide /{}/ must be in exactly one group on the guides page (it is in {})".format(x, seen.count(x)))
+    return "\n\n".join(out), len(guides)
+
+
 def waitlist_html(n, ghost="", note=True):
     """note=False leaves out the small print under the box. The hero uses that, to keep the header short."""
     if WAITLIST.get("action"):
@@ -103,7 +142,7 @@ def nav(rel, current, pages):
 
 def footer(rel, pages):
     links = '<a href="{rel}">Home</a>'.format(rel=rel) + "".join(
-        '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if not step(p))
+        '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") == "legal")
     return ('<footer class="gutter"><div class="wrap">\n'
             '  <p>{brand}. Your scores and answers stay in your own browser.</p>\n'
             '  <nav aria-label="Footer">{links}</nav>\n'
@@ -179,16 +218,25 @@ def questions_html(parts):
     return "\n\n".join(out), n
 
 
-def graph(page, url):
+def graph(page, url, pages=()):
+    trail = [("Home", BASE)]
+    top = guides_page(pages)
+    if page.get("kind") == "guide" and top:
+        trail.append((top["crumb"], BASE + top["slug"] + "/"))
+    trail.append((page["crumb"], url))
     g = [
         {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": page["title"], "description": page["description"],
          "isPartOf": {"@id": SITE_ID}, "inLanguage": "en-GB", "dateModified": TODAY},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
-            {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": url}]},
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]},
     ]
+    if hub(page):
+        by_slug = {p["slug"]: p for p in pages}
+        order = [x for _, _, slugs in page["groups"] for x in slugs if x in by_slug]
+        g.append({"@type": "ItemList", "name": page["crumb"], "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": by_slug[x]["og_title"], "url": BASE + x + "/"} for i, x in enumerate(order)]})
     if page.get("kind") == "tool":
         g.append({"@type": "WebApplication", "name": page["app_name"], "url": url, "applicationCategory": "LifestyleApplication",
                   "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
@@ -235,6 +283,9 @@ def build_page(page, pages):
     else:
         holder = inbox.format(extra=" For now the waiting list is simply the emails people send us.")
     body = body.replace("{{LIST_HOLDER}}", holder)
+    if hub(page):
+        ghtml, count = guides_html(page, pages, rel)
+        body = body.replace("{{GUIDES}}", ghtml).replace("{{GUIDE_COUNT}}", str(count))
     if page.get("faq"):
         body = body.replace("{{FAQ}}", faq_html(page["faq"]))
     if page.get("questions"):
@@ -242,12 +293,14 @@ def build_page(page, pages):
         qhtml, n = questions_html(parts)
         body = body.replace("{{QUESTIONS}}", qhtml)
         page["question_count"] = n
-    crumbs = ('<div class="crumbs gutter"><div class="wrap"><a href="{rel}">Home</a> / {c}</div></div>').format(rel=rel, c=esc(page["crumb"]))
+    top = guides_page(pages)
+    mid = '<a href="{rel}{s}/">{n}</a> / '.format(rel=rel, s=top["slug"], n=esc(top["crumb"])) if page.get("kind") == "guide" and top else ""
+    crumbs = ('<div class="crumbs gutter"><div class="wrap"><a href="{rel}">Home</a> / {mid}{c}</div></div>').format(rel=rel, mid=mid, c=esc(page["crumb"]))
     names = page.get("script") or []
     if isinstance(names, str):
         names = [names]
     script = "".join('<script src="{rel}assets/{s}" defer></script>\n'.format(rel=rel, s=n) for n in names)
-    doc = (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url),
+    doc = (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url, pages),
                 robots='<meta name="robots" content="noindex">\n' if step(page) else "")
            + "<body>\n" + nav(rel, page["slug"], pages) + "\n" + crumbs + "\n<main>\n" + body.strip() + "\n</main>\n"
            + ("" if aside(page) else offer(rel, page["slug"], pages) + "\n") + footer(rel, pages) + "\n" + script + "</body>\n</html>\n")
@@ -265,11 +318,17 @@ def build_home(pages):
     meta = json.loads(first)
     check("home", meta["title"], meta["description"])
     all_pages = pages
-    pages = [p for p in pages if not aside(p)]  # the privacy page is linked from the footer, not shown as a tool
+    pages = [p for p in pages if listed(p)]  # the tools and the comparison; guides sit behind one link to the guides page
     cards = "\n    ".join(
         '<a href="{slug}/"><span class="tag">{tag}</span><b>{name}</b><span class="sub">{sub}</span><span class="go">Open</span></a>'.format(
             slug=p["slug"], tag=esc(p["tag"]), name=esc(p["og_title"]), sub=esc(p["card_sub"])) for p in pages)
     body = body.replace("{{TOOLS}}", cards).replace("{{EMAIL}}", CONTACT)
+    top = guides_page(all_pages)
+    count = sum(1 for p in all_pages if p.get("kind") == "guide")
+    body = body.replace("{{GUIDES_LINK}}", (
+        '<a class="guides-link" href="{slug}/"><span class="tag">{n} guides</span><b>{name}</b>'
+        '<span class="sub">{sub}</span><span class="go">See all guides</span></a>').format(
+            slug=top["slug"], n=count, name=esc(top["og_title"]), sub=esc(top["card_sub"])) if top else "")
     body = body.replace("{{WAITLIST_TOP}}", waitlist_html(1, '<a class="btn btn-ghost" href="#how">See how it works</a>', note=False))
     body = body.replace("{{WAITLIST_END}}", waitlist_html(2))
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
@@ -282,14 +341,14 @@ def build_home(pages):
         ensure_ascii=False, indent=1)
     doc = (head(meta["title"], meta["description"], BASE, BASE + "og/home.png", "", ld,
                 extra='<link rel="stylesheet" href="assets/home.css">\n')
-           + "<body class=\"home\">\n" + nav("", None, pages) + "\n<main>\n" + body.strip() + "\n</main>\n" + footer("", all_pages)
+           + "<body class=\"home\">\n" + nav("", None, all_pages) + "\n<main>\n" + body.strip() + "\n</main>\n" + footer("", all_pages)
            + '\n<script src="assets/home.js" defer></script>\n</body>\n</html>\n')
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(doc)
     return meta
 
 
 def build_404(pages):
-    links = "".join('<li><a href="/{slug}/">{name}</a></li>'.format(slug=p["slug"], name=esc(p["og_title"])) for p in pages if not aside(p))
+    links = "".join('<li><a href="/{slug}/">{name}</a></li>'.format(slug=p["slug"], name=esc(p["og_title"])) for p in pages if listed(p) or hub(p))
     ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"})
     body = ('<section class="page-head gutter" style="padding-top:44px;"><div class="wrap">\n'
             '  <h1>That page is not here.</h1>\n  <p class="lede">It may have moved. These are the pages people usually want.</p>\n'
@@ -338,7 +397,7 @@ def main():
             slug=p["slug"], t=len(p["title"]), d=len(p["description"]), w=words,
             q=", {} questions".format(p["question_count"]) if p.get("question_count") else ""))
     print("built /  title {} chars, description {} chars".format(len(home["title"]), len(home["description"])))
-    # No orphans: every page must be linked from the home page and from at least one other page.
+    # No orphans: every page must be linked from the home page (a guide: from the guides page) and from at least one other page.
     home_html = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
     slugs = {p["slug"] for p in pages}
     for p in pages:
@@ -347,7 +406,11 @@ def main():
         for x in p.get("related", []):
             if x not in slugs:
                 problems.append("/" + p["slug"] + "/ lists a related page that does not exist: " + x)
-        if 'href="' + p["slug"] + '/"' not in home_html:
+        if p.get("kind") == "guide" and guides_page(pages):
+            top_html = open(os.path.join(SITE, guides_page(pages)["slug"], "index.html"), encoding="utf-8").read()
+            if 'href="../' + p["slug"] + '/"' not in top_html:
+                problems.append("the guides page does not link to /" + p["slug"] + "/")
+        elif 'href="' + p["slug"] + '/"' not in home_html:
             problems.append("home does not link to /" + p["slug"] + "/")
         inbound = sum(1 for q in pages if q["slug"] != p["slug"] and
                       ("../" + p["slug"] + "/") in open(os.path.join(SITE, q["slug"], "index.html"), encoding="utf-8").read())

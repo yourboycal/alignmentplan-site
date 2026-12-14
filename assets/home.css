@@ -425,3 +425,18 @@ ol.pills { list-style: none; margin: 0; padding: 0; }
   .proofs { grid-template-columns: 1fr; }
   .proofs li { border-bottom: 1px solid var(--line); padding: 16px 0; }
 }
+
+/* ---- One link from the tools to the guides page ---- */
+.guides-link { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "tag go" "name go" "sub go"; align-items: center; gap: 6px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; text-decoration: none; }
+.guides-link:hover { border-color: var(--ink); }
+.guides-link .tag { grid-area: tag; justify-self: start; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink-2); }
+.guides-link b { grid-area: name; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.guides-link .sub { grid-area: sub; color: var(--ink-2); font-size: 15px; max-width: 70ch; }
+.guides-link .go { grid-area: go; font-weight: 600; font-size: 15px; }
+@media (max-width: 560px) {
+  .guides-link { grid-template-areas: "name go" "tag go"; gap: 2px 12px; padding: 14px 16px; border-radius: 14px; }
+  .guides-link .tag { background: none; border: 0; padding: 0; font-weight: 500; font-size: 13px; }
+  .guides-link b { font-size: 18px; }
+  .guides-link .sub { display: none; }
+  .guides-link .go { font-size: 14px; color: var(--ink-2); }
+}

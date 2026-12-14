@@ -62,3 +62,12 @@ The live site updates about a minute after the push. GitHub leaves out any folde
 
 - `year-planner`: add the new year's bank holidays to `HOLS` in `planner.js` from gov.uk/bank-holidays, add the year to the select, and update the title, the bank holiday table and the "at a glance" list.
 - `bingo-card`, `vision-board`, `journal-prompts`: change 2027 to the new year in the titles, headings and default text. Do it in September, not December.
+
+## The guides page
+
+`content/guides.html` has `"kind": "hub"`. Its settings line carries `groups`: a list of `[heading, one line of intro, [slugs]]`. The build turns each group into a grid of cards and puts the number of guides where the body says `{{GUIDE_COUNT}}`.
+
+- Every page with `"kind": "guide"` must be in exactly one group, or the build stops and says which one is missing. So a new guide needs two things: its own file in `content/`, and its slug added to a group here.
+- Guides are not listed one by one on the home page, in the footer or on the 404 page. Those show the tools and the comparison (`listed()` in `build.py`), plus one link to the guides page.
+- A guide's breadcrumb is Home / Guides / its own name, on the page and in the data Google reads.
+

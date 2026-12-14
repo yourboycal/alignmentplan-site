@@ -491,3 +491,12 @@ ul.evidence p { font-size: 16px; }
 .strength.s-mod span { background: var(--s1-tint); color: var(--s1-ink); border-color: transparent; }
 .prose ol.sources { font-size: 15px; gap: 6px; }
 ol.sources a { overflow-wrap: anywhere; }
+
+/* ---- The guides page: a heading and a grid of cards for each group of guides ---- */
+.guide-group { padding-block: 28px 12px; }
+.guide-group:last-of-type { padding-bottom: 56px; }
+.guide-group .wrap { display: grid; gap: 18px; }
+.guide-group .sec-head { display: grid; gap: 6px; }
+.guide-group h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; }
+.guide-group .sec-head p { color: var(--ink-2); max-width: 60ch; margin: 0; }
+.guide-group .hub b { font-size: 20px; }

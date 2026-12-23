@@ -34,6 +34,14 @@ MARK = ('<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><mask 
 # The app. Every main button on the site goes here. The first sitting is free, so the buttons say so.
 APP = "https://app.alignmentplan.com/"
 START = "Start your reflection, free"
+# ADVERTISING. One setting: the Meta pixel (dataset) ID, in ads.json. While it is empty the site has no cookie banner,
+# no pixel and no "Cookie settings" link, and the privacy page says so. Put the ID in, rebuild, and all of them appear
+# together. In page content, <!--ads-->...<!--/ads--> is kept only when the ID is set and <!--noads-->...<!--/noads-->
+# only when it is empty. AP_PREVIEW_ADS=1 builds with a stand-in ID that can never load the pixel: for previews only,
+# never commit or publish that output.
+ADS = json.load(open(os.path.join(HERE, "ads.json"), encoding="utf-8"))
+PIXEL = "PREVIEW" if os.environ.get("AP_PREVIEW_ADS") else re.sub(r"\D", "", str(ADS.get("meta_pixel_id") or ""))
+
 # The two pages the old waiting list form sent people to. They now send anyone who still lands on them to the home page.
 REDIRECTS = ["check-your-inbox", "welcome"]
 
@@ -42,12 +50,35 @@ problems = []
 
 def aside(p):
     """Pages that are not tools or guides: the privacy page and the two sign-up steps. Kept off the tool cards."""
-    return p.get("kind") in ("legal", "step")
+    return p.get("kind") in ("legal", "step", "landing")
 
 
 def step(p):
     """The two pages Kit sends people to after signing up and after confirming. Not for search engines, not in the footer."""
     return p.get("kind") == "step"
+
+
+def landing(p):
+    """A page that an advert sends people to: no site menu, one button. Not for search engines, not in any menu."""
+    return p.get("kind") == "landing"
+
+
+def ads_only(text):
+    """Keeps the wording that matches whether advertising is switched on (see ADS above)."""
+    keep, drop = ("ads", "noads") if PIXEL else ("noads", "ads")
+    text = re.sub(r"<!--{d}-->.*?<!--/{d}-->\n?".format(d=drop), "", text, flags=re.S)
+    return re.sub(r"<!--/?{k}-->\n?".format(k=keep), "", text)
+
+
+def site_js(rel):
+    """One small script on every page. It carries advert labels from the address into links to the app, and, only when
+    a pixel ID is set, shows the cookie banner and loads the pixel after a yes."""
+    return '<script src="{rel}assets/site.js" defer{px}></script>'.format(
+        rel=rel, px=' data-pixel="{}"'.format(PIXEL) if PIXEL else "")
+
+
+def cookie_link():
+    return '<a href="#cookie-settings" data-cookie-settings>Cookie settings</a>' if PIXEL else ""
 
 
 def hub(p):
@@ -139,8 +170,24 @@ def footer(rel, pages):
         '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") == "legal")
     return ('<footer class="gutter"><div class="wrap">\n'
             '  <p>{brand}. The free tools keep your scores and answers in your own browser.</p>\n'
-            '  <nav aria-label="Footer">{links}</nav>\n'
-            '</div></footer>').format(brand=BRAND, links=links)
+            '  <nav aria-label="Footer">{links}{cookies}</nav>\n'
+            '</div></footer>\n{js}').format(brand=BRAND, links=links, cookies=cookie_link(), js=site_js(rel))
+
+
+def landing_page(page, pages, body, url):
+    """The page an advert lands on. Logo only at the top, so the one way forward is the button."""
+    rel = "../"
+    top = ('<div class="nav gutter"><div class="wrap">\n  <span class="logo">' + MARK + BRAND + '</span>\n'
+           '  <nav class="nav-links" aria-label="Main"><a class="nav-signin" href="{app}">Sign in</a></nav>\n</div></div>').format(app=APP)
+    foot = ('<footer class="gutter"><div class="wrap">\n'
+            '  <p>{brand} is run by Calco Studios Ltd.</p>\n'
+            '  <nav aria-label="Footer"><a href="{rel}privacy/">Privacy</a>{cookies}<a href="mailto:{mail}">{mail}</a>'
+            '<a href="{rel}">More about the plan</a></nav>\n'
+            '</div></footer>\n{js}').format(brand=BRAND, rel=rel, cookies=cookie_link(), mail=CONTACT, js=site_js(rel))
+    return (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url, pages),
+                 extra='<link rel="stylesheet" href="{rel}assets/home.css">\n'.format(rel=rel),
+                 robots='<meta name="robots" content="noindex">\n')
+            + '<body class="home start-page">\n' + top + "\n<main>\n" + body.strip() + "\n</main>\n" + foot + "\n</body>\n</html>\n")
 
 
 def offer(rel, current, pages):
@@ -304,7 +351,7 @@ def build_page(page, pages):
     rel = "../"
     url = BASE + page["slug"] + "/"
     check(page["slug"], page["title"], page["description"])
-    body = page["body"].replace("{{REL}}", rel).replace("{{EMAIL}}", CONTACT)
+    body = ads_only(page["body"]).replace("{{REL}}", rel).replace("{{EMAIL}}", CONTACT)
     body = body.replace("{{APP}}", APP).replace("{{START}}", START)
     if hub(page):
         ghtml, count = guides_html(page, pages, rel)
@@ -323,6 +370,11 @@ def build_page(page, pages):
     if isinstance(names, str):
         names = [names]
     script = "".join('<script src="{rel}assets/{s}" defer></script>\n'.format(rel=rel, s=n) for n in names)
+    if landing(page):
+        out_dir = os.path.join(SITE, page["slug"])
+        os.makedirs(out_dir, exist_ok=True)
+        open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(landing_page(page, pages, body, url))
+        return url
     doc = (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url, pages),
                 robots='<meta name="robots" content="noindex">\n' if step(page) else "")
            + "<body>\n" + nav(rel, page["slug"], pages) + "\n" + crumbs + "\n<main>\n" + body.strip() + "\n</main>\n"
@@ -345,7 +397,7 @@ def build_home(pages):
     cards = "\n    ".join(
         '<a href="{slug}/"><span class="tag">{tag}</span><b>{name}</b><span class="sub">{sub}</span><span class="go">Open</span></a>'.format(
             slug=p["slug"], tag=esc(p["tag"]), name=esc(p["og_title"]), sub=esc(p["card_sub"])) for p in pages)
-    body = body.replace("{{TOOLS}}", cards).replace("{{EMAIL}}", CONTACT)
+    body = ads_only(body).replace("{{TOOLS}}", cards).replace("{{EMAIL}}", CONTACT)
     top = guides_page(all_pages)
     count = sum(1 for p in all_pages if p.get("kind") == "guide")
     body = body.replace("{{GUIDES_LINK}}", (
@@ -391,7 +443,7 @@ def main():
     build_404(pages)
     for p in pages:
         u = build_page(p, pages)
-        if not step(p):
+        if not step(p) and not landing(p):
             urls.append(u)
     for slug in REDIRECTS:
         os.makedirs(os.path.join(SITE, slug), exist_ok=True)
@@ -431,8 +483,8 @@ def main():
     home_html = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
     slugs = {p["slug"] for p in pages}
     for p in pages:
-        if step(p):
-            continue  # reached from Kit, not from our own links
+        if step(p) or landing(p):
+            continue  # reached from an advert (or once from Kit), not from our own links
         for x in p.get("related", []):
             if x not in slugs:
                 problems.append("/" + p["slug"] + "/ lists a related page that does not exist: " + x)

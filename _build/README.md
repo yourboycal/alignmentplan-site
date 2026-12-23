@@ -74,3 +74,23 @@ The live site updates about a minute after the push. GitHub leaves out any folde
 - Guides are not listed one by one on the home page, in the footer or on the 404 page. Those show the tools and the comparison (`listed()` in `build.py`), plus one link to the guides page.
 - A guide's breadcrumb is Home / Guides / its own name, on the page and in the data Google reads.
 
+
+## Adverts, the cookie banner and the Meta pixel
+
+One setting switches all of it on: `meta_pixel_id` in `_build/ads.json`. Leave it empty and the site has no cookie
+banner, no pixel and no "Cookie settings" link, and the privacy page says there are no advertising cookies. Put the
+ID in (digits only, from Meta's Events Manager), run `build.py`, and every page gets the banner, the footer link and
+the privacy page's "Cookies and adverts" section together. Never switch it on without the privacy wording being live
+in the same publish.
+
+- `assets/site.js` is on every page. Part 1 copies `utm_` labels and `fbclid` from the page address onto links into
+  the app (nothing is stored). Part 2 runs only when the page was built with a pixel ID: it shows the banner, keeps
+  the choice in the cookie `ap_consent` (`yes` or `no`, Domain=.alignmentplan.com, Path=/, SameSite=Lax, Secure,
+  about six months) and loads Meta's pixel with PageView only after a yes. The app reads the same cookie.
+- The pixel only ever loads on alignmentplan.com and only with an all-digit ID, so a preview can never send Meta anything.
+- In page content, `<!--ads-->...<!--/ads-->` is kept only when the ID is set and `<!--noads-->...<!--/noads-->` only
+  when it is empty. The privacy page uses both.
+- To look at the banner before there is an ID: `AP_PREVIEW_ADS=1 python3 _build/build.py`. Rebuild without it before
+  committing. Never publish that output.
+- `/start/` (`content/start.html`, kind `landing`) is the page adverts send people to: no site menu, noindex, not in
+  the sitemap, not linked from any page.

@@ -34,9 +34,8 @@ MARK = ('<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><mask 
 # The app. Every main button on the site goes here. The first sitting is free, so the buttons say so.
 APP = "https://app.alignmentplan.com/"
 START = "Start your reflection, free"
-# The reminder list (once the waiting list). waitlist.json holds the sign-up form address from the email tool.
-# While "action" is empty the "not ready yet" box is left out, so the page never shows a form that goes nowhere.
-WAITLIST = json.load(open(os.path.join(HERE, "waitlist.json"), encoding="utf-8"))
+# The two pages the old waiting list form sent people to. They now send anyone who still lands on them to the home page.
+REDIRECTS = ["check-your-inbox", "welcome"]
 
 problems = []
 
@@ -96,20 +95,6 @@ def start_html(ghost="", note=""):
             '      <div class="wl-row"><a class="btn btn-primary" href="{app}">{start}</a>{ghost}</div>\n'
             + ('      <p class="wl-note">{note}</p>\n' if note else '')
             + '    </div>').format(app=APP, start=START, ghost=ghost, note=note)
-
-
-def reminder_html(n):
-    """The small "not ready yet" box at the foot of the home page. It posts to the email tool named in waitlist.json.
-    With no "action" there, nothing is shown."""
-    if not WAITLIST.get("action"):
-        return ""
-    return ('<form class="waitlist later" action="{action}" method="post">\n'
-            '      <p class="later-head"><b>Not ready yet?</b> Leave your email and we will send you one reminder in the new year.</p>\n'
-            '      <label class="sr-only" for="wl-{n}">Your email address</label>\n'
-            '      <div class="wl-row"><input id="wl-{n}" type="email" name="{field}" placeholder="Your email address" autocomplete="email" required>'
-            '<button class="btn btn-ghost" type="submit">Remind me</button></div>\n'
-            '      <p class="wl-note">One email to confirm, then one reminder. You can leave any time. <a href="privacy/">Privacy</a>.</p>\n'
-            '    </form>').format(action=esc(WAITLIST["action"]), field=esc(WAITLIST.get("field", "email")), n=n)
 
 
 def esc(s):
@@ -198,34 +183,68 @@ def rate_field(key, scale, labelled_by, extra=False):
                 mid=(scale["min"] + scale["max"]) // 2, low=esc(scale["low"]), high=esc(scale["high"]))
 
 
-def questions_html(parts):
+def gate_html(rel, first, last, end=False):
+    """The call to carry on in the app, shown after the last part that can be answered on the page and again at the foot."""
+    span = "Parts {} to {}".format(first, last) if first != last else "Part {}".format(first)
+    verb = "are" if first != last else "is"
+    if end:
+        head = "Want to answer the rest?"
+        text = ("{span} {verb} answered in the app, where your answers are saved and turned into your plan. "
+                "Start free with Part 1, then carry on for £29, paid once.").format(span=span, verb=verb)
+        kept = ""
+    else:
+        head = "{span} {verb} answered in the app.".format(span=span, verb=verb)
+        text = ("That is where your answers are saved and turned into your plan. Start free with Part 1, then carry on for £29, paid once. "
+                "All the questions are below, so you can see what is coming.")
+        kept = '  <p class="note" id="kept-note" hidden></p>\n'
+    return ('<section class="gate gutter no-print"><div class="wrap">\n'
+            '  <h2>{head}</h2>\n  <p>{text}</p>\n'
+            '  <div class="actions"><a class="btn btn-primary" href="{app}">{start}</a>'
+            '<a class="btn btn-ghost" href="{rel}#price">What the £29 covers</a></div>\n{kept}'
+            '</div></section>').format(head=head, text=text, app=APP, start=START, rel=rel, kept=kept)
+
+
+def questions_html(parts, rel="../", open_parts=None):
     """Each part is a numbered list of questions. A part with a "scale" is scored on a slider instead of written,
-    and may end with a "closing" question that sits outside the numbering (so the count stays at 45)."""
+    and may end with a "closing" question that sits outside the numbering (so the count stays at 45).
+    open_parts is how many parts, from the first, can be answered on the page. The rest show their questions as text
+    only, with a call to answer them in the app. None means every part can be answered."""
     out, n = [], 0
+    total = len(parts)
+    if open_parts is None or open_parts >= total:
+        open_parts = total
     for i, part in enumerate(parts):
         items = []
+        can = i < open_parts
         scale = part.get("scale")
         for q, why in part["questions"]:
             n += 1
-            if scale:
+            if not can:
+                field = ""
+            elif scale:
                 field = rate_field("q{}".format(n), scale, "q{}".format(n))
             else:
                 field = ('<textarea data-q="q{n}" aria-labelledby="q{n}" rows="3" placeholder="Write your answer"></textarea>').format(n=n)
             items.append('    <li{c}><h3 id="q{n}">{q}</h3><p class="why">{why}</p>{f}</li>'.format(
-                c=' class="scored"' if scale else "", n=n, q=esc(q), why=esc(why), f=field))
+                c=' class="scored"' if scale and can else "", n=n, q=esc(q), why=esc(why), f=field))
         start = n - len(part["questions"])
         closing = ""
         if part.get("closing"):
             q, why = part["closing"]
             closing = ('  <div class="q-closing"><h3 id="q-overall">{q}</h3><p class="why">{why}</p>{f}</div>\n').format(
-                q=esc(q), why=esc(why), f=rate_field("overall", scale, "q-overall", extra=True))
+                q=esc(q), why=esc(why), f=rate_field("overall", scale, "q-overall", extra=True) if can else "")
         out.append(
-            '<section class="part gutter" id="{id}"><div class="wrap">\n'
-            '  <div style="display:grid; gap:8px;"><span class="kicker {cls}">{kicker}</span><h2>{title}</h2><p class="intro">{intro}</p></div>\n'
+            '<section class="part{lock} gutter" id="{id}"><div class="wrap">\n'
+            '  <div style="display:grid; gap:8px;"><span class="kicker {cls}">{kicker}{where}</span><h2>{title}</h2><p class="intro">{intro}</p></div>\n'
             '  <ol class="qs" style="--start:{start};">\n{items}\n  </ol>\n{closing}'
             '</div></section>'.format(id=part["id"], cls=part.get("class") or "k{}".format(i % 3 + 1), kicker=esc(part["kicker"]),
+                                      lock="" if can else " locked", where="" if can else " · answered in the app",
                                       title=esc(part["title"]), intro=esc(part["intro"]), start=start, items="\n".join(items),
                                       closing=closing))
+        if open_parts < total and i == open_parts - 1:
+            out.append(gate_html(rel, open_parts + 1, total))
+    if open_parts < total:
+        out.append(gate_html(rel, open_parts + 1, total, end=True))
     return "\n\n".join(out), n
 
 
@@ -286,14 +305,7 @@ def build_page(page, pages):
     url = BASE + page["slug"] + "/"
     check(page["slug"], page["title"], page["description"])
     body = page["body"].replace("{{REL}}", rel).replace("{{EMAIL}}", CONTACT)
-    # The privacy page names whoever holds the reminder list, so it changes by itself when waitlist.json is filled in.
-    inbox = ('<li><b>Our inbox.</b> Email you send us is forwarded by Cloudflare to a mailbox hosted by Microsoft.{extra}</li>')
-    if WAITLIST.get("action"):
-        holder = ('<li><b>Kit</b> (kit.com) stores the reminder list and sends that email. Kit is based in the United States.</li>\n    '
-                  + inbox.format(extra=""))
-    else:
-        holder = inbox.format(extra="")
-    body = body.replace("{{LIST_HOLDER}}", holder).replace("{{APP}}", APP).replace("{{START}}", START)
+    body = body.replace("{{APP}}", APP).replace("{{START}}", START)
     if hub(page):
         ghtml, count = guides_html(page, pages, rel)
         body = body.replace("{{GUIDES}}", ghtml).replace("{{GUIDE_COUNT}}", str(count))
@@ -301,7 +313,7 @@ def build_page(page, pages):
         body = body.replace("{{FAQ}}", faq_html(page["faq"]))
     if page.get("questions"):
         parts = json.load(open(os.path.join(HERE, "content", page["questions"]), encoding="utf-8"))
-        qhtml, n = questions_html(parts)
+        qhtml, n = questions_html(parts, rel, page.get("open_parts"))
         body = body.replace("{{QUESTIONS}}", qhtml)
         page["question_count"] = n
     top = guides_page(pages)
@@ -342,7 +354,7 @@ def build_home(pages):
             slug=top["slug"], n=count, name=esc(top["og_title"]), sub=esc(top["card_sub"])) if top else "")
     body = body.replace("{{START_TOP}}", start_html('<a class="btn btn-ghost" href="#how">See how it works</a>'))
     body = body.replace("{{START_END}}", start_html(note="No card needed for the first sitting."))
-    body = body.replace("{{REMINDER}}", reminder_html(1)).replace("{{APP}}", APP).replace("{{START}}", START)
+    body = body.replace("{{APP}}", APP).replace("{{START}}", START)
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
@@ -381,6 +393,12 @@ def main():
         u = build_page(p, pages)
         if not step(p):
             urls.append(u)
+    for slug in REDIRECTS:
+        os.makedirs(os.path.join(SITE, slug), exist_ok=True)
+        open(os.path.join(SITE, slug, "index.html"), "w", encoding="utf-8").write(
+            '<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n<title>{b}</title>\n'
+            '<meta name="robots" content="noindex">\n<link rel="canonical" href="{u}">\n'
+            '<meta http-equiv="refresh" content="0; url=/">\n</head>\n<body>\n<p><a href="/">Go to {b}</a></p>\n</body>\n</html>\n'.format(b=BRAND, u=BASE))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += ["  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>".format(u=u, d=TODAY) for u in urls]
     sm.append("</urlset>")

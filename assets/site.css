@@ -516,3 +516,13 @@ ol.sources a { overflow-wrap: anywhere; }
 .offer-note a { color: inherit; }
 .note-save { margin-top: 6px; }
 .note-save a { color: var(--ink); font-weight: 600; }
+
+/* Reflection questions: parts that are answered in the app show as plain questions, with a call to carry on there. */
+.part.locked ol.qs li { background: none; border: 1px solid var(--line); }
+.part.locked .q-closing { background: none; border: 1px solid var(--line); }
+.gate { padding-block: 28px 4px; }
+.gate .wrap { max-width: 760px; display: grid; gap: 12px; background: var(--card); border: 1px solid var(--ink); border-radius: 20px; padding: 26px; }
+.gate h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; }
+.gate p { color: var(--ink-2); }
+.gate .note { font-size: 14px; }
+@media (max-width: 560px) { .gate .wrap { padding: 20px; } .gate .actions .btn { flex: 1 1 100%; } }

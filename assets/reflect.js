@@ -1,6 +1,7 @@
 /* The Alignment Plan: reflection questions.
    Answers are kept in this browser with localStorage. Nothing is sent anywhere.
-   Written answers are text boxes; the scored part uses 0 to 10 sliders, which count as answered once moved. */
+   Written answers are text boxes; the scored part uses 0 to 10 sliders, which count as answered once moved.
+   The page may show only the first part with boxes (see "open_parts" in the page's settings). The count follows the boxes on the page. */
 (function () {
   "use strict";
   // v2: the questions changed in November 2026 (six parts). Answers to the earlier set stay under the old key, untouched.
@@ -60,12 +61,32 @@
   });
   progress();
 
+  // Only some parts can be answered on this page. Answers to the other parts, written here before that changed,
+  // are still in this browser. Say so, and say where they can go.
+  var kept = document.getElementById("kept-note");
+  function laterAnswers() {
+    var here = {};
+    fields.forEach(function (f) { here[f.getAttribute("data-q")] = true; });
+    return Object.keys(answers).filter(function (k) {
+      var v = answers[k];
+      return !here[k] && (typeof v === "number" || (typeof v === "string" && v.trim().length > 0));
+    }).length;
+  }
+  if (kept) {
+    var n = laterAnswers();
+    if (n) {
+      kept.textContent = "You answered " + n + " of the later questions on this page before. They are still saved in this browser, and the app can bring them into your account once you start the year.";
+      kept.hidden = false;
+    }
+  }
+
   document.getElementById("print").addEventListener("click", function () { fields.forEach(fit); window.print(); });
   document.getElementById("clear").addEventListener("click", function () {
     if (!window.confirm("Delete all your answers from this browser? This cannot be undone.")) return;
     answers = {};
     fields.forEach(function (f) { if (isRange(f)) { f.value = 5; show(f); } else { f.value = ""; fit(f); } });
     try { window.localStorage.removeItem(KEY); } catch (e) {}
+    if (kept) kept.hidden = true;
     progress(); status.textContent = "Answers deleted";
   });
 })();

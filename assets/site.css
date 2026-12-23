@@ -500,3 +500,19 @@ ol.sources a { overflow-wrap: anywhere; }
 .guide-group h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; }
 .guide-group .sec-head p { color: var(--ink-2); max-width: 60ch; margin: 0; }
 .guide-group .hub b { font-size: 20px; }
+
+/* The app is open: "Sign in" sits in the header at every width, and the block under each page says what is free. */
+.nav-links a.nav-signin { color: var(--ink); font-weight: 600; }
+@media (max-width: 880px) { .nav-links a.nav-signin { display: inline; } }
+.nav-links a { white-space: nowrap; }
+/* Narrow screens: the header keeps the logo, the tools link and "Sign in". The start button is the first thing in the page below. */
+@media (max-width: 600px) { .nav-links .btn { display: none; } }
+@media (max-width: 480px) {
+  .nav-links { gap: 16px; }
+  .nav-tools .nt-free { display: none; }
+  .nav-links a.nav-tools { text-transform: capitalize; }
+}
+.offer-note { font-size: 14px; }
+.offer-note a { color: inherit; }
+.note-save { margin-top: 6px; }
+.note-save a { color: var(--ink); font-weight: 600; }

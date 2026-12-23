@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>The Alignment Plan</title>
+</head>
+<body>
+<!-- The bridge. This page belongs on alignmentplan.com at /bridge/ . It has nothing to look at.
+
+     Why it exists: the free reflection questions save a visitor's answers in their own browser,
+     under alignmentplan.com. The app lives at app.alignmentplan.com, and a browser keeps each
+     address's storage apart. When someone signs in to the app, the app opens this page out of
+     sight and asks it for those answers, so it can offer to bring them into the account.
+
+     It answers ONLY the app's own addresses, listed below, and only ever hands over the one
+     saved item it is asked for by name. Nothing is sent to any server. -->
+<script>
+(function () {
+  "use strict";
+  var ALLOWED = ["https://app.alignmentplan.com"];
+  var KEYS = ["ap-reflect-v2"];
+  window.addEventListener("message", function (ev) {
+    if (ALLOWED.indexOf(ev.origin) === -1) return;
+    var d = ev.data;
+    if (!d || d.type !== "ap-answers-please" || KEYS.indexOf(d.key) === -1) return;
+    var value = null;
+    try { value = window.localStorage.getItem(d.key); } catch (e) { value = null; }
+    ev.source.postMessage({ type: "ap-answers", key: d.key, value: value }, ev.origin);
+  });
+})();
+</script>
+</body>
+</html>

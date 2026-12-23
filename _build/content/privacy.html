@@ -1,42 +1,67 @@
-{"slug": "privacy", "nav": "Privacy", "in_nav": false, "order": 90, "kind": "legal", "crumb": "Privacy", "tag": "Privacy", "title": "Privacy | The Alignment Plan", "description": "What The Alignment Plan collects and what it does not: your email address if you join the waiting list, and nothing from the free tools.", "og_title": "Privacy", "og_sub": "What we collect, and what we do not.", "card_sub": "What we collect, and what we do not."}
+{"slug": "privacy", "nav": "Privacy", "in_nav": false, "order": 90, "kind": "legal", "crumb": "Privacy", "tag": "Privacy", "title": "Privacy | The Alignment Plan", "description": "What The Alignment Plan keeps and what it does not: nothing from the free tools, and what you write in your account, which only you can read.", "og_title": "Privacy", "og_sub": "What we keep, and what we do not.", "card_sub": "What we keep, and what we do not."}
 <section class="page-head gutter"><div class="wrap">
   <h1>Privacy</h1>
-  <p class="lede">The short version: the free tools keep everything in your own browser. The only thing we collect is your email address, and only if you join the waiting list.</p>
+  <p class="lede">The short version: the free tools on this site keep everything in your own browser. If you open an account in the app, what you write is saved to that account so you can come back to it, and only you can read it when you are signed in. We do not sell it, share it, show adverts or track you.</p>
 </div></section>
 
 <section class="prose gutter"><div class="wrap">
   <h2>Who we are</h2>
   <p>The Alignment Plan is run by Calco Studios Ltd, a company registered in England and Wales (company number 17439973). Its registered office is 4 Kiln Drive, Tydd St Mary, Wisbech, Cambridgeshire, PE13 5RA. We decide how your information is used. You can reach us at <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>.</p>
+  <p>There are two parts to The Alignment Plan: this site, with its free tools and guides, and the app at <a href="{{APP}}">app.alignmentplan.com</a>, where the reflection and the plan live. This page covers both. The app has <a href="{{APP}}privacy/">its own privacy note</a> as well. If the two ever differ about the app, the app's note is the one that counts.</p>
 
-  <h2>What we collect</h2>
+  <h2>The free tools on this site</h2>
   <ul>
-    <li><b>Your email address</b>, if you join the waiting list. Nothing else is asked for.</li>
+    <li><b>Your answers and scores are not collected.</b> The wheel of life, reflection questions, goals template, vision board, bingo card, planner, journal prompts and life audit all save to your own browser. They are never sent to us and we cannot see them. Clearing your browser data removes them.</li>
+    <li><b>Your photos.</b> Photos you add to a vision board stay on your device.</li>
+    <li><b>Tracking.</b> There are no advertising cookies and no analytics on this site.</li>
+    <li><b>Your email address</b>, only if you ask for the reminder at the foot of the home page. We use it to send that one reminder, because you asked us to. Every email has an unsubscribe link.</li>
     <li><b>Any email you send us.</b> We keep it so we can reply.</li>
   </ul>
 
-  <h2>What we do not collect</h2>
+  <h2>What the app keeps, if you open an account</h2>
   <ul>
-    <li><b>Your answers and scores.</b> The wheel of life, reflection questions, goals template, vision board, bingo card, planner, journal prompts and life audit all save to your own browser. They are never sent to us and we cannot see them. Clearing your browser data removes them.</li>
-    <li><b>Your photos.</b> Photos you add to a vision board stay on your device.</li>
-    <li><b>Tracking.</b> There are no advertising cookies and no analytics on this site.</li>
+    <li><b>Your email address</b>, so we can sign you in and send your Friday question.</li>
+    <li><b>Each Friday question we send you</b>, your one-tap answer to it (yes, a bit or no), and whether you have asked us not to email you.</li>
+    <li><b>Your reflection:</b> the answers you write and the scores you give.</li>
+    <li><b>Your plan:</b> your goals, your weekly action, the obstacle you name and your steps for the year.</li>
+    <li><b>Whether you have paid:</b> which plan, whether it is running, and when it renews.</li>
+    <li><b>The name and email of the one person</b> you choose to share a monthly summary with, if you add one. Please ask them first.</li>
   </ul>
 
-  <h2>Why we use your email address</h2>
-  <p>To tell you when The Alignment Plan opens, and to send news about it. We do this because you asked us to when you joined the list. You can change your mind at any time: every email has an unsubscribe link, or you can write to us.</p>
+  <h2>What the app does not keep</h2>
+  <ul>
+    <li><b>Your card details.</b> Stripe takes the payment and we never see the card number.</li>
+    <li><b>A password.</b> There is none: you sign in with a link sent to your email.</li>
+    <li><b>Tracking.</b> There are no advertising cookies and no analytics in the app. The only thing stored in your browser is what keeps you signed in.</li>
+  </ul>
+
+  <h2>Bringing your free answers into an account</h2>
+  <p>If you have answered the free reflection questions in this browser and then sign in to the app on the same device, the app asks whether you want to bring those answers into your account. Nothing is copied unless you say yes. The answers pass from your browser to your account and nowhere else.</p>
+
+  <h2>Who can read what you write in the app</h2>
+  <p>Each account's answers are locked to that account in the database. Another person who is signed in cannot read yours, and neither can anyone who is signed out. We test this before every release by signing in as a second account and checking it cannot read the first.</p>
+  <p>To be plain about the limit: your writing is encrypted on its way to us and where it is stored, but it is not hidden from the people who run the service. We have administrator access to the database, which we use to keep it working. We do not read reflections. If you ever ask us to look into a problem with your account, we will ask you first before opening anything you wrote.</p>
+
+  <h2>Why we are allowed to keep it</h2>
+  <p>Because you ask us to. A reflection can include things about your health, your beliefs and the people close to you, so we treat all of it as sensitive and keep it only with your consent, which you give by writing it into your account. You can withdraw that at any time by deleting your data.</p>
 
   <h2>Who else handles it</h2>
   <ul>
+    <li><b>Supabase</b> stores the app's database and handles sign-in.</li>
+    <li><b>Stripe</b> takes payments and keeps the records of them.</li>
+    <li><b>Resend</b> delivers the sign-in emails and the Friday question, so it sees your email address. The Friday question quotes one short line you wrote, so that line passes through Resend and sits in your inbox like any email. You can turn the Friday question off on your year screen before it is sent, or from the foot of the email.</li>
     {{LIST_HOLDER}}
-    <li><b>GitHub Pages</b> hosts this site and <b>Cloudflare</b> routes its address and our email. Like any host, they see technical details such as your IP address when your browser loads a page.</li>
+    <li><b>GitHub Pages</b> hosts this site. <b>Cloudflare</b> hosts the app and routes our addresses and our email. Like any host, they see technical details such as your IP address when your browser loads a page.</li>
     <li><b>Google Fonts</b> supplies the typefaces, so your browser asks Google for the font files.</li>
   </ul>
-  <p>We do not sell your information or share it with anyone else.</p>
+  <p>None of them may use your information for their own purposes. We do not sell your information or share it with anyone else.</p>
 
   <h2>How long we keep it</h2>
-  <p>We keep your email address until you unsubscribe or ask us to delete it. If The Alignment Plan closes, the list is deleted.</p>
+  <p><b>Your account:</b> until you delete it. The delete button on the app's account page removes your reflection, your plan and your account straight away and cancels any plan so you are not charged again. Stripe keeps its record of past payments, because the law requires businesses to keep those. If you stop paying but do not delete, what you wrote stays readable to you and we keep it until you ask us not to.</p>
+  <p><b>The reminder list:</b> until you unsubscribe or ask us to delete your address.</p>
 
   <h2>Your rights</h2>
-  <p>You can ask us for a copy of what we hold about you, ask us to correct or delete it, or withdraw your consent. Write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> and we will reply within a month. If you are unhappy with how we have handled it, you can complain to the Information Commissioner's Office at ico.org.uk.</p>
+  <p>You can have a copy of what we hold (the app's account page has a download button), ask us to correct it, or have it deleted. Write to <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> and we will reply within a month. If you are unhappy with how we have handled it, you can complain to the Information Commissioner's Office at ico.org.uk.</p>
 
-  <p class="credit">Last updated 21 November 2026.</p>
+  <p class="credit">Last updated 23 December 2026.</p>
 </div></section>

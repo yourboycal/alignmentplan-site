@@ -31,8 +31,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 MARK = ('<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="hz" maskUnits="userSpaceOnUse" x="0" y="0" '
         'width="100" height="100"><rect width="100" height="100" fill="#fff"/><rect x="0" y="54" width="100" height="8" fill="#000"/>'
         '</mask></defs><circle cx="50" cy="50" r="42" fill="currentColor" mask="url(#hz)"/></svg>')
-# Waiting list. waitlist.json holds the sign-up form address from the email tool. While "action" is empty
-# the button opens an email to the contact address instead, so the page never shows a form that goes nowhere.
+# The app. Every main button on the site goes here. The first sitting is free, so the buttons say so.
+APP = "https://app.alignmentplan.com/"
+START = "Start your reflection, free"
+# The reminder list (once the waiting list). waitlist.json holds the sign-up form address from the email tool.
+# While "action" is empty the "not ready yet" box is left out, so the page never shows a form that goes nowhere.
 WAITLIST = json.load(open(os.path.join(HERE, "waitlist.json"), encoding="utf-8"))
 
 problems = []
@@ -87,21 +90,26 @@ def guides_html(page, pages, rel):
     return "\n\n".join(out), len(guides)
 
 
-def waitlist_html(n, ghost="", note=True):
-    """note=False leaves out the small print under the box. The hero uses that, to keep the header short."""
-    if WAITLIST.get("action"):
-        return ('<form class="waitlist" action="{action}" method="post">\n'
-                '      <label class="sr-only" for="wl-{n}">Your email address</label>\n'
-                '      <div class="wl-row"><input id="wl-{n}" type="email" name="{field}" placeholder="Your email address" autocomplete="email" required>'
-                '<button class="btn btn-primary" type="submit">Join the waiting list</button></div>\n'
-                + ('      <p class="wl-note">We will email you once to confirm, then when it opens in December. You can leave any time. <a href="privacy/">Privacy</a>.</p>\n' if note else '')
-                + '    </form>').format(action=esc(WAITLIST["action"]), field=esc(WAITLIST.get("field", "email")), n=n)
-    mail = ("mailto:" + CONTACT + "?subject=Add%20me%20to%20the%20waiting%20list"
-            "&body=Please%20add%20me%20to%20The%20Alignment%20Plan%20waiting%20list.")
-    return ('<div class="waitlist">\n'
-            '      <div class="wl-row"><a class="btn btn-primary" href="{mail}">Join the waiting list</a>{ghost}</div>\n'
-            + ('      <p class="wl-note">Opens this December. The button starts an email to {c}: press send and you are on the list. <a href="privacy/">Privacy</a>.</p>\n' if note else '')
-            + '    </div>').format(mail=mail, c=CONTACT, ghost=ghost)
+def start_html(ghost="", note=""):
+    """The main button: into the app. note is the small line under it, if there is one."""
+    return ('<div class="waitlist start">\n'
+            '      <div class="wl-row"><a class="btn btn-primary" href="{app}">{start}</a>{ghost}</div>\n'
+            + ('      <p class="wl-note">{note}</p>\n' if note else '')
+            + '    </div>').format(app=APP, start=START, ghost=ghost, note=note)
+
+
+def reminder_html(n):
+    """The small "not ready yet" box at the foot of the home page. It posts to the email tool named in waitlist.json.
+    With no "action" there, nothing is shown."""
+    if not WAITLIST.get("action"):
+        return ""
+    return ('<form class="waitlist later" action="{action}" method="post">\n'
+            '      <p class="later-head"><b>Not ready yet?</b> Leave your email and we will send you one reminder in the new year.</p>\n'
+            '      <label class="sr-only" for="wl-{n}">Your email address</label>\n'
+            '      <div class="wl-row"><input id="wl-{n}" type="email" name="{field}" placeholder="Your email address" autocomplete="email" required>'
+            '<button class="btn btn-ghost" type="submit">Remind me</button></div>\n'
+            '      <p class="wl-note">One email to confirm, then one reminder. You can leave any time. <a href="privacy/">Privacy</a>.</p>\n'
+            '    </form>').format(action=esc(WAITLIST["action"]), field=esc(WAITLIST.get("field", "email")), n=n)
 
 
 def esc(s):
@@ -135,16 +143,17 @@ def nav(rel, current, pages):
         for p in pages if p.get("in_nav", True))
     return ('<div class="nav gutter"><div class="wrap">\n'
             '  <a class="logo" href="{rel}">' + MARK + '{brand}</a>\n'
-            '  <nav class="nav-links" aria-label="Main">{links}<a class="nav-tools" href="{rel}#tools">Free tools</a>'
-            '<a class="btn btn-primary" href="{rel}#ask">Join the waiting list</a></nav>\n'
-            '</div></div>').format(rel=rel, brand=BRAND, links=links)
+            '  <nav class="nav-links" aria-label="Main">{links}<a class="nav-tools" href="{rel}#tools"><span class="nt-free">Free </span>tools</a>'
+            '<a class="nav-signin" href="{app}">Sign in</a>'
+            '<a class="btn btn-primary" href="{app}">Start free</a></nav>\n'
+            '</div></div>').format(rel=rel, brand=BRAND, links=links, app=APP)
 
 
 def footer(rel, pages):
     links = '<a href="{rel}">Home</a>'.format(rel=rel) + "".join(
         '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") == "legal")
     return ('<footer class="gutter"><div class="wrap">\n'
-            '  <p>{brand}. Your scores and answers stay in your own browser.</p>\n'
+            '  <p>{brand}. The free tools keep your scores and answers in your own browser.</p>\n'
             '  <nav aria-label="Footer">{links}</nav>\n'
             '</div></footer>').format(brand=BRAND, links=links)
 
@@ -166,11 +175,13 @@ def offer(rel, current, pages):
             '    <h2>A reflection is the start. The plan is what keeps you aligned.</h2>\n'
             '    <p>The Alignment Plan takes what you have just worked out and turns it into one main goal '
             'and a step for every month. A tap every Friday and ten minutes on the first of the month keep you on it.</p>\n'
-            '    <div class="actions"><a class="btn btn-primary" href="{rel}#ask">Join the waiting list</a>'
+            '    <div class="actions"><a class="btn btn-primary" href="{app}">{start}</a>'
             '<a class="btn btn-ghost" href="{rel}#how">How it works</a></div>\n'
+            '    <p class="offer-note">The first sitting is free: about 20 minutes, no card. '
+            'The full plan is £49 for the year, or £29 to start and £4.99 a month. <a href="{rel}#price">Details</a></p>\n'
             '  </div>\n'
             '  <div class="next">{cards}</div>\n'
-            '</div></section>').format(rel=rel, cards=cards)
+            '</div></section>').format(rel=rel, cards=cards, app=APP, start=START)
 
 
 def faq_html(faq):
@@ -275,14 +286,14 @@ def build_page(page, pages):
     url = BASE + page["slug"] + "/"
     check(page["slug"], page["title"], page["description"])
     body = page["body"].replace("{{REL}}", rel).replace("{{EMAIL}}", CONTACT)
-    # The privacy page names whoever holds the waiting list, so it changes by itself when waitlist.json is filled in.
+    # The privacy page names whoever holds the reminder list, so it changes by itself when waitlist.json is filled in.
     inbox = ('<li><b>Our inbox.</b> Email you send us is forwarded by Cloudflare to a mailbox hosted by Microsoft.{extra}</li>')
     if WAITLIST.get("action"):
-        holder = ('<li><b>Kit</b> (kit.com) stores the waiting list and sends our emails. Kit is based in the United States.</li>\n    '
+        holder = ('<li><b>Kit</b> (kit.com) stores the reminder list and sends that email. Kit is based in the United States.</li>\n    '
                   + inbox.format(extra=""))
     else:
-        holder = inbox.format(extra=" For now the waiting list is simply the emails people send us.")
-    body = body.replace("{{LIST_HOLDER}}", holder)
+        holder = inbox.format(extra="")
+    body = body.replace("{{LIST_HOLDER}}", holder).replace("{{APP}}", APP).replace("{{START}}", START)
     if hub(page):
         ghtml, count = guides_html(page, pages, rel)
         body = body.replace("{{GUIDES}}", ghtml).replace("{{GUIDE_COUNT}}", str(count))
@@ -329,8 +340,9 @@ def build_home(pages):
         '<a class="guides-link" href="{slug}/"><span class="tag">{n} guides</span><b>{name}</b>'
         '<span class="sub">{sub}</span><span class="go">See all guides</span></a>').format(
             slug=top["slug"], n=count, name=esc(top["og_title"]), sub=esc(top["card_sub"])) if top else "")
-    body = body.replace("{{WAITLIST_TOP}}", waitlist_html(1, '<a class="btn btn-ghost" href="#how">See how it works</a>', note=False))
-    body = body.replace("{{WAITLIST_END}}", waitlist_html(2))
+    body = body.replace("{{START_TOP}}", start_html('<a class="btn btn-ghost" href="#how">See how it works</a>'))
+    body = body.replace("{{START_END}}", start_html(note="No card needed for the first sitting."))
+    body = body.replace("{{REMINDER}}", reminder_html(1)).replace("{{APP}}", APP).replace("{{START}}", START)
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},

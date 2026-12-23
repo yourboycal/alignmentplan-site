@@ -178,7 +178,7 @@ def offer(rel, current, pages):
             '    <div class="actions"><a class="btn btn-primary" href="{app}">{start}</a>'
             '<a class="btn btn-ghost" href="{rel}#how">How it works</a></div>\n'
             '    <p class="offer-note">The first sitting is free: about 20 minutes, no card. '
-            'The full plan is £49 for the year, or £29 to start and £4.99 a month. <a href="{rel}#price">Details</a></p>\n'
+            'The full plan is £29 for the year: one payment, no subscription. <a href="{rel}#price">Details</a></p>\n'
             '  </div>\n'
             '  <div class="next">{cards}</div>\n'
             '</div></section>').format(rel=rel, cards=cards, app=APP, start=START)

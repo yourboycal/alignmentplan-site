@@ -50,7 +50,7 @@ problems = []
 
 def aside(p):
     """Pages that are not tools or guides: the privacy page and the two sign-up steps. Kept off the tool cards."""
-    return p.get("kind") in ("legal", "step", "landing")
+    return p.get("kind") in ("legal", "step", "landing", "example")
 
 
 def step(p):
@@ -79,6 +79,14 @@ def site_js(rel):
 
 def cookie_link():
     return '<a href="#cookie-settings" data-cookie-settings>Cookie settings</a>' if PIXEL else ""
+
+
+def page_css(page, rel):
+    """A page's own stylesheet, named in its settings line as "css" (one name or a list)."""
+    names = page.get("css") or []
+    if isinstance(names, str):
+        names = [names]
+    return "".join('<link rel="stylesheet" href="{rel}assets/{n}">\n'.format(rel=rel, n=n) for n in names)
 
 
 def hub(p):
@@ -167,7 +175,7 @@ def nav(rel, current, pages):
 
 def footer(rel, pages):
     links = '<a href="{rel}">Home</a>'.format(rel=rel) + "".join(
-        '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") == "legal")
+        '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") in ("legal", "example"))
     return ('<footer class="gutter"><div class="wrap">\n'
             '  <p>{brand}. The free tools keep your scores and answers in your own browser.</p>\n'
             '  <nav aria-label="Footer">{links}{cookies}</nav>\n'
@@ -185,7 +193,7 @@ def landing_page(page, pages, body, url):
             '<a href="{rel}">More about the plan</a></nav>\n'
             '</div></footer>\n{js}').format(brand=BRAND, rel=rel, cookies=cookie_link(), mail=CONTACT, js=site_js(rel))
     return (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url, pages),
-                 extra='<link rel="stylesheet" href="{rel}assets/home.css">\n'.format(rel=rel),
+                 extra='<link rel="stylesheet" href="{rel}assets/home.css">\n'.format(rel=rel) + page_css(page, rel),
                  robots='<meta name="robots" content="noindex">\n')
             + '<body class="home start-page">\n' + top + "\n<main>\n" + body.strip() + "\n</main>\n" + foot + "\n</body>\n</html>\n")
 
@@ -376,6 +384,7 @@ def build_page(page, pages):
         open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(landing_page(page, pages, body, url))
         return url
     doc = (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url, pages),
+                extra=page_css(page, rel),
                 robots='<meta name="robots" content="noindex">\n' if step(page) else "")
            + "<body>\n" + nav(rel, page["slug"], pages) + "\n" + crumbs + "\n<main>\n" + body.strip() + "\n</main>\n"
            + ("" if aside(page) else offer(rel, page["slug"], pages) + "\n") + footer(rel, pages) + "\n" + script + "</body>\n</html>\n")

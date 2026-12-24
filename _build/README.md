@@ -94,3 +94,13 @@ in the same publish.
   committing. Never publish that output.
 - `/start/` (`content/start.html`, kind `landing`) is the page adverts send people to: no site menu, noindex, not in
   the sitemap, not linked from any page.
+
+## The example year (/example/)
+
+`content/example.html`, kind `example`: a whole made-up year ("Maya") shown with real app screens. It is indexed, in the
+sitemap and in the footer. It has its own stylesheet and script, named in its settings line (`"css"`, `"script"`):
+`assets/example.css` (every class starts with `ex-`, so it cannot clash with the rest of the site) and
+`assets/example.js` (the 52 Friday dots and the wheel). Its images are in `assets/example/`. Keep the two lines that
+say Maya is an example we wrote and that the monthly check-in and quarterly wheel arrive from February and April.
+`/start/` loads the same stylesheet and shows lighter, cropped copies of the screens (`start-1` to `start-4`,
+`start-plan`). The source draft and full-size captures are in `~/reflections-pitch/drafts/example-year/`.

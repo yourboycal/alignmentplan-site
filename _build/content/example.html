@@ -1,0 +1,162 @@
+{"slug": "example", "nav": "An example year", "in_nav": false, "order": 12, "kind": "example", "crumb": "An example year", "tag": "Example", "title": "A year with The Alignment Plan: what £29 gets you", "description": "An example year with The Alignment Plan, start to finish: the reflection, the plan, the Friday question, the monthly check-in and next December.", "og_title": "What £29 actually gets you", "og_sub": "One example year, start to finish.", "card_sub": "Follow one example year from the first sitting to next December.", "script": "example.js", "css": "example.css"}
+<div class="ex">
+<div class="ex-wrap">
+  <section class="ex-hero">
+    <span class="ex-badge"><i></i>One year, start to finish</span>
+    <h1>What £29 <em>actually gets you.</em></h1>
+    <p class="ex-lede">Follow one person through a whole year with The Alignment Plan: the reflection, the plan, a question every Friday, ten minutes on the first of each month, and a look back next December.</p>
+    <div class="ex-cast">
+      <div class="ex-face" aria-hidden="true">M</div>
+      <p><b>Meet Maya, 34, a designer in London.</b> She has talked about starting her own studio for two years. Her answers here are an example we wrote; the screens are the real app.</p>
+    </div>
+  </section>
+</div>
+
+<!-- 1 REFLECT -->
+<section class="ex-block">
+  <div class="ex-wrap">
+    <div class="ex-intro">
+      <span class="ex-kicker ex-k1"><b>1</b>Reflect · the first week</span>
+      <h2>Four short sittings. <em>A clear picture back.</em></h2>
+      <p>Maya answers one question at a time, about twenty minutes a sitting, on different evenings. After each sitting the app hands back what she said, in her own words. No scores out of nowhere, no AI guessing at her life.</p>
+      <p class="ex-when"><b>Sitting 1 is free.</b> Sittings 2 to 4 come with the year.</p>
+    </div>
+    <div class="ex-rail">
+      <figure><div class="ex-shot"><img src="{{REL}}assets/example/done-1.webp" alt="End of sitting 1: Maya's year gathered, her fullest weeks, where her time went, and who she barely saw." loading="lazy" width="780" height="1700"></div><figcaption><b>Sitting 1 · Gather the year</b>What actually happened, quarter by quarter, before she judges any of it.</figcaption></figure>
+      <figure><div class="ex-shot"><img src="{{REL}}assets/example/done-2.webp" alt="End of sitting 2: the hardest stretch, what helped, her rule for next time, and what is still worth doing." loading="lazy" width="780" height="1846"></div><figcaption><b>Sitting 2 · The hard parts</b>November, and her rule for next time. Plus the thing she never started.</figcaption></figure>
+      <figure><div class="ex-shot"><img src="{{REL}}assets/example/done-3.webp" alt="End of sitting 3: three lines on what matters to her, moments to live again, what gave her energy." loading="lazy" width="780" height="2037"></div><figcaption><b>Sitting 3 · The good parts</b>Three lines on what matters. They go to the top of her plan.</figcaption></figure>
+      <figure><div class="ex-shot"><img src="{{REL}}assets/example/done-4.webp" alt="End of sitting 4: Maya's life wheel across seven areas, strongest People at 8, most room to grow Health at 4, life as a whole 6 out of 10." loading="lazy" width="780" height="2006"></div><figcaption><b>Sitting 4 · Where you stand</b>Seven areas scored 0 to 10. Her wheel for December.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PLAN -->
+<section class="ex-block">
+  <div class="ex-wrap ex-split">
+    <div class="ex-intro">
+      <span class="ex-kicker ex-k2"><b>2</b>Plan · about 25 minutes</span>
+      <h2>One main goal. <em>A step for every month.</em></h2>
+      <p>The plan starts from her three lines. She picks one main goal and two smaller ones, names what is most likely to get in the way, and sketches the year month by month. Only January is in ink.</p>
+      <ul class="ex-facts">
+        <li><span>Main goal</span><div class="ex-said">Launch my own design studio</div></li>
+        <li><span>Each week</span><div class="ex-said">Friday mornings on the studio, phone off</div></li>
+        <li><span>The obstacle</span><div class="ex-said">I say yes to every client change and the Friday mornings disappear.</div></li>
+        <li><span>If, then</span><div class="ex-said">If the agency asks for Friday morning, I offer Thursday afternoon.</div></li>
+        <li><span>Also</span><div>Run a 10k by June. Three months' savings by December.</div></li>
+      </ul>
+    </div>
+    <div class="ex-shot"><img src="{{REL}}assets/example/year-top.webp" alt="Maya's Your year screen in January: main goal, January's step, her weekly action, her if-then line, and her life wheel." loading="lazy" width="780" height="1840"></div>
+  </div>
+</section>
+
+<!-- 3 FRIDAYS -->
+<section class="ex-block">
+  <div class="ex-wrap ex-split ex-flip">
+    <div class="ex-intro">
+      <span class="ex-kicker ex-k3"><b>3</b>Stay aligned · every Friday</span>
+      <h2>One question. <em>One tap.</em></h2>
+      <p>Every Friday one email, one question about her week, with a line she wrote quoted back to her. One tap: yes, a bit, or no. Thirty seconds, nothing to write, no streaks. Each quarter comes with two pass weeks for when life gets in the way.</p>
+      <div class="ex-shot ex-mail" style="margin-top:26px"><img src="{{REL}}assets/example/friday-email.webp" alt="The real Friday email: a line she wrote, the question, and three buttons: Yes, A bit, No." loading="lazy" width="780" height="513"></div>
+    </div>
+    <div class="ex-panel ex-p-forest">
+      <div class="ex-lbl">Maya's Fridays · 2027</div>
+      <div class="ex-big">She showed up for the studio most weeks. Not every week.</div>
+      <div class="ex-weeks" id="weeks" aria-label="52 weeks of Friday answers"></div>
+      <div class="ex-legend"><span><i style="background:var(--gold)"></i>Yes</span><span><i style="background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)"></i>A bit</span><span><i style="border-color:rgba(233,207,143,.45)"></i>No</span><span><i style="border-style:dashed;border-color:rgba(245,240,231,.4)"></i>Pass week</span></div>
+      <div class="ex-tally"><div><b id="t-y">0</b>Yes</div><div><b id="t-a">0</b>A bit</div><div><b id="t-n">0</b>No</div><div><b id="t-p">0</b>Pass</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MONTHS -->
+<section class="ex-block">
+  <div class="ex-wrap">
+    <div class="ex-intro">
+      <span class="ex-kicker ex-k2"><b>4</b>The first of each month · ten minutes</span>
+      <h2>Keep it, shrink it, <em>or swap it.</em></h2>
+      <p>On the first of the month, four Fridays roll into a short check-in. Maya writes next month's step in ink and decides what to do with each goal. A plan that bends is a plan that lasts.</p>
+    </div>
+    <div class="ex-months">
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">January</span><span class="ex-tag ex-done">Done</span></div><div class="ex-step">Block Friday mornings for the studio</div><p>Three Fridays out of four. The fourth went to a pitch.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">February</span><span class="ex-tag ex-done">Done</span></div><div class="ex-step">Write the one-page offer</div><p>Brand identity for small food businesses. One page, three prices.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">March</span><span class="ex-tag ex-shrink">Shrunk</span></div><div class="ex-step">A simple site, one page not five</div><p>The five-page site was stalling. One page went live on the 28th.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">April</span><span class="ex-tag ex-shrink">Shrunk</span></div><div class="ex-step">Talk to six people, not ten</div><p>Six coffees. Two asked for a quote.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">May</span><span class="ex-tag ex-done">Done</span></div><div class="ex-step">Send the first three proposals</div><p>Three sent. One said not yet, one went quiet.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">June</span><span class="ex-tag ex-swap">Swapped</span></div><div class="ex-step">Ask Kate for two introductions</div><p>No client yet, so the step changed. Also: ran the 10k in 58 minutes.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">July</span><span class="ex-tag ex-done">Done</span></div><div class="ex-step">Land the first paying client</div><p>A bakery in Deptford, through Kate. £1,800.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">August</span><span class="ex-tag ex-pass">Pass weeks</span></div><div class="ex-step">Two weeks in Portugal</div><p>Two pass weeks used. The plan still counts as kept.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">September</span><span class="ex-tag ex-done">Done</span></div><div class="ex-step">Second and third clients</div><p>Both from the bakery's neighbours.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">October</span><span class="ex-tag">In ink</span></div><div class="ex-step">Raise the day rate to £450</div><p>Quoted it without apologising. Nobody blinked.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">November</span><span class="ex-tag ex-swap">Swapped</span></div><div class="ex-step">Ask the agency for four days</div><p>Not "go four days by September". Asked in November. They said yes from February.</p></div>
+      <div class="ex-mo"><div class="ex-hd"><span class="ex-m">December</span><span class="ex-tag ex-done">Done</span></div><div class="ex-step">£6,000 in savings</div><p>£150 every Friday, all year. The quiet goal got done first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUARTERS -->
+<section class="ex-block">
+  <div class="ex-wrap ex-wheels">
+    <div class="ex-intro">
+      <span class="ex-kicker ex-k3"><b>5</b>Every quarter</span>
+      <h2>See what moved, <em>and what slid.</em></h2>
+      <p>Each quarter Maya scores the same seven areas again. The dotted shape is where she started. The solid one is now. Progress and Health grew. Belonging slipped while she was busy, which is worth knowing.</p>
+    </div>
+    <div class="ex-panel ex-p-forest ex-wheel">
+      <div class="ex-lbl">Life wheel · December 2026 against December 2027</div>
+      <svg id="wheel" viewBox="-30 0 460 360" role="img" aria-label="Life wheel: Progress up from 4 to 7, Health up from 4 to 6, Belonging down from 6 to 5, others steady."></svg>
+      <ul class="ex-moved">
+        <li><b>Progress</b><span class="ex-up">4 → 7</span></li>
+        <li><b>Health</b><span class="ex-up">4 → 6</span></li>
+        <li><b>Belonging</b><span>6 → 5</span></li>
+        <li><b>Life as a whole</b><span class="ex-up">6 → 7</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT DECEMBER -->
+<section class="ex-block">
+  <div class="ex-wrap">
+    <div class="ex-panel ex-p-navy" style="padding:38px 30px">
+      <span class="ex-kicker" style="color:var(--apricot)"><b style="background:var(--apricot);color:var(--navy)">6</b>Next December</span>
+      <div class="ex-big" style="font-size:clamp(30px,4.4vw,44px);max-width:20ch">What she wrote, set against what happened.</div>
+      <div class="ex-vs">
+        <div class="ex-col"><div class="ex-lbl">December 2026, she wrote</div><p>Launch my own design studio.</p><p>Run a 10k by June.</p><p>Three months' savings by December.</p></div>
+        <div class="ex-col"><div class="ex-lbl">December 2027, what happened</div><p>Three paying clients, a name and a site. Four days at the agency from February.</p><p>10k in 58 minutes, in June.</p><p>£6,000 saved.</p></div>
+      </div>
+      <p style="color:rgba(245,240,231,.72);margin:22px 0 0;max-width:640px">Then she starts again: a new reflection, with last year's plan beside it. That is the yearly ritual the product is built around.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="ex-block" id="price">
+  <div class="ex-wrap ex-offer">
+    <div>
+      <h2>Everything Maya used, <em>for £29.</em></h2>
+      <ul class="ex-list">
+        <li><div>The full reflection<span>Four sittings, 45 questions, a summary in your own words after each one.</span></div></li>
+        <li><div>Your plan<span>One main goal and up to two more, the obstacle named, a step for every month.</span></div></li>
+        <li><div>Your year on one screen<span>The goal, this month's step, your if-then line and your wheel, whenever you open it.</span></div></li>
+        <li><div>The Friday question, every week<span>One tap by email. No streaks, two pass weeks a quarter.</span></div></li>
+        <li><div>The check-in on the first of each month<span>Ten minutes to keep, shrink or swap, and write next month's step.</span></div></li>
+        <li><div>Your wheel again every quarter<span>Seven areas, now against where you started.</span></div></li>
+        <li><div>Next December<span>What you wrote, set against what happened.</span></div></li>
+      </ul>
+    </div>
+    <div class="ex-card">
+      <div class="ex-lbl" style="color:var(--soft)">The year</div>
+      <div class="ex-price">£29</div>
+      <p class="ex-sub">once, for 12 months</p>
+      <a class="btn btn-primary" href="{{APP}}">{{START}}</a>
+      <ul class="ex-terms">
+        <li><b>Free to start.</b> The first sitting and its summary cost nothing, no card.</li>
+        <li><b>One payment.</b> It does not renew. Nothing is charged when the 12 months end.</li>
+        <li><b>30-day refund.</b> Not for you? Ask and you get your money back.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<p class="ex-foot">Maya is an example. Her answers and her year were written by us to show how the plan works; the screens in sections 1 to 3 are the real app with her answers typed in. The monthly check-in and the quarterly wheel arrive in the app from February and April. The Alignment Plan is run by Calco Studios Ltd.</p>
+</div>

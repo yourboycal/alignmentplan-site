@@ -259,6 +259,28 @@ def gate_html(rel, first, last, end=False):
             '</div></section>').format(head=head, text=text, app=APP, start=START, rel=rel, kept=kept)
 
 
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def month_span(question):
+    """A question that opens "January to March: ..." is answered a month at a time, the same as in the app.
+    Returns the month names it covers, or None."""
+    m = re.match(r"([A-Z][a-z]+) to ([A-Z][a-z]+):", question)
+    if not m or m.group(1) not in MONTH_NAMES or m.group(2) not in MONTH_NAMES:
+        return None
+    a, b = MONTH_NAMES.index(m.group(1)), MONTH_NAMES.index(m.group(2))
+    return MONTH_NAMES[a:b + 1] if a < b else None
+
+
+def months_field(qid, months):
+    """One box a month. reflect.js saves them as one answer with a line per month ("January: ..."),
+    which is the form the app reads when it brings answers into an account."""
+    boxes = "".join(
+        '<label class="q-month"><span>{m}</span><textarea data-month="{m}" rows="2" placeholder="What happened in {m}?"></textarea></label>'.format(m=m)
+        for m in months)
+    return '<div class="q-months" data-q="{q}" role="group" aria-labelledby="{q}">{b}</div>'.format(q=qid, b=boxes)
+
+
 def questions_html(parts, rel="../", open_parts=None):
     """Each part is a numbered list of questions. A part with a "scale" is scored on a slider instead of written,
     and may end with a "closing" question that sits outside the numbering (so the count stays at 45).
@@ -278,6 +300,8 @@ def questions_html(parts, rel="../", open_parts=None):
                 field = ""
             elif scale:
                 field = rate_field("q{}".format(n), scale, "q{}".format(n))
+            elif month_span(q):
+                field = months_field("q{}".format(n), month_span(q))
             else:
                 field = ('<textarea data-q="q{n}" aria-labelledby="q{n}" rows="3" placeholder="Write your answer"></textarea>').format(n=n)
             items.append('    <li{c}><h3 id="q{n}">{q}</h3><p class="why">{why}</p>{f}</li>'.format(

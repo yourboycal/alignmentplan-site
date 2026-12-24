@@ -3,39 +3,39 @@
   "id": "gather",
   "kicker": "Part 1",
   "title": "Gather the year",
-  "intro": "Before you judge the year, collect it. Open your calendar, your photos and your bank statement. Memory keeps the high points and the ending and drops most of the rest, so list first and decide later.",
+  "intro": "First, just collect the year. Your calendar and photos will help.",
   "questions": [
    [
-    "January to March: what happened? List it, the good and the dull alike.",
-    "Lists come before opinions. Go through the calendar week by week."
+    "What happened in January, February and March?",
+    "Big or small, it all counts."
    ],
    [
-    "April to June: what happened?",
-    "Photos help here. So do the boring records: emails, receipts, your diary."
+    "What happened in April, May and June?",
+    "Your photos will jog your memory."
    ],
    [
-    "July to September: what happened?",
-    "Summer is easy to remember as one blur. Break it up."
+    "What happened in July, August and September?",
+    "Summer blurs. Take it month by month."
    ],
    [
-    "October to December: what happened?",
-    "Recent months feel bigger than they were. Give them the same space as the rest."
+    "What happened in October, November and December?",
+    "Give these the same space as the rest."
    ],
    [
-    "What changed this year that you did not plan? Work, home, health, people.",
-    "The unplanned changes often shaped the year more than the plans did."
+    "What changed this year that you didn't plan?",
+    "Work, home, health, people."
    ],
    [
-    "Where did your working weeks go? Name the three things that took the most hours.",
-    "People misjudge their own time by a wide margin. Check the calendar, do not guess."
+    "What took up most of your working hours?",
+    "Name the top three."
    ],
    [
-    "Where did your money go, beyond the bills?",
-    "The same question, in a different ledger."
+    "What did you spend money on, apart from bills?",
+    "Your bank app will tell you."
    ],
    [
-    "Who did you spend the most time with, and who did you barely see?",
-    "People drift in and out without anyone deciding."
+    "Who did you see most this year? Who did you hardly see?",
+    ""
    ]
   ]
  },
@@ -43,43 +43,43 @@
   "id": "hard",
   "kicker": "Part 2",
   "title": "The hard parts",
-  "intro": "Writing about what went wrong helps, as long as you stay concrete. Say what happened and what you would do next time. Leave \"why am I like this\" alone.",
+  "intro": "Now the harder bits. Say what happened, plainly. No need to be hard on yourself.",
   "questions": [
    [
-    "What was the hardest stretch of the year? Describe what happened, the way you would tell a friend.",
-    "Plain description first. It is easier to think about once it is on the page."
+    "What was the hardest part of your year?",
+    "Just say what happened."
    ],
    [
-    "What did you do that helped, even a little?",
-    "You will want this again."
+    "What helped, even a little?",
+    "You'll want this again."
    ],
    [
     "What made it worse?",
-    "Stick to things you did or could change."
+    "Stick to things you could change."
    ],
    [
-    "What did you start and quietly drop? What got in the way: time, energy, or wanting it less than you thought?",
-    "No blame. A dropped plan tells you where the plan or the timing was wrong."
+    "What did you start, then drop? Why?",
+    "No blame. Maybe the timing was wrong."
    ],
    [
-    "What did you keep saying yes to that cost you more than it gave?",
-    "This shows where your limits are soft."
+    "What did you say yes to that you wish you hadn't?",
+    ""
    ],
    [
-    "What drained you most weeks?",
-    "Do less of it, or change how you do it."
+    "What wore you out most weeks?",
+    ""
    ],
    [
-    "Which worry from a year ago turned out fine?",
-    "A check on how well your worries predict anything."
+    "What were you worried about a year ago that turned out fine?",
+    ""
    ],
    [
-    "Knowing how this year went, what would you tell yourself on 1 January?",
-    "One or two lines. Advice you would actually have listened to."
+    "What would you tell yourself on 1 January?",
+    "Advice you'd actually listen to."
    ],
    [
-    "Pick one hard moment from this sitting. If it came up again, what is one thing you would do differently? Start with \"Next time\".",
-    "Small is fine: ask for help sooner, say no once, take the Friday off."
+    "Next time something like this happens, what will you do differently?",
+    "Small is fine: ask for help sooner, say no once."
    ]
   ]
  },
@@ -87,71 +87,71 @@
   "id": "good",
   "kicker": "Part 3",
   "title": "The good parts",
-  "intro": "Good moments work the other way round. Picking them apart can flatten them, so here you only replay and describe.",
+  "intro": "Now the good bits. Just remember them. No need to pick them apart.",
   "questions": [
    [
-    "Which three moments would you live again exactly as they were?",
-    "What you would keep shows what to make more of."
+    "Which three moments would you happily live again?",
+    ""
    ],
    [
-    "Pick one of them. Where were you, who was there, what could you see and hear?",
-    "Slow down. The detail is the point."
+    "Pick one. Where were you? Who was there?",
+    "The detail is the point."
    ],
    [
     "What did you finish this year?",
-    "Finished things are forgotten faster than unfinished ones."
+    "Big or small."
    ],
    [
     "What are you proud of that nobody else noticed?",
-    "Private wins count."
+    ""
    ],
    [
     "What gave you energy most weeks?",
-    "This is what to protect next year."
+    "Protect this next year."
    ],
    [
-    "What did someone do for you this year that you still think about? Name the person and the thing.",
-    "\"My family\" is a category. \"Dad driving two hours to help me move\" is a thing that happened."
+    "Who did something for you this year that you still think about?",
+    "Name them, and what they did."
    ],
    [
-    "What was the best decision you made, and how did you make it?",
-    "Look at how, so you can do it again."
+    "What was your best decision this year? How did you make it?",
+    ""
    ],
    [
-    "What got easier this year that used to be hard?",
-    "Slow progress is invisible until you look back."
+    "What got easier this year?",
+    ""
    ],
    [
     "Which ordinary day would you happily repeat every week?",
-    "Good years are built out of ordinary days."
+    ""
    ]
   ]
  },
  {
   "id": "undone",
   "kicker": "Part 4",
-  "title": "What you did not do",
-  "intro": "Looking back, people mind the things they never tried about as much as the things that went wrong. Go through this once, then turn it forward. Do not linger here.",
+  "title": "What you didn't do",
+  "intro": "Quickly, the things that didn't happen. Then we turn them forward.",
   "questions": [
    [
-    "What did you mean to do this year that never happened?",
-    "Name it plainly. One or two things, not a list of ten."
+    "What did you mean to do this year, but didn't?",
+    "One or two things."
    ],
    [
-    "What stopped you? Stick to things you could change: time, money, nerve, a plan.",
-    "The answer decides what next year needs."
+    "What got in the way?",
+    "Time, money, nerve, or no plan?"
    ],
    [
-    "What have you been saying \"one day\" about for more than two years?",
-    "A \"one day\" either needs a date or needs letting go."
+    "What have you been saying \"one day\" about for years?",
+    ""
    ],
    [
-    "Which of these do you still want, and which can you let go of for good?",
-    "Letting go on purpose is a decision, not a failure."
+    "Which of these do you still want? Which can you let go?",
+    "Letting go is a decision, not a failure."
    ],
    [
-    "For the one you still want most: what is the smallest first move, and when could you make it?",
-    "Regret is useful once, as an instruction."
+    "For the one you want most, what's the smallest first step? When?",
+    ""
    ]
   ]
  },
@@ -159,35 +159,35 @@
   "id": "matters",
   "kicker": "Part 5",
   "title": "What matters to you",
-  "intro": "Goals last longer when they fit what you care about. These questions find that out before you choose any.",
+  "intro": "Before you choose goals, find what you care about.",
   "questions": [
    [
-    "When this year did you feel most like yourself? What were you doing?",
-    "This is your reference point for a life that fits."
+    "When did you feel most like yourself this year? What were you doing?",
+    ""
    ],
    [
-    "What would you keep doing even if nobody ever noticed or paid you?",
-    "What you return to unasked is usually what you value."
+    "What would you keep doing even if nobody paid you or noticed?",
+    ""
    ],
    [
-    "What do you do mainly because you would feel guilty if you stopped?",
-    "Guilt keeps things going long after they stop mattering."
+    "What do you only do because you'd feel guilty stopping?",
+    ""
    ],
    [
-    "Whose life do you admire, and what exactly about it?",
-    "Be specific. It is rarely the whole life."
+    "Whose life do you admire? What exactly about it?",
+    ""
    ],
    [
     "What are you putting up with?",
-    "Small things you tolerate add up to a mood."
+    ""
    ],
    [
-    "What do you want more of in an ordinary week?",
-    "Write it down so you can check next year makes room for it."
+    "What do you want more of in a normal week?",
+    ""
    ],
    [
-    "Finish this sentence three times: \"It matters to me that...\"",
-    "Three is enough. These go to the top of your plan."
+    "Finish this three times: \"It matters to me that...\"",
+    "These go at the top of your plan."
    ]
   ]
  },
@@ -195,7 +195,7 @@
   "id": "stand",
   "kicker": "Part 6",
   "title": "Where you stand",
-  "intro": "Seven parts of life. Score each from 0 to 10 for how satisfied you are right now, where 0 is not at all and 10 is completely. Go with your first answer.",
+  "intro": "Score each part of life from 0 to 10. Go with your gut.",
   "scale": {
    "min": 0,
    "max": 10,
@@ -204,37 +204,37 @@
   },
   "questions": [
    [
-    "How you live: how satisfied are you with what your money lets you do?",
-    "Your home, your comforts, the things you can afford."
+    "How you live: how satisfied are you right now?",
+    "Your home, comforts, what you can afford."
    ],
    [
-    "Health: how satisfied are you with your health?",
-    "Body and mind, as they are this month."
+    "Health: how satisfied are you right now?",
+    "Body and mind."
    ],
    [
-    "Progress: how satisfied are you with what you are getting done in life?",
-    "Work counts. So does anything else you are building."
+    "Progress: how satisfied are you right now?",
+    "Work, and anything else you're building."
    ],
    [
-    "People: how satisfied are you with your close relationships?",
-    "Partner, family, the friends you would ring first."
+    "People: how satisfied are you right now?",
+    "Partner, family, close friends."
    ],
    [
-    "Safety: how satisfied are you with how safe and settled you feel?",
+    "Safety: how satisfied are you right now?",
     "At home, at work, day to day."
    ],
    [
-    "Belonging: how satisfied are you with feeling part of something?",
-    "A neighbourhood, a team, a club, a group of friends."
+    "Belonging: how satisfied are you right now?",
+    "A team, a club, a group of friends."
    ],
    [
-    "The future: how satisfied are you with how secure the years ahead feel?",
-    "Money, work and health, looked at from here."
+    "The future: how satisfied are you right now?",
+    "Money, work and health, looking ahead."
    ]
   ],
   "closing": [
    "And your life as a whole, 0 to 10?",
-   "One overall score, asked separately. It is not an average of the seven."
+   "One overall score, asked separately. It's not an average of the seven."
   ]
  }
 ]

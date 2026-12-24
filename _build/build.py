@@ -263,13 +263,13 @@ MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "
 
 
 def month_span(question):
-    """A question that opens "January to March: ..." is answered a month at a time, the same as in the app.
-    Returns the month names it covers, or None."""
-    m = re.match(r"([A-Z][a-z]+) to ([A-Z][a-z]+):", question)
-    if not m or m.group(1) not in MONTH_NAMES or m.group(2) not in MONTH_NAMES:
+    """A question that names three months in a row ("What happened in January, February and March?") is answered
+    a month at a time, the same as in the app (monthQuestions in its settings.js). Returns those month names, or None."""
+    named = [w for w in re.findall(r"[A-Z][a-z]+", question) if w in MONTH_NAMES]
+    if len(named) != 3:
         return None
-    a, b = MONTH_NAMES.index(m.group(1)), MONTH_NAMES.index(m.group(2))
-    return MONTH_NAMES[a:b + 1] if a < b else None
+    at = [MONTH_NAMES.index(m) for m in named]
+    return named if at[1] == at[0] + 1 and at[2] == at[1] + 1 else None
 
 
 def months_field(qid, months):
@@ -304,8 +304,10 @@ def questions_html(parts, rel="../", open_parts=None):
                 field = months_field("q{}".format(n), month_span(q))
             else:
                 field = ('<textarea data-q="q{n}" aria-labelledby="q{n}" rows="3" placeholder="Write your answer"></textarea>').format(n=n)
-            items.append('    <li{c}><h3 id="q{n}">{q}</h3><p class="why">{why}</p>{f}</li>'.format(
-                c=' class="scored"' if scale and can else "", n=n, q=esc(q), why=esc(why), f=field))
+            # Not every question has a line under it.
+            items.append('    <li{c}><h3 id="q{n}">{q}</h3>{why}{f}</li>'.format(
+                c=' class="scored"' if scale and can else "", n=n, q=esc(q),
+                why='<p class="why">{}</p>'.format(esc(why)) if why.strip() else "", f=field))
         start = n - len(part["questions"])
         closing = ""
         if part.get("closing"):

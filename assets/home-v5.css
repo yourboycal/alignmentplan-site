@@ -13,7 +13,7 @@
 .v5 .big { font-family: var(--serif); font-size: clamp(26px, 2.8vw, 40px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
 
 /* The big type sizes. XL is for the sections that are mostly words. */
-.v5 .hp-how h2, .v5 .hp-inside h2, .v5 .tools h2, .v5 .research h2, .v5 .hp-price h2, .v5 .hp-close h2 {
+.v5 .hp-how h2, .v5 .hp-inside h2, .v5 .research h2, .v5 .hp-price h2, .v5 .hp-close h2 {
   font-size: clamp(40px, 6.4vw, 100px); line-height: 0.96; letter-spacing: -0.04em; max-width: 11.5em; }
 .v5 main h2 em { letter-spacing: -0.02em; }
 
@@ -108,27 +108,15 @@
 .v5 .hp-feat .screen { font-size: 14px; }
 .v5 .soon { vertical-align: middle; font-family: var(--body); letter-spacing: 0.02em; font-size: 12px; background: none; border-color: var(--ink); color: var(--ink); }
 
-/* ---- 6. The free tools: an oat ground, a plain list in two columns ---- */
-.v5 .tools { margin-top: var(--pad); padding-block: var(--pad); background: var(--paper-2); border-top: 0; }
-.v5 .tools .wrap { gap: clamp(36px, 5vw, 72px); }
-.v5 .tools .sec-head, .v5 .research .sec-head { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 104px); align-items: end; }
-.v5 .tools .sec-head p, .v5 .research .sec-head p { max-width: 46ch; }
-.v5 .tools .hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 80px); border-top: 1px solid var(--ink); }
-.v5 .tools .hub a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name go" "sub go"; gap: 4px 20px; align-items: center; padding: 20px 0; background: none; border: 0; border-bottom: 1px solid rgba(28,31,42,0.2); border-radius: 0; box-shadow: none; }
-.v5 .tools .hub a:last-child:nth-child(odd) { grid-column: auto; }
-.v5 .tools .hub .tag { display: none; }
-.v5 .tools .hub b { grid-area: name; font-size: clamp(22px, 2.2vw, 30px); font-weight: 400; letter-spacing: -0.03em; }
-.v5 .tools .hub .sub { grid-area: sub; display: block; font-size: 15px; }
-.v5 .tools .hub .go { grid-area: go; margin: 0; font-weight: 600; font-size: 14px; color: var(--ink-2); }
-.v5 .tools .hub a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.v5 .tools .hub a:hover .go { color: var(--ink); }
-.v5 .guides-link { background: none; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); border-radius: 0; padding: clamp(20px, 2.4vw, 32px) 0; grid-template-areas: "name go" "sub go"; }
-.v5 .guides-link .tag { display: none; }
-.v5 .guides-link b { font-size: clamp(26px, 2.9vw, 42px); font-weight: 400; font-family: var(--serif); letter-spacing: -0.01em; }
+/* ---- 6. The free tools: the section as it was before version 5 (cards on oat), on Cal's word of 25 Dec 2026.
+        Only the space above it is set here, so it sits between the features and the research. ---- */
+.v5 .tools { margin-top: var(--pad); }
 
 /* ---- 7. The research: cream, three plain lines ---- */
 .v5 .research { padding-block: var(--pad); border-top: 0; }
 .v5 .research .wrap { gap: clamp(36px, 5vw, 72px); }
+.v5 .research .sec-head { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 104px); align-items: end; }
+.v5 .research .sec-head p { max-width: 46ch; }
 .v5 .proofs { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ink); }
 .v5 .proofs li { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 8px clamp(24px, 4vw, 64px); align-items: baseline; padding: clamp(20px, 2.6vw, 36px) 0; border-bottom: 1px solid var(--line); }
 .v5 .proofs b { font-size: clamp(27px, 3.5vw, 50px); line-height: 1.04; }
@@ -183,7 +171,7 @@
 @media (max-width: 1180px) { .v5 .fan-side { flex-basis: 240px; } .v5 .hp-stage .fan { gap: 16px; } }
 @media (max-width: 1040px) { .v5 .fan-side { flex-basis: 204px; } }
 @media (max-width: 900px) {
-  .v5 .hp-hero-foot, .v5 .hp-inside-head, .v5 .hp-dash, .v5 .hp-ch-body, .v5 .hp-price-main, .v5 .tools .sec-head, .v5 .research .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .v5 .hp-hero-foot, .v5 .hp-inside-head, .v5 .hp-dash, .v5 .hp-ch-body, .v5 .hp-price-main, .v5 .research .sec-head { grid-template-columns: minmax(0, 1fr); }
   .v5 .hp-feat .wrap, .v5 .hp-feat.flip .wrap { grid-template-columns: minmax(0, 1fr); max-width: none; }
   .v5 .steps .wrap, .v5 .feature .wrap, .v5 .tools .wrap, .v5 .research .wrap { max-width: none; }
   .v5 .hp-ch.flip .copy { order: 0; }
@@ -195,7 +183,6 @@
   .v5 .hp-index li { grid-template-columns: clamp(84px, 22vw, 150px) minmax(0, 1fr); gap: 12px 20px; }
   .v5 .hp-index p { grid-column: 2; }
   .v5 .hp-ch .shot { max-width: 620px; }
-  .v5 .tools .hub { grid-template-columns: minmax(0, 1fr); }
   .v5 .proofs li { grid-template-columns: minmax(0, 1fr); }
   .v5 .hp-plans { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .v5 .hp-sum { grid-template-columns: 1fr; }
@@ -208,13 +195,6 @@
   .v5 .hp-close .waitlist, .v5 .hp-close .wl-row { width: 100%; }
   .v5 .hp-ch-head { align-items: flex-end; }
   .v5 .hp-ch .phone { width: 100%; max-width: 420px; }
-  .v5 .tools .hub .go, .v5 .tools .hub .sub { display: block; }
-  .v5 .tools .hub .tag { display: none; }
-  .v5 .tools .hub a { padding: 16px 0; border-radius: 0; }
-  .v5 .tools .hub b { grid-area: name; }
-  .v5 .tools .hub .sub { grid-column: auto; grid-row: auto; grid-area: sub; font-size: 14px; }
-  .v5 .tools .hub .go { grid-area: go; }
-  .v5 .guides-link { grid-template-areas: "name go" "sub go"; padding: 18px 0; }
   .v5 .hp-price .terms { gap: 18px; }
 }
 

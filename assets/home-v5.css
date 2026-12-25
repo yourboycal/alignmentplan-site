@@ -1,0 +1,234 @@
+/* The Alignment Plan: home page, version 5 (December 2026). Loaded after site.css and home.css, on the home page only.
+   The idea: the page is a book of chapters. Each section has its own ground and its own scale, and type does the dividing.
+   Cream for the words, the three screen tones for the three steps, ink for the price.
+   Every rule starts with .v5 (the home page's body class) so nothing here reaches /start/ or any other page.
+   No vh units anywhere: section heights come from the type and the screens, so the page is the same on every screen height. */
+
+.v5 { --pad: clamp(72px, 11vw, 176px); --night: #0d1020; --light: #f5f0e7; --light-2: rgba(245,240,231,0.68); --light-line: rgba(245,240,231,0.17); }
+.v5 .wrap { max-width: 1280px; }
+.v5 .gutter { padding-left: max(20px, 4.4vw, env(safe-area-inset-left, 0px)); padding-right: max(20px, 4.4vw, env(safe-area-inset-right, 0px)); }
+.v5 .nav { border-bottom: 0; }
+.v5 main h2 { font-weight: 400; }
+.v5 .more { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; justify-self: start; }
+.v5 .big { font-family: var(--serif); font-size: clamp(26px, 2.8vw, 40px); line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); }
+
+/* The big type sizes. XL is for the sections that are mostly words. */
+.v5 .hp-how h2, .v5 .hp-inside h2, .v5 .tools h2, .v5 .research h2, .v5 .hp-price h2, .v5 .hp-close h2 {
+  font-size: clamp(40px, 6.4vw, 100px); line-height: 0.96; letter-spacing: -0.04em; max-width: 11.5em; }
+.v5 main h2 em { letter-spacing: -0.02em; }
+
+/* ---- 1. Hero: cream, the headline is the layout ---- */
+.v5 .hp-hero { padding-block: clamp(36px, 5.5vw, 88px) 0; }
+.v5 .hp-hero .wrap { display: grid; gap: clamp(24px, 3.4vw, 52px); }
+.v5 .hp-stand { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.2; color: var(--ink-2); }
+.v5 .hp-hero h1 { font-size: clamp(38px, 9.1vw, 132px); font-weight: 400; line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance; }
+.v5 .hp-hero h1 span { display: block; }
+.v5 .hp-hero h1 em { letter-spacing: -0.02em; }
+.v5 .hp-hero-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(40px, 7vw, 120px); align-items: end; border-top: 1px solid var(--ink); padding-top: clamp(20px, 2.4vw, 32px); }
+.v5 .hp-hero .lede { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.45; color: var(--ink); max-width: 44ch; }
+.v5 .hp-cta { display: grid; gap: 14px; justify-items: start; }
+.v5 .hp-cta .waitlist { max-width: none; }
+.v5 .wl-row .btn { padding: 17px 28px; font-size: 17px; }
+.v5 .wl-row .btn-ghost { background: none; border-color: var(--ink); border-width: 1px; }
+.v5 .hp-hero .price-line { font-size: 14.5px; max-width: 52ch; }
+
+/* ---- 2. The stage: the product screens, large, on a night ground. They start on the cream and land in the dark. ---- */
+.v5 .hp-stage { --pull: clamp(96px, 15vw, 240px); margin-top: calc(var(--pull) + clamp(40px, 5vw, 72px)); padding-bottom: var(--pad); color: var(--light);
+  background: radial-gradient(70% 46% at 16% 0%, rgba(255,170,120,0.17), transparent 70%), radial-gradient(70% 46% at 88% 0%, rgba(140,128,255,0.19), transparent 72%), var(--night); }
+.v5 .hp-stage .fan { margin: 0 auto; position: relative; top: calc(-1 * var(--pull)); margin-bottom: calc(-1 * var(--pull)); max-width: 1440px; gap: 26px; }
+.v5 .fan-main { flex-basis: 700px; }
+.v5 .fan-side { flex-basis: 300px; }
+.v5 .hp-stage .screen.dark { box-shadow: 0 0 0 1px rgba(245,240,231,0.10), 0 44px 100px rgba(4,6,16,0.55), 0 4px 14px rgba(4,6,16,0.3); }
+.v5 .hp-facts { list-style: none; margin-top: clamp(56px, 8vw, 128px); margin-bottom: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--light-line); }
+.v5 .hp-facts li { display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.6vw, 36px) clamp(20px, 3vw, 44px) 0 0; }
+.v5 .hp-facts li + li { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid var(--light-line); }
+.v5 .hp-facts b { font-family: var(--serif); font-weight: 400; font-size: clamp(27px, 2.9vw, 42px); line-height: 1.04; letter-spacing: -0.01em; text-wrap: balance; }
+.v5 .hp-facts span { color: var(--light-2); font-size: 16px; max-width: 34ch; }
+
+/* ---- 3. How it works: one huge line, then the three steps as a contents page ---- */
+.v5 .hp-how { padding-block: var(--pad); }
+.v5 .hp-index { list-style: none; margin: clamp(44px, 6.5vw, 100px) 0 0; padding: 0; border-bottom: 1px solid var(--ink); }
+.v5 .hp-index li { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 1.3fr); gap: 0 clamp(24px, 4vw, 64px); align-items: start; padding-block: clamp(22px, 2.8vw, 40px); border-top: 1px solid var(--ink); }
+.v5 .hp-index .num { font-family: var(--serif); font-size: clamp(76px, 10.5vw, 160px); line-height: 0.78; letter-spacing: -0.03em; }
+.v5 .hp-index .k1 { --mark: var(--s1); } .v5 .hp-index .k2 { --mark: var(--s2); } .v5 .hp-index .k3 { --mark: var(--s3); }
+.v5 .hp-index .num, .v5 .hp-index .name { color: var(--mark); }
+.v5 .hp-index .what { display: grid; gap: 10px; }
+.v5 .hp-index .name { font-weight: 600; font-size: 16px; }
+.v5 .hp-index h3 { font-size: clamp(28px, 3.3vw, 48px); font-weight: 400; line-height: 1; letter-spacing: -0.035em; }
+.v5 .hp-index h3 a { text-decoration: none; }
+.v5 .hp-index h3 a::after { content: ""; position: absolute; inset: 0; }
+.v5 .hp-index li:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.v5 .hp-index p { color: var(--ink-2); font-size: 17px; max-width: 40ch; padding-top: 4px; }
+
+/* ---- 4. The three chapters: each on its own tone, with its number drawn as a hairline ---- */
+.v5 .hp-ch { --ink: var(--light); --ink-2: var(--light-2); --line: var(--light-line); --mark: var(--accent);
+  background: var(--base); color: var(--ink); padding-block: clamp(48px, 6.5vw, 104px) var(--pad); position: relative; overflow: clip; isolation: isolate; }
+.v5 .hp-ch::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: clamp(280px, 46vw, 660px); background: var(--glow); opacity: 0.5;
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+.v5 .hp-ch-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); padding-bottom: clamp(18px, 2.6vw, 36px); margin-bottom: clamp(36px, 5.5vw, 84px); }
+.v5 .hp-ch-head .num { font-family: var(--serif); font-size: clamp(128px, 24vw, 380px); line-height: 0.72; letter-spacing: -0.03em; color: transparent; -webkit-text-stroke: 1.5px var(--mark); margin-left: -0.03em; }
+.v5 .hp-ch-head .what { display: grid; gap: 6px; justify-items: end; text-align: right; }
+.v5 .hp-ch-head .what b { font-weight: 400; font-size: clamp(30px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.04em; }
+.v5 .hp-ch-head .what span { color: var(--mark); font-size: clamp(15px, 1.3vw, 18px); font-weight: 600; }
+.v5 .hp-ch-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 6.5vw, 112px); align-items: start; }
+.v5 .hp-ch.flip .copy { order: 2; }
+.v5 .hp-ch .copy { display: grid; gap: clamp(18px, 2vw, 28px); }
+.v5 .hp-ch h2 { font-size: clamp(32px, 4.4vw, 64px); line-height: 0.99; letter-spacing: -0.04em; }
+.v5 .hp-ch .copy > p { font-size: clamp(17px, 1.35vw, 19px); color: var(--ink-2); max-width: 48ch; }
+.v5 .hp-ch ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.v5 .hp-ch li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.v5 .hp-ch .more { color: var(--mark); }
+.v5 .hp-ch .screen, .v5 .hp-ch .phone { font-size: 14px; }
+.v5 .hp-ch .phone { width: 420px; font-size: 15px; padding: 18px; border-radius: 42px; gap: 12px; }
+.v5 .hp-ch .phone p { font-size: 15px; }
+.v5 .hp-ch .phone.dark .say { font-size: 27px; }
+.v5 .hp-ch .phone .msg { padding: 16px; border-radius: 18px; gap: 10px; }
+.v5 .hp-ch .phone .opts span { padding: 10px; font-size: 14px; }
+/* On its own tone a screen is lifted a shade and edged with a hairline, so it still reads as a screen. */
+.v5:not(.quiet) .hp-ch.tone-navy .dark { --base: #1b2242; }
+.v5:not(.quiet) .hp-ch.tone-aubergine .dark { --base: #311b38; }
+.v5:not(.quiet) .hp-ch.tone-forest .dark { --base: #183428; }
+.v5:not(.quiet) .hp-ch .dark { box-shadow: 0 0 0 1px rgba(245,240,231,0.11), 0 44px 90px rgba(0,0,0,0.42); }
+
+/* ---- 5. What's inside: back to cream, one huge line, then the dashboard ---- */
+.v5 .hp-inside { padding-block: var(--pad) 0; }
+.v5 .hp-inside-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px clamp(40px, 6vw, 104px); align-items: end; }
+.v5 .hp-inside .side { display: grid; gap: 16px; }
+.v5 .hp-inside .side > p:not(.big) { color: var(--ink-2); max-width: 46ch; }
+.v5 .hp-dash { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 104px); align-items: start; margin-top: clamp(48px, 7vw, 112px); border-top: 1px solid var(--ink); padding-top: clamp(28px, 3.6vw, 56px); }
+.v5 .hp-dash .screen { font-size: 14px; }
+.v5 .hp-feat { padding-block: clamp(48px, 7vw, 112px) 0; }
+.v5 .hp-feat .wrap { border-top: 1px solid var(--ink); padding-top: clamp(28px, 3.6vw, 56px); gap: clamp(36px, 6vw, 104px); align-items: start; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+.v5 .hp-feat.flip .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+.v5 .hp-feat .copy { max-width: none; gap: 20px; }
+.v5 .hp-feat h2 { font-size: clamp(32px, 4.2vw, 60px); line-height: 1; letter-spacing: -0.04em; }
+.v5 .hp-feat .copy > p:not(.big):not(.fine) { max-width: 48ch; }
+.v5 .hp-feat ul { list-style: none; padding: 0; border-top: 1px solid var(--line); gap: 0; }
+.v5 .hp-feat li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.v5 .hp-feat .screen { font-size: 14px; }
+.v5 .soon { vertical-align: middle; font-family: var(--body); letter-spacing: 0.02em; font-size: 12px; background: none; border-color: var(--ink); color: var(--ink); }
+
+/* ---- 6. The free tools: an oat ground, a plain list in two columns ---- */
+.v5 .tools { margin-top: var(--pad); padding-block: var(--pad); background: var(--paper-2); border-top: 0; }
+.v5 .tools .wrap { gap: clamp(36px, 5vw, 72px); }
+.v5 .tools .sec-head, .v5 .research .sec-head { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px clamp(40px, 6vw, 104px); align-items: end; }
+.v5 .tools .sec-head p, .v5 .research .sec-head p { max-width: 46ch; }
+.v5 .tools .hub { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 80px); border-top: 1px solid var(--ink); }
+.v5 .tools .hub a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name go" "sub go"; gap: 4px 20px; align-items: center; padding: 20px 0; background: none; border: 0; border-bottom: 1px solid rgba(28,31,42,0.2); border-radius: 0; box-shadow: none; }
+.v5 .tools .hub a:last-child:nth-child(odd) { grid-column: auto; }
+.v5 .tools .hub .tag { display: none; }
+.v5 .tools .hub b { grid-area: name; font-size: clamp(22px, 2.2vw, 30px); font-weight: 400; letter-spacing: -0.03em; }
+.v5 .tools .hub .sub { grid-area: sub; display: block; font-size: 15px; }
+.v5 .tools .hub .go { grid-area: go; margin: 0; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.v5 .tools .hub a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.v5 .tools .hub a:hover .go { color: var(--ink); }
+.v5 .guides-link { background: none; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); border-radius: 0; padding: clamp(20px, 2.4vw, 32px) 0; grid-template-areas: "name go" "sub go"; }
+.v5 .guides-link .tag { display: none; }
+.v5 .guides-link b { font-size: clamp(26px, 2.9vw, 42px); font-weight: 400; font-family: var(--serif); letter-spacing: -0.01em; }
+
+/* ---- 7. The research: cream, three plain lines ---- */
+.v5 .research { padding-block: var(--pad); border-top: 0; }
+.v5 .research .wrap { gap: clamp(36px, 5vw, 72px); }
+.v5 .proofs { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ink); }
+.v5 .proofs li { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 8px clamp(24px, 4vw, 64px); align-items: baseline; padding: clamp(20px, 2.6vw, 36px) 0; border-bottom: 1px solid var(--line); }
+.v5 .proofs b { font-size: clamp(27px, 3.5vw, 50px); line-height: 1.04; }
+.v5 .proofs span { font-size: 17px; }
+
+/* ---- 8. The price: ink, and the figure is the statement ---- */
+.v5 .hp-price { --ink: var(--light); --ink-2: var(--light-2); --line: var(--light-line); background: #1c1f2a; color: var(--ink); padding-block: var(--pad); }
+.v5 .hp-price .wrap { display: grid; }
+.v5 .hp-price-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px clamp(40px, 6vw, 104px); align-items: end; margin-top: clamp(40px, 6vw, 96px); padding-bottom: clamp(36px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.v5 .hp-fig { display: grid; gap: clamp(14px, 1.6vw, 24px); justify-items: start; }
+.v5 .hp-fig b { font-family: var(--serif); font-weight: 400; font-size: clamp(150px, 27vw, 420px); line-height: 0.7; letter-spacing: -0.045em; margin-left: -0.04em; }
+.v5 .hp-fig span { font-size: clamp(18px, 1.7vw, 24px); color: var(--ink); }
+.v5 .hp-price .side { display: grid; gap: 20px; justify-items: start; }
+.v5 .hp-price .side > p { color: var(--ink-2); max-width: 44ch; }
+.v5 .hp-price .side .fine { font-size: 14.5px; }
+.v5 .hp-price .btn { background: var(--light); color: #1c1f2a; padding: 18px 30px; font-size: 17px; }
+.v5 .hp-plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(40px, 6vw, 104px); padding-block: clamp(32px, 4.4vw, 64px); }
+.v5 .hp-plan { display: grid; gap: 14px; align-content: start; }
+.v5 .hp-plan h3 { font-size: clamp(26px, 2.8vw, 40px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05; }
+.v5 .hp-plan h3 span { font-family: var(--serif); font-style: italic; letter-spacing: -0.01em; color: var(--ink-2); font-size: 0.86em; margin-left: 0.2em; white-space: nowrap; }
+.v5 .hp-plan .incl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.v5 .hp-plan .incl li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.v5 .hp-price .terms { border-top: 0; margin-bottom: clamp(24px, 3vw, 40px); }
+.v5 .hp-price .terms li { grid-template-columns: 1fr; padding: 0; }
+.v5 .hp-price .terms li::before { display: none; }
+.v5 .hp-price .terms b, .v5 .hp-price .terms span { grid-column: 1; }
+.v5 .hp-price .terms span { font-size: 15px; }
+
+/* ---- 9. The close: cream and calm ---- */
+.v5 .hp-close { padding-block: var(--pad) clamp(40px, 5vw, 72px); text-align: center; }
+.v5 .hp-close .wrap { display: grid; gap: clamp(20px, 2.4vw, 32px); justify-items: center; }
+.v5 .hp-close .lede { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.45; color: var(--ink-2); max-width: 50ch; }
+.v5 .hp-close .waitlist { justify-items: center; max-width: none; }
+.v5 .hp-close .wl-row { justify-content: center; }
+.v5 .hp-sum { list-style: none; margin: clamp(28px, 4vw, 64px) 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); text-align: left; }
+.v5 .hp-sum li { padding: 20px clamp(16px, 2.4vw, 36px) 0 0; color: var(--ink-2); font-size: 16px; }
+.v5 .hp-sum li + li { padding-left: clamp(16px, 2.4vw, 36px); border-left: 1px solid var(--line); }
+.v5 .hp-sum b { color: var(--ink); font-weight: 600; }
+.v5 .hp-close .mock-note { padding: clamp(28px, 4vw, 56px) 0 0; }
+
+/* ---- One scroll moment: the fan opens as it comes up the page. Off for anyone who asks for less motion. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .v5 .fan-l { animation: hp-fan-l linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+    .v5 .fan-r { animation: hp-fan-r linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+    @keyframes hp-fan-l { from { transform: rotateY(30deg) scale(0.88) translateX(70px); opacity: 0.55; } to { transform: rotateY(14deg) scale(0.96); opacity: 1; } }
+    @keyframes hp-fan-r { from { transform: rotateY(-30deg) scale(0.88) translateX(-70px); opacity: 0.55; } to { transform: rotateY(-14deg) scale(0.96); opacity: 1; } }
+  }
+}
+
+/* ---- Narrower screens ---- */
+@media (max-width: 1180px) { .v5 .fan-side { flex-basis: 240px; } .v5 .hp-stage .fan { gap: 16px; } }
+@media (max-width: 1040px) { .v5 .fan-side { flex-basis: 204px; } }
+@media (max-width: 900px) {
+  .v5 .hp-hero-foot, .v5 .hp-inside-head, .v5 .hp-dash, .v5 .hp-ch-body, .v5 .hp-price-main, .v5 .tools .sec-head, .v5 .research .sec-head { grid-template-columns: minmax(0, 1fr); }
+  .v5 .hp-feat .wrap, .v5 .hp-feat.flip .wrap { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .v5 .steps .wrap, .v5 .feature .wrap, .v5 .tools .wrap, .v5 .research .wrap { max-width: none; }
+  .v5 .hp-ch.flip .copy { order: 0; }
+  .v5 .hp-stage { --pull: clamp(72px, 18vw, 150px); }
+  .v5 .fan-main { flex-basis: 640px; }
+  .v5 .hp-facts { grid-template-columns: 1fr; }
+  .v5 .hp-facts li, .v5 .hp-facts li + li { padding: 22px 0; border-left: 0; }
+  .v5 .hp-facts li + li { border-top: 1px solid var(--light-line); }
+  .v5 .hp-index li { grid-template-columns: clamp(84px, 22vw, 150px) minmax(0, 1fr); gap: 12px 20px; }
+  .v5 .hp-index p { grid-column: 2; }
+  .v5 .hp-ch .shot { max-width: 620px; }
+  .v5 .tools .hub { grid-template-columns: minmax(0, 1fr); }
+  .v5 .proofs li { grid-template-columns: minmax(0, 1fr); }
+  .v5 .hp-plans { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .v5 .hp-sum { grid-template-columns: 1fr; }
+  .v5 .hp-sum li, .v5 .hp-sum li + li { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .v5 .hp-hero h1 { font-size: 12.6vw; line-height: 0.96; }
+  .v5 .hp-cta, .v5 .hp-cta .waitlist, .v5 .hp-cta .wl-row { width: 100%; }
+  .v5 .hp-cta .wl-row .btn, .v5 .hp-close .wl-row .btn, .v5 .hp-price .btn { flex: 1 1 100%; width: 100%; }
+  .v5 .hp-close .waitlist, .v5 .hp-close .wl-row { width: 100%; }
+  .v5 .hp-ch-head { align-items: flex-end; }
+  .v5 .hp-ch .phone { width: 100%; max-width: 420px; }
+  .v5 .tools .hub .go, .v5 .tools .hub .sub { display: block; }
+  .v5 .tools .hub .tag { display: none; }
+  .v5 .tools .hub a { padding: 16px 0; border-radius: 0; }
+  .v5 .tools .hub b { grid-area: name; }
+  .v5 .tools .hub .sub { grid-column: auto; grid-row: auto; grid-area: sub; font-size: 14px; }
+  .v5 .tools .hub .go { grid-area: go; }
+  .v5 .guides-link { grid-template-areas: "name go" "sub go"; padding: 18px 0; }
+  .v5 .hp-price .terms { gap: 18px; }
+}
+
+/* ---- The quiet version (direction B): the same layout with no dark grounds, as the identity sheet has it.
+        Only the screens are dark. Switched on by the class "quiet" on the body. ---- */
+.v5.quiet .hp-stage { background: var(--paper-2); color: var(--ink); --light-line: rgba(28,31,42,0.2); --light-2: var(--ink-2); }
+.v5.quiet .hp-stage .screen.dark { box-shadow: 0 30px 70px rgba(20,22,40,0.30), 0 2px 8px rgba(20,22,40,0.18); }
+.v5.quiet .hp-ch { --ink: #1c1f2a; --ink-2: #5d6170; --line: rgba(28,31,42,0.18); background: var(--paper); }
+.v5.quiet .hp-ch::before { display: none; }
+.v5.quiet .hp-ch.tone-navy { --mark: var(--s1); } .v5.quiet .hp-ch.tone-aubergine { --mark: var(--s2); background: var(--paper-2); } .v5.quiet .hp-ch.tone-forest { --mark: var(--s3); }
+.v5.quiet .hp-ch .dark { --ink: #f5f0e7; --ink-2: rgba(245,240,231,0.66); --line: rgba(245,240,231,0.15); }
+.v5.quiet .hp-price { --ink: #1c1f2a; --ink-2: #5d6170; --line: rgba(28,31,42,0.18); background: var(--paper-2); }
+.v5.quiet .hp-price .btn { background: #1c1f2a; color: var(--paper); }
+.v5.quiet .tools { background: var(--paper); margin-top: 0; }
+
+/* Keyboard focus has to show on the dark grounds too. */
+.v5 .hp-stage :focus-visible, .v5:not(.quiet) .hp-ch :focus-visible, .v5:not(.quiet) .hp-price :focus-visible { outline-color: var(--light); }

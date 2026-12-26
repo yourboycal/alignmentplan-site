@@ -2,6 +2,7 @@
 
    1. Advert labels. If the address this page was opened with carries utm_ labels or Meta's click ID (fbclid),
       they are added to every link into the app, so the app can record which advert a person came from.
+      They replace the labels those links carry already (which page of this site, and which button).
       Nothing is stored in the browser for this.
 
    2. Cookie choice and the Meta pixel. Only when the page was built with a pixel ID (data-pixel on this
@@ -22,11 +23,16 @@
       if ((/^utm_[a-z_]{1,20}$/.test(key) || key === "fbclid") && value && value.length <= 500) keep.push([key, value]);
     });
     if (!keep.length) return;
+    var SITE_LABELS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var fromAd = keep.some(function (pair) { return pair[0].indexOf("utm_") === 0; });
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="' + APP + '"]'), function (a) {
       var url;
       try { url = new URL(a.href); } catch (e) { return; }
       if (url.origin !== APP) return;
-      keep.forEach(function (pair) { if (!url.searchParams.has(pair[0])) url.searchParams.set(pair[0], pair[1]); });
+      // Links into the app already say which page of the site they are on. A visitor who arrived from an advert
+      // keeps the advert's labels instead, so the advert gets the credit, not the page.
+      if (fromAd) SITE_LABELS.forEach(function (k) { url.searchParams.delete(k); });
+      keep.forEach(function (pair) { url.searchParams.set(pair[0], pair[1]); });
       a.href = url.toString();
     });
   })();

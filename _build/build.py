@@ -33,6 +33,19 @@ MARK = ('<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><defs><mask 
         '</mask></defs><circle cx="50" cy="50" r="42" fill="currentColor" mask="url(#hz)"/></svg>')
 # The app. Every main button on the site goes here. The first sitting is free, so the buttons say so.
 APP = "https://app.alignmentplan.com/"
+
+
+def app_link(page, spot):
+    """A link into the app that says which page of the site it was on and where on that page, so the app can count
+    which pages lead to sign-ups. page is the page's slug ("home" for the home page); spot is one of header, signin,
+    hero, price, foot, tool, guide-block, text. Written for an href, so the joins are &amp;.
+    The advert page (/start/) does not use this: its links stay bare and carry the advert's own labels."""
+    return APP + "?utm_source=alignmentplan.com&amp;utm_medium=site&amp;utm_campaign={}&amp;utm_content={}".format(page, spot)
+
+
+def app_marks(body, page):
+    """{{APP:spot}} in a page's text becomes a labelled link into the app. A bare {{APP}} stays the plain address."""
+    return re.sub(r"\{\{APP:([a-z-]+)\}\}", lambda m: app_link(page, m.group(1)), body)
 START = "Start your reflection, free"
 # ADVERTISING. One setting: the Meta pixel (dataset) ID, in ads.json. While it is empty the site has no cookie banner,
 # no pixel and no "Cookie settings" link, and the privacy page says so. Put the ID in, rebuild, and all of them appear
@@ -128,12 +141,12 @@ def guides_html(page, pages, rel):
     return "\n\n".join(out), len(guides)
 
 
-def start_html(ghost="", note=""):
+def start_html(page, spot, ghost="", note=""):
     """The main button: into the app. note is the small line under it, if there is one."""
     return ('<div class="waitlist start">\n'
             '      <div class="wl-row"><a class="btn btn-primary" href="{app}">{start}</a>{ghost}</div>\n'
             + ('      <p class="wl-note">{note}</p>\n' if note else '')
-            + '    </div>').format(app=APP, start=START, ghost=ghost, note=note)
+            + '    </div>').format(app=app_link(page, spot), start=START, ghost=ghost, note=note)
 
 
 def esc(s):
@@ -159,7 +172,8 @@ def load_fragments():
     return pages
 
 
-def nav(rel, current, pages):
+def nav(rel, current, pages, name=None):
+    name = name or current  # the label for links into the app: the page's slug, or "home" / "404"
     links = "".join(
         '<a href="{rel}{slug}/"{cur}>{name}</a>'.format(
             rel=rel, slug=p["slug"], name=esc(p.get("nav_short", p["nav"])),
@@ -168,9 +182,9 @@ def nav(rel, current, pages):
     return ('<div class="nav gutter"><div class="wrap">\n'
             '  <a class="logo" href="{rel}">' + MARK + '{brand}</a>\n'
             '  <nav class="nav-links" aria-label="Main">{links}<a class="nav-tools" href="{rel}#tools"><span class="nt-free">Free </span>tools</a>'
-            '<a class="nav-signin" href="{app}">Sign in</a>'
+            '<a class="nav-signin" href="{signin}">Sign in</a>'
             '<a class="btn btn-primary" href="{app}">Start free</a></nav>\n'
-            '</div></div>').format(rel=rel, brand=BRAND, links=links, app=APP)
+            '</div></div>').format(rel=rel, brand=BRAND, links=links, app=app_link(name, "header"), signin=app_link(name, "signin"))
 
 
 def footer(rel, pages):
@@ -221,7 +235,7 @@ def offer(rel, current, pages):
             'The full plan is £29 for the year: one payment, no subscription. <a href="{rel}#price">Details</a></p>\n'
             '  </div>\n'
             '  <div class="next">{cards}</div>\n'
-            '</div></section>').format(rel=rel, cards=cards, app=APP, start=START)
+            '</div></section>').format(rel=rel, cards=cards, app=app_link(current, "guide-block"), start=START)
 
 
 def faq_html(faq):
@@ -238,7 +252,7 @@ def rate_field(key, scale, labelled_by, extra=False):
                 mid=(scale["min"] + scale["max"]) // 2, low=esc(scale["low"]), high=esc(scale["high"]))
 
 
-def gate_html(rel, first, last, end=False):
+def gate_html(rel, first, last, end=False, page="reflection-questions"):
     """The call to carry on in the app, shown after the last part that can be answered on the page and again at the foot."""
     span = "Parts {} to {}".format(first, last) if first != last else "Part {}".format(first)
     verb = "are" if first != last else "is"
@@ -256,7 +270,7 @@ def gate_html(rel, first, last, end=False):
             '  <h2>{head}</h2>\n  <p>{text}</p>\n'
             '  <div class="actions"><a class="btn btn-primary" href="{app}">{start}</a>'
             '<a class="btn btn-ghost" href="{rel}#price">What the £29 covers</a></div>\n{kept}'
-            '</div></section>').format(head=head, text=text, app=APP, start=START, rel=rel, kept=kept)
+            '</div></section>').format(head=head, text=text, app=app_link(page, "foot" if end else "tool"), start=START, rel=rel, kept=kept)
 
 
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -281,7 +295,7 @@ def months_field(qid, months):
     return '<div class="q-months" data-q="{q}" role="group" aria-labelledby="{q}">{b}</div>'.format(q=qid, b=boxes)
 
 
-def questions_html(parts, rel="../", open_parts=None):
+def questions_html(parts, rel="../", open_parts=None, page="reflection-questions"):
     """Each part is a numbered list of questions. A part with a "scale" is scored on a slider instead of written,
     and may end with a "closing" question that sits outside the numbering (so the count stays at 45).
     open_parts is how many parts, from the first, can be answered on the page. The rest show their questions as text
@@ -323,9 +337,9 @@ def questions_html(parts, rel="../", open_parts=None):
                                       title=esc(part["title"]), intro=esc(part["intro"]), start=start, items="\n".join(items),
                                       closing=closing))
         if open_parts < total and i == open_parts - 1:
-            out.append(gate_html(rel, open_parts + 1, total))
+            out.append(gate_html(rel, open_parts + 1, total, page=page))
     if open_parts < total:
-        out.append(gate_html(rel, open_parts + 1, total, end=True))
+        out.append(gate_html(rel, open_parts + 1, total, end=True, page=page))
     return "\n\n".join(out), n
 
 
@@ -386,7 +400,7 @@ def build_page(page, pages):
     url = BASE + page["slug"] + "/"
     check(page["slug"], page["title"], page["description"])
     body = ads_only(page["body"]).replace("{{REL}}", rel).replace("{{EMAIL}}", CONTACT)
-    body = body.replace("{{APP}}", APP).replace("{{START}}", START)
+    body = app_marks(body, page["slug"]).replace("{{APP}}", APP).replace("{{START}}", START)
     if hub(page):
         ghtml, count = guides_html(page, pages, rel)
         body = body.replace("{{GUIDES}}", ghtml).replace("{{GUIDE_COUNT}}", str(count))
@@ -394,7 +408,7 @@ def build_page(page, pages):
         body = body.replace("{{FAQ}}", faq_html(page["faq"]))
     if page.get("questions"):
         parts = json.load(open(os.path.join(HERE, "content", page["questions"]), encoding="utf-8"))
-        qhtml, n = questions_html(parts, rel, page.get("open_parts"))
+        qhtml, n = questions_html(parts, rel, page.get("open_parts"), page["slug"])
         body = body.replace("{{QUESTIONS}}", qhtml)
         page["question_count"] = n
     top = guides_page(pages)
@@ -439,9 +453,9 @@ def build_home(pages):
         '<a class="guides-link" href="{slug}/"><span class="tag">{n} guides</span><b>{name}</b>'
         '<span class="sub">{sub}</span><span class="go">See all guides</span></a>').format(
             slug=top["slug"], n=count, name=esc(top["og_title"]), sub=esc(top["card_sub"])) if top else "")
-    body = body.replace("{{START_TOP}}", start_html('<a class="btn btn-ghost" href="#how">See how it works</a>'))
-    body = body.replace("{{START_END}}", start_html(note="No card needed for the first sitting."))
-    body = body.replace("{{APP}}", APP).replace("{{START}}", START)
+    body = body.replace("{{START_TOP}}", start_html("home", "hero", '<a class="btn btn-ghost" href="#how">See how it works</a>'))
+    body = body.replace("{{START_END}}", start_html("home", "foot", note="No card needed for the first sitting."))
+    body = app_marks(body, "home").replace("{{APP}}", APP).replace("{{START}}", START)
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
@@ -452,7 +466,7 @@ def build_home(pages):
         ensure_ascii=False, indent=1)
     doc = (head(meta["title"], meta["description"], BASE, BASE + "og/home.png", "", ld,
                 extra='<link rel="stylesheet" href="assets/home.css">\n<link rel="stylesheet" href="assets/home-v5.css">\n')
-           + "<body class=\"home v5\">\n" + nav("", None, all_pages) + "\n<main>\n" + body.strip() + "\n</main>\n" + footer("", all_pages)
+           + "<body class=\"home v5\">\n" + nav("", None, all_pages, "home") + "\n<main>\n" + body.strip() + "\n</main>\n" + footer("", all_pages)
            + '\n<script src="assets/home.js" defer></script>\n</body>\n</html>\n')
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(doc)
     return meta
@@ -467,7 +481,7 @@ def build_404(pages):
             '  <ul><li><a href="/">Home</a></li>' + links + '</ul>\n</div></section>')
     doc = (head("Page not found | The Alignment Plan", "This page could not be found.", BASE + "404.html", BASE + "og/home.png", "/", ld,
                 robots='<meta name="robots" content="noindex">\n')
-           + "<body>\n" + nav("/", None, pages) + "\n<main>\n" + body + "\n</main>\n" + footer("/", pages) + "\n</body>\n</html>\n")
+           + "<body>\n" + nav("/", None, pages, "404") + "\n<main>\n" + body + "\n</main>\n" + footer("/", pages) + "\n</body>\n</html>\n")
     open(os.path.join(SITE, "404.html"), "w", encoding="utf-8").write(doc)
 
 

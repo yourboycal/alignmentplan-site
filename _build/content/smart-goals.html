@@ -1,0 +1,188 @@
+{"slug": "smart-goals", "nav": "SMART goals", "in_nav": false, "order": 8.2, "kind": "tool", "app_name": "SMART goal builder", "script": "smart.js", "css": "newtools.css", "crumb": "SMART goals", "tag": "5 minutes", "title": "SMART goals: examples and a free builder", "description": "What each letter in SMART means, in plain English, with five personal examples. Then a free builder that turns your goal into one written SMART goal.", "og_title": "SMART goal builder", "og_sub": "What each letter means, with examples.", "card_sub": "Type a goal in plain words, answer one prompt for each letter, and get one written SMART goal to copy or print.", "related": ["yearly-goals-template", "goals-for-2027"], "faq": [["What does SMART stand for?", "Specific, Measurable, Achievable, Relevant and Time-bound. A SMART goal says exactly what you will do, how you will know it is done, why you can do it, why it matters and by when."], ["What does specific mean in SMART goals?", "It means the goal names one clear action or result. \"Get fit\" is not specific. \"Run 5k without stopping\" is. A good test: could a friend tell, without asking you, what you are going to do?"], ["What does measurable mean in SMART goals?", "It means there is a number or a finish line, so you can say yes or no to \"is it done?\". £1,800 saved, five applications sent and 80,000 words written are all measurable. \"Save more\" is not."], ["What does achievable mean in SMART goals?", "It means you can reach it with the time, money and skill you have, or can get, this year. It should stretch you without depending on luck. If you would bet against yourself, make it smaller."], ["What does relevant mean in SMART goals?", "It means the goal matters to you and fits the rest of your life right now. A goal you chose because you feel you should want it is not relevant. Ask why you want it. If the answer is somebody else's, pick a different goal."], ["What does time-bound mean in SMART goals?", "It means the goal has a date. \"By 30 June 2027\" is time-bound. \"This year\" and \"soon\" are not. A date tells you when to check, and lets you work backwards to what has to happen each month."], ["What is an example of a SMART goal?", "By 31 December 2027, I will build an emergency fund by moving £150 into a savings account on every payday. I will know it is done when the account holds £1,800. This page has five worked examples, for fitness, money, work, relationships and a creative project."], ["Do SMART goals work?", "Part of the idea is well supported. Decades of studies find that specific, challenging goals lead to better results than vague ones such as \"do your best\". SMART itself is a checklist from a 1981 management article, not a tested method, and some researchers think it is overused. Treat it as a way to make a goal clear."], ["Is the SMART goal builder free?", "Yes. It is free, needs no sign-up and works in your browser. You can write up to three goals, copy them and print them."], ["Where are my goals saved?", "In your own browser, on this device. Nothing you type is sent to us. Clearing your browsing data removes them, so copy or print anything you want to keep."]]}
+<section class="page-head gutter"><div class="wrap">
+  <h1>SMART goals: examples and a free builder</h1>
+  <p class="lede">A SMART goal is Specific, Measurable, Achievable, Relevant and Time-bound. Type your goal in plain words, answer one prompt for each letter, and the builder writes it up as one clear goal. Not sure what a letter means? Go to <a href="#letters">what each letter means</a> or the <a href="#examples">five examples</a>.</p>
+  <div class="facts"><span>Free</span><span>No sign-up</span><span>About 5 minutes</span><span>Copy or print</span></div>
+</div></section>
+
+<section class="tool gutter"><div class="wrap">
+  <div class="panel smart">
+    <div class="duo">
+      <div class="duo-view">
+        <div class="smart-card">
+          <span class="lbl">Your SMART goal</span>
+          <div class="smart-goal empty" id="smart-goal" aria-live="polite"></div>
+          <ul class="smart-parts" id="smart-parts"></ul>
+          <p class="print-only smart-credit">Written with the free SMART goal builder at alignmentplan.com</p>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+      <div class="duo-side">
+        <div class="field no-print">
+          <span class="lbl" id="goal-lbl">Which goal?</span>
+          <div class="seg" role="group" aria-labelledby="goal-lbl"><button type="button" data-goal="0" aria-pressed="true">Goal 1</button><button type="button" data-goal="1" aria-pressed="false">Goal 2</button><button type="button" data-goal="2" aria-pressed="false">Goal 3</button></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="g-plain">Your goal, in plain words</label>
+          <input id="g-plain" type="text" maxlength="120" autocomplete="off" placeholder="Get fit">
+        </div>
+        <div class="smart-q"><span class="ltr" aria-hidden="true">S</span><div class="field">
+          <label for="g-s"><b>Specific.</b> What exactly will you do?</label>
+          <textarea id="g-s" rows="2" maxlength="300" placeholder="Run 5k without stopping, by following a nine week plan"></textarea>
+        </div></div>
+        <div class="smart-q"><span class="ltr" aria-hidden="true">M</span><div class="field">
+          <label for="g-m"><b>Measurable.</b> How will you know it is done?</label>
+          <textarea id="g-m" rows="2" maxlength="300" placeholder="I finish a 5k route without walking"></textarea>
+        </div></div>
+        <div class="smart-q"><span class="ltr" aria-hidden="true">A</span><div class="field">
+          <label for="g-a"><b>Achievable.</b> What makes it possible for you?</label>
+          <textarea id="g-a" rows="2" maxlength="300" placeholder="I can already jog for five minutes"></textarea>
+        </div></div>
+        <div class="smart-q"><span class="ltr" aria-hidden="true">R</span><div class="field">
+          <label for="g-r"><b>Relevant.</b> Why does it matter to you?</label>
+          <textarea id="g-r" rows="2" maxlength="300" placeholder="I want the energy to keep up with my kids"></textarea>
+        </div></div>
+        <div class="smart-q"><span class="ltr" aria-hidden="true">T</span><div class="field">
+          <label for="g-t"><b>Time-bound.</b> By when?</label>
+          <input id="g-t" type="date">
+        </div></div>
+        <div class="field no-print">
+          <span class="lbl">Stuck? Fill in an example</span>
+          <div class="actions smart-fill">
+            <button class="btn btn-ghost btn-small" type="button" data-fill="fitness">Fitness</button>
+            <button class="btn btn-ghost btn-small" type="button" data-fill="money">Money</button>
+            <button class="btn btn-ghost btn-small" type="button" data-fill="work">Work</button>
+            <button class="btn btn-ghost btn-small" type="button" data-fill="relationships">Relationships</button>
+            <button class="btn btn-ghost btn-small" type="button" data-fill="creative">A creative project</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-green" id="copy" type="button">Copy my goal</button>
+          <button class="btn btn-ghost" id="print" type="button">Print it</button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+        <p class="note">Your goals stay in this browser. Nothing you type is sent to us. <button class="linkish" id="clear" type="button">Clear this goal</button></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="prose gutter"><div class="wrap">
+  <h2>What is a SMART goal?</h2>
+  <p>A SMART goal is a goal written so that nobody, including you in six months, has to guess what it means. SMART stands for Specific, Measurable, Achievable, Relevant and Time-bound. Each letter is a question you answer about the goal.</p>
+  <p>"Get fit" is a wish. "By 24 April 2027, I will run 5k without stopping" is a SMART goal. You can plan for it, and on 24 April you will know whether you did it.</p>
+
+  <h2 id="letters">What each letter in SMART means</h2>
+
+  <h3>S is for Specific</h3>
+  <p>Specific means the goal names one clear action or result. Say what you will do, not how you hope to feel.</p>
+  <p>The test: could a friend tell what you are going to do without asking you a question? "Be better with money" fails. "Move £150 into savings on every payday" passes.</p>
+
+  <h3>M is for Measurable</h3>
+  <p>Measurable means there is a number or a finish line. You should be able to answer "is it done?" with yes or no, and "how far along am I?" with a figure.</p>
+  <p>Numbers are the easy kind: pounds saved, words written, dinners hosted. A finish line works too: the course certificate, the sent application, the finished draft.</p>
+
+  <h3>A is for Achievable</h3>
+  <p>Achievable means you can reach it with the time, money and skill you have, or can get, this year. It is a check against wishful thinking, not a reason to aim low.</p>
+  <p>The goals that work best are hard but possible.<sup><a href="#source-2">2</a></sup> If you would bet against yourself, shrink the goal or move the date. If you could do it this week, make it bigger.</p>
+
+  <h3>R is for Relevant</h3>
+  <p>Relevant means the goal matters to you and fits the life you have right now. This is the letter people ask about most, because it is the only one that is about you and not about the goal.</p>
+  <p>Ask why you want it, and keep asking until the answer is something you care about. "Because I should" is not an answer. A goal that fights the rest of your year, such as training for a marathon in the month you move house, is not relevant yet.</p>
+
+  <h3>T is for Time-bound</h3>
+  <p>Time-bound means the goal has a date. "By 30 June 2027" is time-bound. "This year" and "soon" are not.</p>
+  <p>The date does two jobs. It tells you when to stop and check. It also lets you work backwards: if the draft is due in September, you know what August has to look like.</p>
+
+  <h2 id="examples">SMART goals examples</h2>
+  <p>Five personal examples, one for each part of life people most often set goals in. Each starts as the vague version and is answered letter by letter. Press an area's button in the builder to load it, then change every line so it is yours.</p>
+  <div class="smart-examples">
+    <div class="smart-ex" data-example="fitness" data-date="2027-04-24">
+      <h3>Fitness</h3>
+      <p class="from">In plain words: <span data-plain>Get fit</span></p>
+      <dl>
+        <dt>S</dt><dd data-s>Run 5k without stopping, by following a nine week plan three mornings a week</dd>
+        <dt>M</dt><dd data-m>I finish a 5k route without walking, timed on my phone</dd>
+        <dt>A</dt><dd data-a>I can already jog for five minutes, and the plan builds up slowly</dd>
+        <dt>R</dt><dd data-r>I want the energy to keep up with my kids, and running is free</dd>
+        <dt>T</dt><dd>By 24 April 2027</dd>
+      </dl>
+    </div>
+    <div class="smart-ex" data-example="money" data-date="2027-12-31">
+      <h3>Money</h3>
+      <p class="from">In plain words: <span data-plain>Save more money</span></p>
+      <dl>
+        <dt>S</dt><dd data-s>Build an emergency fund by moving £150 into a savings account on every payday</dd>
+        <dt>M</dt><dd data-m>The account holds £1,800</dd>
+        <dt>A</dt><dd data-a>£150 is what I spend on takeaways and subscriptions I can cut</dd>
+        <dt>R</dt><dd data-r>One car repair should not put me into debt</dd>
+        <dt>T</dt><dd>By 31 December 2027</dd>
+      </dl>
+    </div>
+    <div class="smart-ex" data-example="work" data-date="2027-06-30">
+      <h3>Work</h3>
+      <p class="from">In plain words: <span data-plain>Get a better job</span></p>
+      <dl>
+        <dt>S</dt><dd data-s>Apply for five project manager roles and finish an online course in project management</dd>
+        <dt>M</dt><dd data-m>Five applications are sent and the course certificate is saved</dd>
+        <dt>A</dt><dd data-a>I can give it two evenings a week, and the course takes about 20 hours</dd>
+        <dt>R</dt><dd data-r>I have done the work of that role for a year without the title or the pay</dd>
+        <dt>T</dt><dd>By 30 June 2027</dd>
+      </dl>
+    </div>
+    <div class="smart-ex" data-example="relationships" data-date="2027-06-30">
+      <h3>Relationships</h3>
+      <p class="from">In plain words: <span data-plain>See my friends more</span></p>
+      <dl>
+        <dt>S</dt><dd data-s>Host a dinner for friends on the first Saturday of every month</dd>
+        <dt>M</dt><dd data-m>I have hosted six dinners</dd>
+        <dt>A</dt><dd data-a>My table seats six and I like to cook</dd>
+        <dt>R</dt><dd data-r>I saw my closest friends only three times last year</dd>
+        <dt>T</dt><dd>By 30 June 2027</dd>
+      </dl>
+    </div>
+    <div class="smart-ex" data-example="creative" data-date="2027-09-30">
+      <h3>A creative project</h3>
+      <p class="from">In plain words: <span data-plain>Write a book</span></p>
+      <dl>
+        <dt>S</dt><dd data-s>Finish the first draft of my novel by writing 500 words every weekday morning before work</dd>
+        <dt>M</dt><dd data-m>The draft reaches 80,000 words</dd>
+        <dt>A</dt><dd data-a>500 words takes me about 40 minutes, and I can get up at half past six</dd>
+        <dt>R</dt><dd data-r>I have talked about this book for five years</dd>
+        <dt>T</dt><dd>By 30 September 2027</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2>How to write a SMART goal</h2>
+  <ol>
+    <li><b>Write the goal the way you would say it.</b> "Get fit", "save more", "write a book". The vague version is the right place to start.</li>
+    <li><b>Make it specific.</b> Swap the feeling for an action. What would somebody see you doing?</li>
+    <li><b>Give it a number or a finish line.</b> If you cannot count it, name the thing that will exist when it is done.</li>
+    <li><b>Check it against your real year.</b> Look at the time and money you have. Shrink the goal before you start, not in March.</li>
+    <li><b>Say why.</b> One honest line. If you cannot write it, the goal may not be yours.</li>
+    <li><b>Pick a date.</b> Then read the whole goal aloud. If it sounds like you, keep it where you will see it.</li>
+  </ol>
+
+  <h2>Where SMART came from, and what the research says</h2>
+  <p>SMART first appeared in 1981, in a two page article for managers by George Doran.<sup><a href="#source-1">1</a></sup> His letters stood for Specific, Measurable, Assignable, Realistic and Time-related. It was written for setting objectives at work, and Doran himself said not every objective needs all five. The personal version, with Achievable and Relevant, came later, and you will see other words used for some letters.</p>
+  <p>The part with the strongest evidence is the first letter. Edwin Locke and Gary Latham reviewed 35 years of studies and found that specific, difficult goals led to better results than easy goals or being told to "do your best".<sup><a href="#source-2">2</a></sup></p>
+  <p>SMART as a whole has not been tested in the same way. A 2023 review of its use for getting people more active argued that SMART is not grounded in scientific theory, does not match the evidence, is applied in different ways by different people and may in some cases lead to worse results.<sup><a href="#source-3">3</a></sup> So use it for what it is good at, which is making a goal clear.</p>
+  <p>One finding worth borrowing: in a study of 1,062 people who made New Year's resolutions, 59 percent of those whose goal was about taking something up rated themselves successful after a year, against 47 percent of those whose goal was about giving something up.<sup><a href="#source-4">4</a></sup> When you write the Specific line, say what you will do, not what you will stop.</p>
+
+  <h2>What a SMART goal leaves out</h2>
+  <p>A SMART goal tells you where you are going and when you should arrive. It does not tell you what to do this week.</p>
+  <p>That is the next job. Take the date, work backwards, and give each month one step. The <a href="{{REL}}yearly-goals-template/">yearly goals template</a> does this for up to three goals on one page. If you have not chosen your goals yet, <a href="{{REL}}goals-for-2027/">goals for 2027</a> has ideas, and the <a href="{{REL}}wheel-of-life/">wheel of life</a> shows which part of your life most needs one.</p>
+  <p>The Alignment Plan is built around the same idea: one main goal, a step for every month and a question every Friday, so the goal you wrote in January is still in front of you in June. <a href="{{REL}}#how">See how it works</a>.</p>
+
+  <h2>Questions about SMART goals</h2>
+  {{FAQ}}
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="source-1">Doran, G. T. (1981). There's a S.M.A.R.T. way to write management's goals and objectives. <i>Management Review</i>, 70(11), 35 to 36.</li>
+    <li id="source-2">Locke, E. A. and Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: a 35-year odyssey. <i>American Psychologist</i>, 57(9), 705 to 717. <a href="https://doi.org/10.1037/0003-066X.57.9.705" rel="noopener">doi.org/10.1037/0003-066X.57.9.705</a></li>
+    <li id="source-3">Swann, C., Jackman, P. C., Lawrence, A., Hawkins, R. M., Goddard, S. G., Williamson, O., Schweickle, M. J., Vella, S. A., Rosenbaum, S. and Ekkekakis, P. (2023). The (over)use of SMART goals for physical activity promotion: a narrative review and critique. <i>Health Psychology Review</i>, 17(2), 211 to 226. <a href="https://doi.org/10.1080/17437199.2021.2023608" rel="noopener">doi.org/10.1080/17437199.2021.2023608</a></li>
+    <li id="source-4">Oscarsson, M., Carlbring, P., Andersson, G. and Rozental, A. (2020). A large-scale experiment on New Year's resolutions: approach-oriented goals are more successful than avoidance-oriented goals. <i>PLOS ONE</i>, 15(12), e0234097. <a href="https://doi.org/10.1371/journal.pone.0234097" rel="noopener">doi.org/10.1371/journal.pone.0234097</a></li>
+  </ol>
+</div></section>

@@ -1,0 +1,101 @@
+{"slug": "dry-january", "nav": "Dry January 2027", "in_nav": false, "order": 8.8, "kind": "tool", "app_name": "Dry January 2027 tracker", "script": "dry.js", "css": "newtools.css", "crumb": "Dry January 2027", "tag": "31 days", "title": "Dry January 2027: free tracker and savings counter", "description": "A free Dry January 2027 tracker. Tick each alcohol-free day on a 31 day calendar, see how much money you save and print it. Unofficial, with no sign-up.", "og_title": "Dry January 2027 tracker", "og_sub": "31 days to tick, and the money you save.", "card_sub": "Tick each alcohol-free day of January, see how much money the month saves you, and answer four questions at the end.", "related": ["habit-tracker", "why-new-years-resolutions-fail"], "faq": [["When does Dry January 2027 start and end?", "It starts on Friday 1 January 2027 and ends on Sunday 31 January 2027. That is 31 days."], ["Is this the official Dry January tracker?", "No. Dry January is run by the charity Alcohol Change UK, which has its own free app, Try Dry, and daily emails. This page is an independent tracker for people who want a simple calendar to tick or print. We are not connected to Alcohol Change UK."], ["Is the tracker free?", "Yes. It is free, needs no sign-up and works in your browser on a phone or a computer."], ["How is the money saved worked out?", "You enter how many drinks you have in a normal week and what one usually costs. The tracker turns that into a daily figure and multiplies it by the days you have ticked. It is an estimate, and only as good as the two numbers you give it."], ["What if I have a drink during Dry January?", "Leave that day empty and tick the next one. The month is not ruined. The tracker counts your dry days, not an unbroken streak, so a month of 28 dry days still shows as 28."], ["Is it safe for everyone to stop drinking for a month?", "No. The NHS says it can be very dangerous to stop drinking suddenly if you are dependent on alcohol. Get medical help before you try. The symptoms to watch for are listed on this page."], ["Can I print a Dry January calendar?", "Yes. \"Print my month\" prints the calendar with your ticks. \"Print a blank calendar\" prints the same 31 days with empty boxes to fill in by hand."], ["Where are my ticks saved?", "In your own browser, on this device. Nothing is sent to us. Clearing your browsing data removes them."]]}
+<section class="page-head gutter"><div class="wrap">
+  <h1>Dry January 2027 tracker</h1>
+  <p class="lede">A simple calendar for a month without alcohol. Tick each dry day from Friday 1 January to Sunday 31 January 2027, see how much money you are saving, and answer four questions at the end. This is an independent tracker. The official challenge is run by <a href="https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january" rel="noopener">Alcohol Change UK</a>.</p>
+  <div class="facts"><span>Free</span><span>No sign-up</span><span>31 days</span><span>Print or save as PDF</span></div>
+</div></section>
+
+<section class="tool gutter"><div class="wrap">
+  <div class="panel dry">
+    <div class="duo">
+      <div class="duo-view">
+        <h2 class="dry-title">Dry January 2027</h2>
+        <div class="dry-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="dry-cal" id="dry-cal" role="group" aria-label="January 2027"></div>
+        <p class="print-only dry-print" id="dry-print"></p>
+        <p class="print-only dry-credit center">Free tracker from alignmentplan.com. Not the official Dry January challenge, which is run by Alcohol Change UK.</p>
+      </div>
+      <div class="duo-side">
+        <div class="result" id="result" aria-live="polite"></div>
+        <div class="dry-money">
+          <span class="lbl">Money saved</span>
+          <div class="field-row">
+            <div class="field"><label for="d-drinks">Drinks in a normal week</label><input id="d-drinks" type="number" inputmode="numeric" min="0" max="300" step="1" placeholder="10"></div>
+            <div class="field"><label for="d-price">Usual price of one (£)</label><input id="d-price" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="5"></div>
+          </div>
+          <p class="dry-saved" id="dry-saved" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-green" id="print" type="button">Print my month</button>
+          <button class="btn btn-ghost" id="print-blank" type="button">Print a blank calendar</button>
+        </div>
+        <p class="toast" id="toast" role="status"></p>
+        <p class="note">Your ticks stay in this browser. Nothing is sent to us. <button class="linkish" id="clear" type="button">Delete my month</button></p>
+        <p class="note">If you drink heavily, read <a href="#before">before you start</a> first.</p>
+      </div>
+    </div>
+    <div class="dry-reflect">
+      <h2>At the end of the month</h2>
+      <p class="note no-print">Four questions for 31 January. Your answers stay in this browser.</p>
+      <div class="dry-qs">
+        <div class="field"><label for="d-n1">What did you notice this month?</label><textarea id="d-n1" data-note="n1" rows="3" maxlength="1500" placeholder="Anything that changed, or did not"></textarea></div>
+        <div class="field"><label for="d-n2">When did you most want a drink, and what did you do instead?</label><textarea id="d-n2" data-note="n2" rows="3" maxlength="1500"></textarea></div>
+        <div class="field"><label for="d-n3">What was easier than you expected? What was harder?</label><textarea id="d-n3" data-note="n3" rows="3" maxlength="1500"></textarea></div>
+        <div class="field"><label for="d-n4">What do you want your drinking to look like from 1 February?</label><textarea id="d-n4" data-note="n4" rows="3" maxlength="1500"></textarea></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="prose gutter"><div class="wrap">
+  <h2>What is Dry January?</h2>
+  <p>Dry January is a month without alcohol, from 1 January to 31 January. The challenge is run by the UK charity Alcohol Change UK, and 2027 is its fifteenth year.<sup><a href="#source-1">1</a></sup></p>
+  <div class="callout">
+    <b>This is not the official Dry January.</b>
+    <p>We are not connected to Alcohol Change UK. If you want the full challenge, with their free Try Dry app, daily emails and a community of other people doing it, <a href="https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january" rel="noopener">sign up with Alcohol Change UK</a>. This page is for people who want a plain calendar to tick or print.</p>
+  </div>
+
+  <h2 id="before">Before you start</h2>
+  <p>A dry month is not right for everyone. The NHS says it can be very dangerous to stop drinking suddenly if you are dependent on alcohol, and to get medical help before you try to stop if you get withdrawal symptoms.<sup><a href="#source-2">2</a></sup></p>
+  <p>The symptoms it lists are anxiety, difficulty sleeping, feeling or being sick, a racing heartbeat, sweating and shaking, hallucinations, confusion and seizures. Alcohol Change UK gives the same warning on its Dry January page.<sup><a href="#source-1">1</a></sup> If any of that sounds like you, speak to your GP before you start.</p>
+
+  <h2>How to use the tracker</h2>
+  <ol>
+    <li><b>Before 1 January, fill in the two money boxes.</b> How many drinks you have in a normal week, and what one usually costs you.</li>
+    <li><b>Each day you do not drink, tap that day.</b> It turns green. Tap again to undo it.</li>
+    <li><b>Watch the count, not the streak.</b> The tracker counts dry days. If you have a drink on the 14th, the first 13 still count.</li>
+    <li><b>On 31 January, answer the four questions.</b> They take five minutes and they are the part you will still have in March.</li>
+    <li><b>Print it if you like paper.</b> A calendar on the fridge works well for a month like this, because everyone in the house can see it.</li>
+  </ol>
+
+  <h2>How much money does Dry January save?</h2>
+  <p>It depends on what you drink and where. The sum the tracker does is simple: drinks in a normal week, divided by seven, times the price of one, times your dry days.</p>
+  <p>So if you usually have ten drinks a week at about £5 each, every dry day is worth roughly £7, and the full month comes to about £221. Use your own numbers. A round bought in a pub costs far more than a bottle at home, so think about a real week.</p>
+  <p>If you are not sure of the price, the Office for National Statistics put the UK average for a pint of draught lager bought out at £4.77 in November 2026, and a glass of wine at £5.97.<sup><a href="#source-5">5</a></sup></p>
+
+  <h2>What people say after a dry month</h2>
+  <p>The University of Sussex surveyed people who took part in Dry January 2018. Asked about the month, 88 percent said they had saved money, 71 percent said they slept better and 67 percent said they had more energy.<sup><a href="#source-3">3</a></sup></p>
+  <p>The same research heard from about 800 of them again in August. On average they were then drinking on fewer days a week than before the challenge, 3.3 days against 4.3.<sup><a href="#source-3">3</a></sup> These are things people reported about themselves, and the people who sign up for a challenge are not a cross-section of everyone, so read them as what participants found, not as a promise.</p>
+  <p>For the rest of the year, the NHS advice for adults is not to drink more than 14 units a week on a regular basis, and to spread it over three or more days if you do drink that much.<sup><a href="#source-4">4</a></sup></p>
+
+  <h2>If you have a drink</h2>
+  <p>Leave that day empty and tick the next one. Twenty-eight dry days is a very different January from the one you would have had.</p>
+  <p>The thing that ends most New Year plans is not the slip. It is deciding the slip means the plan is over. Our guide to <a href="{{REL}}why-new-years-resolutions-fail/">why New Year's resolutions fail</a> goes through what the studies found about this.</p>
+
+  <h2>What to do in February</h2>
+  <p>The fourth question is the one that matters: what do you want your drinking to look like from 1 February? Some people go back to how things were. Many decide on something in between, such as drinking only at weekends, or keeping a few dry days every week.</p>
+  <p>If you choose a rule like that, track it the way you tracked January. The <a href="{{REL}}habit-tracker/">habit tracker</a> gives you a tick box for every day of any month in 2027, for up to eight habits.</p>
+
+  <h2>Questions about Dry January 2027</h2>
+  {{FAQ}}
+
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li id="source-1">Alcohol Change UK. Dry January. <a href="https://alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january" rel="noopener">alcoholchange.org.uk/help-and-support/managing-your-drinking/dry-january</a></li>
+    <li id="source-2">NHS. Alcohol use disorder. <a href="https://www.nhs.uk/conditions/alcohol-use-disorder/" rel="noopener">nhs.uk/conditions/alcohol-use-disorder</a></li>
+    <li id="source-3">University of Sussex (2 January 2019). How "Dry January" is the secret to better sleep, saving money and losing weight. <a href="https://www.sussex.ac.uk/broadcast/read/47131" rel="noopener">sussex.ac.uk/broadcast/read/47131</a></li>
+    <li id="source-4">NHS. Alcohol units. <a href="https://www.nhs.uk/live-well/alcohol-advice/calculating-alcohol-units/" rel="noopener">nhs.uk/live-well/alcohol-advice/calculating-alcohol-units</a></li>
+    <li id="source-5">Office for National Statistics. Shopping prices comparison tool: lager, draught, per pint, and wine, per glass, in food and drink establishments, November 2026. <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/articles/shoppingpricescomparisontool/2023-05-03" rel="noopener">ons.gov.uk shopping prices comparison tool</a></li>
+  </ol>
+  <p class="note">Dry January is a registered trade mark of Alcohol Change UK. This page is independent and is not endorsed by or affiliated with Alcohol Change UK.</p>
+</div></section>

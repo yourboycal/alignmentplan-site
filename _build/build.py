@@ -60,6 +60,23 @@ START = "Start your reflection, free"
 ADS = json.load(open(os.path.join(HERE, "ads.json"), encoding="utf-8"))
 PIXEL = "PREVIEW" if os.environ.get("AP_PREVIEW_ADS") else re.sub(r"\D", "", str(ADS.get("meta_pixel_id") or ""))
 
+# TOOL USE SIGNAL. One setting: the address the free tools tell when one of them is used, in ping.json. While it is
+# empty no page sends anything. With it set, assets/site.js sends one short message (which tool, the page, the
+# referring site's name) the first time a visitor types, ticks or presses a button in a tool. No cookie and nothing
+# stored in the browser. Each tool page carries its slug on <body data-tool>, and the function at that address only
+# accepts the slugs it knows: tell the build session when a tool is added.
+# The message is only sent from the real site. AP_PING_TEST=<a test address> builds pages that send to that address
+# instead, from a preview on this computer too: never commit or publish that output.
+PING = str(json.load(open(os.path.join(HERE, "ping.json"), encoding="utf-8")).get("endpoint") or "").strip()
+PING_TEST = (os.environ.get("AP_PING_TEST") or "").strip()
+if PING and not re.match(r"^https://[A-Za-z0-9.-]+/[A-Za-z0-9/_.-]*$", PING):
+    sys.exit("ping.json: the endpoint must be a plain https address")
+if PING_TEST:
+    if not re.match(r"^(https://[A-Za-z0-9.-]+|http://(localhost|127\.0\.0\.1)(:\d+)?)/[A-Za-z0-9/_.-]*$", PING_TEST):
+        sys.exit("AP_PING_TEST must be a test address: https, or http on this computer")
+    PING = PING_TEST
+    print("TEST BUILD: tool pages send to " + PING + ", from previews too. Do not commit or publish this output.")
+
 # The two pages the old waiting list form sent people to. They now send anyone who still lands on them to the home page.
 REDIRECTS = ["check-your-inbox", "welcome"]
 
@@ -91,8 +108,9 @@ def ads_only(text):
 def site_js(rel):
     """One small script on every page. It carries advert labels from the address into links to the app, and, only when
     a pixel ID is set, shows the cookie banner and loads the pixel after a yes."""
-    return '<script src="{rel}assets/site.js" defer{px}></script>'.format(
-        rel=rel, px=' data-pixel="{}"'.format(PIXEL) if PIXEL else "")
+    return '<script src="{rel}assets/site.js" defer{px}{ping}></script>'.format(
+        rel=rel, px=' data-pixel="{}"'.format(PIXEL) if PIXEL else "",
+        ping=(' data-ping="{}"'.format(PING) + (" data-ping-test" if PING_TEST else "")) if PING else "")
 
 
 def cookie_link():
@@ -433,7 +451,8 @@ def build_page(page, pages):
     doc = (head(page["title"], page["description"], url, BASE + "og/" + page["slug"] + ".png", rel, graph(page, url, pages),
                 extra=page_css(page, rel),
                 robots='<meta name="robots" content="noindex">\n' if step(page) else "")
-           + "<body>\n" + nav(rel, page["slug"], pages) + "\n" + crumbs + "\n<main>\n" + body.strip() + "\n</main>\n"
+           + ("<body data-tool=\"{}\">\n".format(page["slug"]) if page.get("kind") == "tool" else "<body>\n")
+           + nav(rel, page["slug"], pages) + "\n" + crumbs + "\n<main>\n" + body.strip() + "\n</main>\n"
            + ("" if aside(page) else offer(rel, page["slug"], pages) + "\n") + footer(rel, pages) + "\n" + script + "</body>\n</html>\n")
     out_dir = os.path.join(SITE, page["slug"])
     os.makedirs(out_dir, exist_ok=True)

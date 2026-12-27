@@ -5,7 +5,13 @@
       They replace the labels those links carry already (which page of this site, and which button).
       Nothing is stored in the browser for this.
 
-   2. Cookie choice and the Meta pixel. Only when the page was built with a pixel ID (data-pixel on this
+   2. Tool use signal. Only on a free tool page (data-tool on <body>) and only when the page was built with an
+      address to tell (data-ping on this script's tag). The first time the visitor types, ticks, moves a slider or
+      presses a button in the tool, one short message is sent: which tool, this page's path and the name of the
+      site they came from. Once per page load, remembered in this script only: no cookie and nothing stored.
+      It carries nothing the visitor wrote.
+
+   3. Cookie choice and the Meta pixel. Only when the page was built with a pixel ID (data-pixel on this
       script's tag). Nothing from Meta loads until the visitor says yes. The choice is kept in one cookie of
       our own, ap_consent = yes or no, shared with app.alignmentplan.com, for six months.
       "Cookie settings" in the footer opens the panel again. Saying no later stops the pixel and removes Meta's cookies. */
@@ -37,7 +43,37 @@
     });
   })();
 
-  /* ---------- 2. cookie choice and the Meta pixel ---------- */
+  /* ---------- 2. tool use signal ---------- */
+  (function ping() {
+    var to = me && me.getAttribute("data-ping");
+    var tool = document.body && document.body.getAttribute("data-tool");
+    var main = document.querySelector("main");
+    if (!to || !tool || !main) return;
+    // Only the real site sends. A preview on this computer stays quiet unless it was built for a test.
+    var live = /(^|\.)alignmentplan\.com$/.test(window.location.hostname);
+    if (!live && !me.hasAttribute("data-ping-test")) return;
+    var KINDS = ["input", "change", "click"];
+    var sent = false;
+    function used(ev) {
+      if (sent || !ev.isTrusted) return;
+      // A click only counts on a button. Clicking into a box, on a link or on the page does not.
+      if (ev.type === "click" && !(ev.target && ev.target.closest && ev.target.closest("button"))) return;
+      sent = true;
+      KINDS.forEach(function (k) { main.removeEventListener(k, used, true); });
+      var ref = "";
+      try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) { ref = ""; }
+      var body = JSON.stringify({ tool: tool, page: window.location.pathname, ref: ref });
+      // Sent as plain text so the browser asks no question first. The other end reads it as JSON.
+      try { if (navigator.sendBeacon && navigator.sendBeacon(to, body)) return; } catch (e) { /* try the other way */ }
+      try {
+        window.fetch(to, { method: "POST", body: body, keepalive: true, mode: "no-cors", credentials: "omit",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" } }).catch(function () {});
+      } catch (e) { /* nothing to do: the tool works the same */ }
+    }
+    KINDS.forEach(function (k) { main.addEventListener(k, used, true); });
+  })();
+
+  /* ---------- 3. cookie choice and the Meta pixel ---------- */
   var PIXEL = me && me.getAttribute("data-pixel");
   if (!PIXEL) return;
 

@@ -46,7 +46,13 @@ def app_link(page, spot):
 def app_marks(body, page):
     """{{APP:spot}} in a page's text becomes a labelled link into the app. A bare {{APP}} stays the plain address."""
     return re.sub(r"\{\{APP:([a-z-]+)\}\}", lambda m: app_link(page, m.group(1)), body)
-START = "Start your reflection, free"
+# The offer, in the app's own words (trial.card and trial.terms in its settings.js). Card first: 3 days free, then £29.
+# START is the main button. START_SHORT is the one in the header. TRIAL_LINE goes wherever the price is first named.
+# TRIAL_NOTE is the small line under a main button. Change them here and in the app together.
+START = "Start your 3 free days"
+START_SHORT = "Start 3 days free"
+TRIAL_LINE = "Free for 3 days. Then £29 for the year."
+TRIAL_NOTE = "Card needed. Nothing taken today. Never renews."
 # ADVERTISING. One setting: the Meta pixel (dataset) ID, in ads.json. While it is empty the site has no cookie banner,
 # no pixel and no "Cookie settings" link, and the privacy page says so. Put the ID in, rebuild, and all of them appear
 # together. In page content, <!--ads-->...<!--/ads--> is kept only when the ID is set and <!--noads-->...<!--/noads-->
@@ -183,8 +189,8 @@ def nav(rel, current, pages, name=None):
             '  <a class="logo" href="{rel}">' + MARK + '{brand}</a>\n'
             '  <nav class="nav-links" aria-label="Main">{links}<a class="nav-tools" href="{rel}#tools"><span class="nt-free">Free </span>tools</a>'
             '<a class="nav-signin" href="{signin}">Sign in</a>'
-            '<a class="btn btn-primary" href="{app}">Start free</a></nav>\n'
-            '</div></div>').format(rel=rel, brand=BRAND, links=links, app=app_link(name, "header"), signin=app_link(name, "signin"))
+            '<a class="btn btn-primary" href="{app}">{short}</a></nav>\n'
+            '</div></div>').format(rel=rel, brand=BRAND, links=links, app=app_link(name, "header"), signin=app_link(name, "signin"), short=START_SHORT)
 
 
 def footer(rel, pages):
@@ -231,11 +237,11 @@ def offer(rel, current, pages):
             'and a step for every month. A tap every Friday and ten minutes on the first of the month keep you on it.</p>\n'
             '    <div class="actions"><a class="btn btn-primary" href="{app}">{start}</a>'
             '<a class="btn btn-ghost" href="{rel}#how">How it works</a></div>\n'
-            '    <p class="offer-note">The first sitting is free: about 20 minutes, no card. '
-            'The full plan is £29 for the year: one payment, no subscription. <a href="{rel}#price">Details</a></p>\n'
+            '    <p class="offer-note">{line} You add a card to start and nothing is taken today. '
+            'One payment. It never renews. <a href="{rel}#price">Details</a></p>\n'
             '  </div>\n'
             '  <div class="next">{cards}</div>\n'
-            '</div></section>').format(rel=rel, cards=cards, app=app_link(current, "guide-block"), start=START)
+            '</div></section>').format(rel=rel, cards=cards, app=app_link(current, "guide-block"), start=START, line=TRIAL_LINE)
 
 
 def faq_html(faq):
@@ -259,12 +265,13 @@ def gate_html(rel, first, last, end=False, page="reflection-questions"):
     if end:
         head = "Want to answer the rest?"
         text = ("{span} {verb} answered in the app, where your answers are saved and turned into your plan. "
-                "Start free with Part 1, then carry on for £29, paid once.").format(span=span, verb=verb)
+                "{line} You add a card to start and nothing is taken today.").format(span=span, verb=verb, line=TRIAL_LINE)
         kept = ""
     else:
         head = "{span} {verb} answered in the app.".format(span=span, verb=verb)
-        text = ("That is where your answers are saved and turned into your plan. Start free with Part 1, then carry on for £29, paid once. "
-                "All the questions are below, so you can see what is coming.")
+        text = ("That is where your answers are saved and turned into your plan. {line} "
+                "You add a card to start and nothing is taken today. "
+                "All the questions are below, so you can see what is coming.").format(line=TRIAL_LINE)
         kept = '  <p class="note" id="kept-note" hidden></p>\n'
     return ('<section class="gate gutter no-print"><div class="wrap">\n'
             '  <h2>{head}</h2>\n  <p>{text}</p>\n'
@@ -295,12 +302,47 @@ def months_field(qid, months):
     return '<div class="q-months" data-q="{q}" role="group" aria-labelledby="{q}">{b}</div>'.format(q=qid, b=boxes)
 
 
+# The year being planned, the same as "cycle" in the app's settings.js. The reflection looks back over the year before it,
+# so for the 2027 plan {ten} in a question is 2016, {five} is 2021 and {one} is 2025. Change it when the app's changes.
+CYCLE = 2027
+LOOKED = CYCLE - 1
+YEARS = {"ten": LOOKED - 10, "five": LOOKED - 5, "one": LOOKED - 1, "year": LOOKED}
+
+
+def years(text):
+    return re.sub(r"\{(ten|five|one|year)\}", lambda m: str(YEARS[m.group(1)]), text)
+
+
+# Questions answered in a few labelled boxes ("Where you've been"). A copy of boxQuestions in the app's settings.js:
+# the label of each box, then the greyed-out example in it. The labels must match the app's exactly, because the
+# answer is kept as one text with a line per box ("Label: text") and the app reads it back by those labels.
+BOX_QUESTIONS = {
+    "where-1": [["Where you lived, and who with", "A flat in Leeds with two friends"], ["What filled your days", "Final year at uni, bar shifts at weekends"], ["What you wanted back then", "To move to London and work in design"]],
+    "where-2": [["Where you lived, and who with", "A one-bed in Walthamstow, on my own"], ["What filled your days", "A design job I'd outgrown, and long walks"], ["What you wanted back then", "Something of my own, and more time outside"]],
+    "where-3": [["Where you lived, and who with", "The same flat, with Sam now"], ["What filled your days", "Freelance work, the allotment, Sunday football"], ["What you wanted back then", "To feel less stretched"]],
+    "where-4": [["Stayed the same", ""], ["Changed most", ""]],
+}
+
+
+def boxes_field(qid, boxes):
+    """One box for each label. Saved by reflect.js the same way as the month boxes: one answer, a line per box."""
+    made = "".join(
+        '<label class="q-month"><span>{l}</span><textarea data-month="{l}" rows="2"{ph}></textarea></label>'.format(
+            l=esc(label), ph=' placeholder="{}"'.format(esc(example)) if example else "")
+        for label, example in boxes)
+    return '<div class="q-months" data-q="{q}" role="group" aria-labelledby="{q}">{b}</div>'.format(q=qid, b=made)
+
+
 def questions_html(parts, rel="../", open_parts=None, page="reflection-questions"):
     """Each part is a numbered list of questions. A part with a "scale" is scored on a slider instead of written,
-    and may end with a "closing" question that sits outside the numbering (so the count stays at 45).
+    and may end with a "closing" question that sits outside the numbering (so it is not counted).
     open_parts is how many parts, from the first, can be answered on the page. The rest show their questions as text
-    only, with a call to answer them in the app. None means every part can be answered."""
-    out, n = [], 0
+    only, with a call to answer them in the app. None means every part can be answered.
+    The number shown beside a question runs straight through the page. The key its answer is saved under does not:
+    q1 to q45 are the questions that were here before December 2026 and must keep meaning the same questions, because
+    the app brings answers across by key. A part added since carries "freePrefix" and its keys are that letter and a
+    number (w1 to w4 for "Where you've been"), so nothing else moves."""
+    out, n, shown = [], 0, 0
     total = len(parts)
     if open_parts is None or open_parts >= total:
         open_parts = total
@@ -308,21 +350,31 @@ def questions_html(parts, rel="../", open_parts=None, page="reflection-questions
         items = []
         can = i < open_parts
         scale = part.get("scale")
-        for q, why in part["questions"]:
-            n += 1
+        prefix = part.get("freePrefix")
+        for at, (q, why) in enumerate(part["questions"]):
+            shown += 1
+            if prefix:
+                key = "{}{}".format(prefix, at + 1)
+            else:
+                n += 1
+                key = "q{}".format(n)
+            q, why = years(q), years(why)
+            boxes = BOX_QUESTIONS.get("{}-{}".format(part["id"], at + 1))
             if not can:
                 field = ""
             elif scale:
-                field = rate_field("q{}".format(n), scale, "q{}".format(n))
+                field = rate_field(key, scale, key)
+            elif boxes:
+                field = boxes_field(key, boxes)
             elif month_span(q):
-                field = months_field("q{}".format(n), month_span(q))
+                field = months_field(key, month_span(q))
             else:
-                field = ('<textarea data-q="q{n}" aria-labelledby="q{n}" rows="3" placeholder="Write your answer"></textarea>').format(n=n)
+                field = ('<textarea data-q="{k}" aria-labelledby="{k}" rows="3" placeholder="Write your answer"></textarea>').format(k=key)
             # Not every question has a line under it.
-            items.append('    <li{c}><h3 id="q{n}">{q}</h3>{why}{f}</li>'.format(
-                c=' class="scored"' if scale and can else "", n=n, q=esc(q),
+            items.append('    <li{c}><h3 id="{k}">{q}</h3>{why}{f}</li>'.format(
+                c=' class="scored"' if scale and can else "", k=key, q=esc(q),
                 why='<p class="why">{}</p>'.format(esc(why)) if why.strip() else "", f=field))
-        start = n - len(part["questions"])
+        start = shown - len(part["questions"])
         closing = ""
         if part.get("closing"):
             q, why = part["closing"]
@@ -340,7 +392,7 @@ def questions_html(parts, rel="../", open_parts=None, page="reflection-questions
             out.append(gate_html(rel, open_parts + 1, total, page=page))
     if open_parts < total:
         out.append(gate_html(rel, open_parts + 1, total, end=True, page=page))
-    return "\n\n".join(out), n
+    return "\n\n".join(out), shown
 
 
 def graph(page, url, pages=()):
@@ -454,7 +506,7 @@ def build_home(pages):
         '<span class="sub">{sub}</span><span class="go">See all guides</span></a>').format(
             slug=top["slug"], n=count, name=esc(top["og_title"]), sub=esc(top["card_sub"])) if top else "")
     body = body.replace("{{START_TOP}}", start_html("home", "hero", '<a class="btn btn-ghost" href="#how">See how it works</a>'))
-    body = body.replace("{{START_END}}", start_html("home", "foot", note="No card needed for the first sitting."))
+    body = body.replace("{{START_END}}", start_html("home", "foot", note=TRIAL_NOTE))
     body = app_marks(body, "home").replace("{{APP}}", APP).replace("{{START}}", START)
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},

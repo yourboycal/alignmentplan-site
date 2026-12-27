@@ -408,6 +408,11 @@ ol.pills { list-style: none; margin: 0; padding: 0; }
 
 /* ---- Method v1 (24 Nov 2026): six-part reflection, seven areas, research block ---- */
 .tabs.six { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2px; }
+/* Seven parts: four across, then three, with the last one taking the spare column. */
+.tabs.seven { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 2px; }
+.tabs.seven span { font-size: 11px; padding: 6px 2px; }
+.tabs.seven span:last-child { grid-column: span 2; }
+@media (max-width: 380px) { .tabs.seven { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tabs.seven span:last-child { grid-column: 1 / -1; } }
 .matters { display: grid; border-top: 1px solid var(--line); }
 .matters p { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
 .matters i { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); }

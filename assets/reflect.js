@@ -3,10 +3,12 @@
    Written answers are text boxes; the scored part uses 0 to 10 sliders, which count as answered once moved.
    A question that covers three months has a box for each month. The three are kept as one answer with a line
    per month ("January: ..."), the form the app reads when it brings answers into an account.
+   The questions in "Where you've been" have a box for each label, kept the same way ("What filled your days: ...").
+   Their answers are saved as w1 to w4. q1 to q45 are the questions that were here before and keep their numbers.
    The page may show only the first part with boxes (see "open_parts" in the page's settings). The count follows the boxes on the page. */
 (function () {
   "use strict";
-  // v2: the questions changed in November 2026 (six parts). Answers to the earlier set stay under the old key, untouched.
+  // v2: the questions changed in November 2026. Answers to the earlier set stay under the old key, untouched.
   var KEY = "ap-reflect-v2";
   var fields = Array.prototype.slice.call(document.querySelectorAll("textarea[data-q], input[type=range][data-q]"));
   var groups = Array.prototype.slice.call(document.querySelectorAll(".q-months[data-q]"));
@@ -44,8 +46,10 @@
     var out = names.map(function () { return ""; }), at = -1, any = false;
     if (typeof text !== "string" || !text.trim()) return out;
     text.split("\n").forEach(function (line) {
-      var m = line.match(/^([A-Z][a-z]+): ?(.*)$/), k = m ? names.indexOf(m[1]) : -1;
-      if (k !== -1) { at = k; any = true; out[k] = out[k] ? out[k] + "\n" + m[2] : m[2]; }
+      // By the label the line starts with, the same as the app does (a month, or a box label such as "What filled your days").
+      var k = -1, rest = "";
+      names.forEach(function (name, i) { if (k === -1 && line.indexOf(name + ":") === 0) { k = i; rest = line.slice(name.length + 1).replace(/^ /, ""); } });
+      if (k !== -1) { at = k; any = true; out[k] = out[k] ? out[k] + "\n" + rest : rest; }
       else if (at !== -1) out[at] += "\n" + line;
       else out[0] = out[0] ? out[0] + "\n" + line : line;
     });

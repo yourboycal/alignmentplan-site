@@ -1,7 +1,32 @@
 [
  {
-  "id": "gather",
+  "id": "where",
   "kicker": "Part 1",
+  "title": "Where you've been",
+  "intro": "Before this year, the longer view. Just describe it. No judging.",
+  "freePrefix": "w",
+  "questions": [
+   [
+    "Ten years ago, at the end of {ten}. Where were you?",
+    "A few words in each box is plenty."
+   ],
+   [
+    "Five years ago, at the end of {five}. Where were you?",
+    "A few words in each box is plenty."
+   ],
+   [
+    "A year ago, at the end of {one}. Where were you?",
+    "A few words in each box is plenty."
+   ],
+   [
+    "Look at those three answers side by side. What has stayed the same, and what has changed most?",
+    "This is the thread you'll bring into this year."
+   ]
+  ]
+ },
+ {
+  "id": "gather",
+  "kicker": "Part 2",
   "title": "Gather the year",
   "intro": "First, just collect the year. Your calendar and photos will help.",
   "questions": [
@@ -41,7 +66,7 @@
  },
  {
   "id": "hard",
-  "kicker": "Part 2",
+  "kicker": "Part 3",
   "title": "The hard parts",
   "intro": "Now the harder bits. Say what happened, plainly. No need to be hard on yourself.",
   "questions": [
@@ -85,7 +110,7 @@
  },
  {
   "id": "good",
-  "kicker": "Part 3",
+  "kicker": "Part 4",
   "title": "The good parts",
   "intro": "Now the good bits. Just remember them. No need to pick them apart.",
   "questions": [
@@ -129,7 +154,7 @@
  },
  {
   "id": "undone",
-  "kicker": "Part 4",
+  "kicker": "Part 5",
   "title": "What you didn't do",
   "intro": "Quickly, the things that didn't happen. Then we turn them forward.",
   "questions": [
@@ -157,7 +182,7 @@
  },
  {
   "id": "matters",
-  "kicker": "Part 5",
+  "kicker": "Part 6",
   "title": "What matters to you",
   "intro": "Before you choose goals, find what you care about.",
   "questions": [
@@ -193,7 +218,7 @@
  },
  {
   "id": "stand",
-  "kicker": "Part 6",
+  "kicker": "Part 7",
   "title": "Where you stand",
   "intro": "Score each part of life from 0 to 10. Go with your gut.",
   "scale": {

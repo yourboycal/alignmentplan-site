@@ -163,6 +163,8 @@
 .tools { padding-block: 64px; background: var(--paper-2); border-top: 1px solid var(--line); }
 .tools .wrap { display: grid; gap: 28px; }
 .tools .hub a { box-shadow: none; }
+/* Three across: a card left alone on the last row runs the full width, like the guides band under it. */
+@media (min-width: 1100px) { .tools .hub a:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
 
 /* Contact block: the shared .offer style, with a top border only */
 .home-ask { background: var(--paper); }

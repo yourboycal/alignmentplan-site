@@ -102,7 +102,7 @@
     <li><b>Your answers and scores are not collected.</b> The wheel of life, the first part of the reflection questions, the goals template, SMART goal builder, habit tracker, personal values exercise, Dry January tracker, vision board, bingo card, planner, journal prompts and life audit all save to your own browser. They are never sent to us and we cannot see them. Clearing your browser data removes them.</li>
     <li><b>Your photos.</b> Photos you add to a vision board stay on your device.</li>
     <li><b>Tracking.</b> There are no advertising cookies on this site, and nothing follows you from page to page. The one thing we count is that a tool was used, described next.</li>
-    <li id="tool-signal"><b>A signal that a tool was used.</b> The first time you type, tick a box or press a button in one of the free tools, the page sends us one short message. It says which tool it was, which site you came from (its name only, such as google.com) and which country you are in. It carries nothing you wrote, no name, no email address and no other personal details. It stores nothing on your device, so it uses no cookie. We get an email saying that a tool was used, and that is all. Like any message your browser sends, it reaches our server from your IP address. We use that only to work out the country and we do not keep it.</li>
+    <li id="tool-signal"><b>A signal that a tool was used.</b> The first time you type, tick a box or press a button in one of the free tools, the page sends us one short message. It says which tool it was, which page you were on and which site you came from (its name only, such as google.com). Our host may add the country you are in. The message carries nothing you wrote, no name, no email address and no other personal details. It stores nothing on your device, so it uses no cookie. We get an email saying that a tool was used, and we keep a count. Like any message your browser sends, it arrives from your IP address. That is used for a moment to stop floods of requests. We do not store it and it is not in the email.</li>
     <li><b>Your email address</b>, only if you joined the waiting list before the app opened in December 2026. The list is closed now. We keep your address until you unsubscribe or ask us to delete it, and every email has an unsubscribe link.</li>
     <li><b>Any email you send us.</b> We keep it so we can reply.</li>
   </ul>
@@ -138,7 +138,7 @@
 
   <h2>Who else handles it</h2>
   <ul>
-    <li><b>Supabase</b> stores the app's database and handles sign-in. It also receives the signal that a free tool was used.</li>
+    <li><b>Supabase</b> stores the app's database and handles sign-in. It also receives the signal that a free tool was used, and like any host it may keep your IP address in its own short technical logs.</li>
     <li><b>Stripe</b> takes payments and keeps the records of them.</li>
     <li><b>Resend</b> delivers the sign-in emails and the Friday question, so it sees your email address. The Friday question quotes one short line you wrote, so that line passes through Resend and sits in your inbox like any email. You can turn the Friday question off on your year screen before it is sent, or from the foot of the email.</li>
     <li><b>Kit</b> (kit.com) stores the old waiting list. Kit is based in the United States.</li>
@@ -151,6 +151,7 @@
   <h2>How long we keep it</h2>
   <p><b>Your account:</b> until you delete it. The delete button on the app's account page removes your reflection, your plan and your account straight away. Stripe keeps its record of past payments, because the law requires businesses to keep those. If your 12 months end and you do not delete, what you wrote stays readable to you and we keep it until you ask us not to.</p>
   <p><b>The old waiting list:</b> until you unsubscribe or ask us to delete your address.</p>
+  <p><b>The record that a tool was used:</b> the time, the tool, the page, the site you came from and the country. It holds nothing that identifies a person, and we keep it for counting.</p>
 
   <h2>Your rights</h2>
   <p>You can have a copy of what we hold (the app's account page has a download button), ask us to correct it, or have it deleted. Write to <a href="mailto:hello@alignmentplan.com">hello@alignmentplan.com</a> and we will reply within a month. If you are unhappy with how we have handled it, you can complain to the Information Commissioner's Office at ico.org.uk.</p>
@@ -163,6 +164,6 @@
   <nav aria-label="Footer"><a href="../">Home</a><a href="../wheel-of-life/">Wheel of life</a><a href="../vision-board/">Vision board</a><a href="../reflection-questions/">Reflection questions</a><a href="../yearly-goals-template/">Goals template</a><a href="../year-planner/">Year planner 2027</a><a href="../bingo-card/">2027 bingo card</a><a href="../journal-prompts/">Journal prompts</a><a href="../life-audit/">Life audit</a><a href="../smart-goals/">SMART goals</a><a href="../habit-tracker/">Habit tracker</a><a href="../personal-values/">Personal values</a><a href="../dry-january/">Dry January 2027</a><a href="../year-compass-alternative/">YearCompass alternative</a><a href="../example/">An example year</a><a href="../guides/">Guides</a><a href="../privacy/">Privacy</a></nav>
   <nav class="foot-social" aria-label="Social"><span>Follow</span><a href="https://www.instagram.com/alignmentplan/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61598054038670" target="_blank" rel="noopener">Facebook</a></nav>
 </div></footer>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js" defer data-ping="https://htcnsximvkgsnngswilw.supabase.co/functions/v1/tool-ping"></script>
 </body>
 </html>

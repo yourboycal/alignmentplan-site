@@ -22,6 +22,11 @@ BRAND = "The Alignment Plan"
 TODAY = datetime.date.today().isoformat()
 ORG_ID = BASE + "#org"
 SITE_ID = BASE + "#site"
+# Our own profiles on other sites: a quiet line in the footer, and sameAs on the Organization so Google ties
+# them to the site. (name, address). The advert page (/start/) leaves them out on purpose: one way forward.
+SOCIAL = [("Instagram", "https://www.instagram.com/alignmentplan/"),
+          ("Facebook", "https://www.facebook.com/profile.php?id=61598054038670")]
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE, "sameAs": [u for _, u in SOCIAL]}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">')
@@ -193,7 +198,9 @@ def footer(rel, pages):
     return ('<footer class="gutter"><div class="wrap">\n'
             '  <p>{brand}. The free tools keep your scores and answers in your own browser.</p>\n'
             '  <nav aria-label="Footer">{links}{cookies}</nav>\n'
-            '</div></footer>\n{js}').format(brand=BRAND, links=links, cookies=cookie_link(), js=site_js(rel))
+            '  <nav class="foot-social" aria-label="Social"><span>Follow</span>{social}</nav>\n'
+            '</div></footer>\n{js}').format(brand=BRAND, links=links, cookies=cookie_link(), js=site_js(rel), social="".join(
+                '<a href="{u}" target="_blank" rel="noopener">{n}</a>'.format(u=esc(u), n=n) for n, u in SOCIAL))
 
 
 def landing_page(page, pages, body, url):
@@ -350,7 +357,7 @@ def graph(page, url, pages=()):
         trail.append((top["crumb"], BASE + top["slug"] + "/"))
     trail.append((page["crumb"], url))
     g = [
-        {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},
+        ORG,
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": page["title"], "description": page["description"],
          "isPartOf": {"@id": SITE_ID}, "inLanguage": "en-GB", "dateModified": TODAY},
@@ -457,7 +464,7 @@ def build_home(pages):
     body = body.replace("{{START_END}}", start_html("home", "foot", note="No card needed for the first sitting."))
     body = app_marks(body, "home").replace("{{APP}}", APP).replace("{{START}}", START)
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE},
+        ORG,
         {"@type": "WebSite", "@id": SITE_ID, "url": BASE, "name": BRAND, "publisher": {"@id": ORG_ID}, "inLanguage": "en-GB"},
         {"@type": "WebPage", "@id": BASE + "#page", "url": BASE, "name": meta["title"], "description": meta["description"],
          "isPartOf": {"@id": SITE_ID}, "inLanguage": "en-GB", "dateModified": TODAY},

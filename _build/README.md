@@ -75,6 +75,22 @@ The live site updates about a minute after the push. GitHub leaves out any folde
 - A guide's breadcrumb is Home / Guides / its own name, on the page and in the data Google reads.
 
 
+## The tool use signal
+
+Cal gets an email when someone uses a free tool. One setting switches it on: `endpoint` in `_build/ping.json` (the
+address of the `tool-ping` function, which the build session owns). Leave it empty and no page sends anything.
+
+- Every page of kind `tool` gets its slug on `<body data-tool="...">`. Part 2 of `assets/site.js` listens on `<main>`
+  and, the first time the visitor types, ticks, moves a slider or presses a button, sends one message with
+  `navigator.sendBeacon` (or `fetch` with `keepalive`): `{"tool": slug, "page": path, "ref": referring site's name or ""}`.
+  It is sent as plain text holding JSON, so the browser asks no question first.
+- Once per page load, held in a variable only. No cookie, no localStorage, no sessionStorage. Opening a page sends nothing.
+- Only alignmentplan.com sends. To test from a preview on this computer, build with a test address:
+  `AP_PING_TEST=https://... python3 _build/build.py` (http is allowed for localhost). Test, then rebuild without it.
+  Never commit or publish that output.
+- The function only accepts slugs it knows. When a tool page is added, send its slug to the build session.
+- The privacy page describes the signal. Never switch it on without that wording being live in the same publish.
+
 ## Adverts, the cookie banner and the Meta pixel
 
 One setting switches all of it on: `meta_pixel_id` in `_build/ads.json`. Leave it empty and the site has no cookie
@@ -84,7 +100,7 @@ the privacy page's "Cookies and adverts" section together. Never switch it on wi
 in the same publish.
 
 - `assets/site.js` is on every page. Part 1 copies `utm_` labels and `fbclid` from the page address onto links into
-  the app (nothing is stored). Part 2 runs only when the page was built with a pixel ID: it shows the banner, keeps
+  the app (nothing is stored). Part 2 is the tool use signal (see the next section). Part 3 runs only when the page was built with a pixel ID: it shows the banner, keeps
   the choice in the cookie `ap_consent` (`yes` or `no`, Domain=.alignmentplan.com, Path=/, SameSite=Lax, Secure,
   about six months) and loads Meta's pixel with PageView only after a yes. The app reads the same cookie.
 - The pixel only ever loads on alignmentplan.com and only with an all-digit ID, so a preview can never send Meta anything.

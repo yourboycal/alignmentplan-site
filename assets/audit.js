@@ -1,14 +1,15 @@
 /* The Alignment Plan: life audit worksheet.
-   Seven areas by default (the seven we use), or the standard eight. Scores run from 0 to 10.
+   The standard eight areas. Scores run from 0 to 10.
    For each area: a score, what is working, what is not, and one change.
    Kept in this browser with localStorage. Nothing is sent anywhere.
    If the wheel of life has been used on this device, the audit starts from its area names and scores.
 
    What is kept under ap-audit-v1:
      areas   the standard eight, in the shape the first version of this page saved
-     seven   the same list for the seven
-     set     "seven" or "eight": the set last on screen
-   An audit saved by the first version (eight areas, scores 1 to 10) has only "areas". It loads as the standard eight. */
+     seven   the same list for an older set of seven areas the page offered in late 2026
+     set     "seven" or "eight": the set last on screen (written, no longer read on load)
+   The page always opens on the eight. An audit typed under the older seven is kept and can still be
+   looked at ("Show my older audit"). */
 (function () {
   "use strict";
   var grid = document.getElementById("audit");
@@ -32,7 +33,9 @@
   var result = document.getElementById("a-result");
   var status = document.getElementById("save-status");
   var note = document.getElementById("a-note");
-  var setBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set]"));
+  var olderBox = document.getElementById("a-older");
+  var olderText = document.getElementById("a-older-text");
+  var olderBtn = document.getElementById("a-older-btn");
 
   function clamp(v) { v = Math.round(+v); if (!(v >= 0)) v = 0; if (v > 10) v = 10; return v; }
   function isSet(s) { return s === "seven" || s === "eight"; }
@@ -70,8 +73,8 @@
   var touched = { seven: !!areas.seven, eight: !!areas.eight };
   var seeded = { seven: false, eight: false };
   var cleared = false;
-  // Which set to show: the one last used here, else the one a saved audit is in, else the one the wheel is on, else the seven.
-  var active = isSet(raw.set) ? raw.set : (areas.eight ? "eight" : (areas.seven ? "seven" : (wheel.set || "seven")));
+  // The page always opens on the eight.
+  var active = "eight";
 
   // A set with nothing saved starts from the wheel's scores for the same set, if there are any.
   function ensure(set) {
@@ -99,8 +102,13 @@
 
   function build() {
     ensure(active);
-    setBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set") === active ? "true" : "false"); });
     if (note) note.hidden = !seeded[active];
+    // An audit typed under the older seven areas is not lost. Say so, and offer a way to look at it as it was.
+    if (olderBox) {
+      olderBox.hidden = !(active === "seven" || touched.seven);
+      olderText.textContent = active === "seven" ? "This is your older audit, with seven areas, as you wrote it." : "You have an older audit saved with a set of seven areas. It is kept as you wrote it.";
+      olderBtn.textContent = active === "seven" ? "Back to the eight areas" : "Show my older audit";
+    }
     grid.innerHTML = "";
     areas[active].forEach(function (a, i) {
       var card = el("div", "audit-card");
@@ -177,14 +185,10 @@
     }
   }
 
-  // Switching set keeps what you typed under the other one.
-  setBtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var set = b.getAttribute("data-set");
-      if (!isSet(set) || set === active) return;
-      active = set;
-      build(); summarise(); save();
-    });
+  // Switching to the older audit and back keeps what you typed under each.
+  if (olderBtn) olderBtn.addEventListener("click", function () {
+    active = active === "seven" ? "eight" : "seven";
+    build(); summarise(); save();
   });
 
   var blank = false;

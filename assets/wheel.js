@@ -2,15 +2,17 @@
    No account and no server. Scores are kept in this browser with localStorage.
    A wheel can also be shared as a link: the scores travel in the address.
 
-   Two sets of areas. "seven" is the default (the seven we use). "eight" is the standard eight.
-   Scores run from 0 to 10.
+   The wheel uses the standard eight areas. Scores run from 0 to 10.
+
+   For a few weeks in late 2026 the page opened on a different set of seven areas. Months saved with
+   those seven are kept and can still be looked at ("Show the older wheel"), and a link that carries
+   seven scores still opens as the seven. Nobody is offered the seven any more.
 
    What is kept under ap-wheel-v1:
      labels, draft, entries   the standard eight, in exactly the shape the first version of this page saved
-     set                      "seven" or "eight": the set last on screen
-     seven                    { labels, draft, entries } for the seven
-   Data saved by the first version (eight areas, scores 1 to 10) has no "set" and no "seven".
-   It loads as the standard eight. audit.js and board.js read this key too, so keep the shape. */
+     set                      "seven" or "eight": the set last on screen (written, no longer read on load)
+     seven                    { labels, draft, entries } for the older seven, left as it was
+   audit.js and board.js read this key too, so keep the shape. */
 (function () {
   "use strict";
   var KEY = "ap-wheel-v1";
@@ -18,7 +20,6 @@
     seven: ["How you live", "Health", "Progress", "People", "Safety", "Belonging", "The future"],
     eight: ["Career", "Money", "Health", "Family and friends", "Love", "Personal growth", "Fun", "Home"]
   };
-  var SET_NAMES = { seven: "The seven we use", eight: "The standard eight" };
   var NS = "http://www.w3.org/2000/svg";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -33,7 +34,7 @@
   var savedOther = document.getElementById("saved-other");
   var editGrid = document.getElementById("edit-grid");
   var legendThen = document.getElementById("legend-then");
-  var setBtns = Array.prototype.slice.call(document.querySelectorAll("[data-set]"));
+  var olderBtn = document.getElementById("older-set");
 
   function clamp(v) { v = Math.round(+v); if (!(v >= 0)) v = 0; if (v > 10) v = 10; return v; }
   function fives(n) { var a = []; for (var i = 0; i < n; i++) a.push(5); return a; }
@@ -71,13 +72,11 @@
       seven: { labels: cleanLabels(seven.labels, "seven"), draft: cleanScores(seven.draft, 7), entries: cleanEntries(seven.entries, 7) },
       eight: { labels: cleanLabels(raw.labels, "eight"), draft: cleanScores(raw.draft, 8), entries: cleanEntries(raw.entries, 8) }
     };
-    var set = raw.set === "seven" || raw.set === "eight" ? raw.set : null;
-    // No "set" but eight saved names: this was saved by the first version of the page. Carry on with the eight.
-    if (!set) set = ((Array.isArray(raw.labels) && raw.labels.length === 8) || d.eight.draft || d.eight.entries.length) ? "eight" : "seven";
-    return { data: d, set: set };
+    // The page always opens on the eight, whatever was on screen last time.
+    return { data: d, set: "eight" };
   }
 
-  // A link carries seven scores (the seven) or eight scores (the standard eight).
+  // A link carries eight scores. An older link carries seven, and still opens as the seven.
   function readLink() {
     var m = /[#&]w=([0-9-]+)/.exec(window.location.hash || "");
     if (!m) return null;
@@ -138,7 +137,7 @@
 
   function draw() {
     var cx = 220, cy = 200, R = 112, font = 16, lh = 18;
-    var n = labels.length; // seven spokes or eight
+    var n = labels.length; // eight spokes (seven when an older wheel is on screen)
     svg.setAttribute("viewBox", "0 0 440 400");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     function pt(i, v) {
@@ -243,7 +242,7 @@
 
   function refreshSaved() {
     var entries = data[active].entries;
-    var elsewhere = data[other(active)].entries.length;
+    var older = data.seven.entries.length;
     var thisMonth = monthId(new Date());
     entries.sort(function (a, b) { return a.id < b.id ? 1 : -1; });
     compareSel.innerHTML = "";
@@ -255,21 +254,25 @@
     });
     if (compareId && !entryById(compareId)) compareId = null;
     compareSel.value = compareId || "";
-    savedBox.hidden = entries.length + elsewhere === 0;
+    savedBox.hidden = entries.length + older === 0 && active === "eight";
     if (compareRow) compareRow.hidden = entries.length === 0;
-    // Months saved under the other set are not lost. Say where they are.
+    // Months saved with the older seven areas are not lost. Say so, and offer a way to look at them as they were.
     if (savedOther) {
-      savedOther.hidden = !(entries.length === 0 && elsewhere > 0);
-      savedOther.textContent = savedOther.hidden ? "" : "Your saved months are under \"" + SET_NAMES[other(active)] + "\". Switch back to compare them.";
+      var msg = "";
+      if (active === "seven") msg = "This is an older wheel with seven areas. " + (older ? "Your saved months are shown as you scored them." : "It is shown as it was scored.");
+      else if (older) msg = "You have " + older + (older === 1 ? " month" : " months") + " saved with an older set of seven areas. " + (older === 1 ? "It is" : "They are") + " kept as you scored " + (older === 1 ? "it" : "them") + ".";
+      savedOther.hidden = !msg;
+      savedOther.textContent = msg;
+    }
+    if (olderBtn) {
+      olderBtn.hidden = !(active === "seven" || older > 0);
+      olderBtn.textContent = active === "seven" ? "Back to the eight areas" : "Show the older wheel";
     }
     legendThen.hidden = !compareId;
     if (compareId) legendThen.textContent = monthName(compareId);
   }
 
-  function syncSet() {
-    setBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set") === active ? "true" : "false"); });
-  }
-  function renderAll() { syncSet(); buildSliders(); buildEdit(); refreshSaved(); draw(); summarise(); }
+  function renderAll() { buildSliders(); buildEdit(); refreshSaved(); draw(); summarise(); }
 
   function setActive(set) {
     if (set === active || !SETS[set]) return;
@@ -280,9 +283,7 @@
     persist();
     renderAll();
   }
-  setBtns.forEach(function (b) {
-    b.addEventListener("click", function () { setActive(b.getAttribute("data-set")); });
-  });
+  if (olderBtn) olderBtn.addEventListener("click", function () { setActive(other(active)); });
 
   document.getElementById("save").addEventListener("click", function () {
     var id = monthId(new Date());

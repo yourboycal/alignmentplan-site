@@ -1,9 +1,9 @@
 /* Home page: draws the life wheels in the product screens and wires the sliders under the big one.
-   Seven areas, scored 0 to 10. They are the seven the method uses (see method/alignment-method.md). */
+   Eight areas, scored 0 to 10. They are the standard eight the method uses (see method/alignment-method.md). */
 (function () {
-  var areas = ["How you live", "Health", "Progress", "People", "Safety", "Belonging", "The future"];
-  var DEC = [6, 4, 5, 7, 7, 6, 5];
-  var NOW = [6, 6, 6, 7, 7, 7, 5];
+  var areas = ["Career", "Money", "Health", "Family and friends", "Love", "Personal growth", "Fun", "Home"];
+  var DEC = [5, 5, 4, 7, 6, 5, 6, 6];
+  var NOW = [6, 5, 6, 7, 6, 6, 7, 6];
   var now = NOW;
   var NS = "http://www.w3.org/2000/svg";
 
@@ -30,7 +30,13 @@
       if (!fontSize) return;
       var lp = pt(i, labelR);
       var anchor = Math.abs(lp[0] - cx) < 10 ? "middle" : (lp[0] < cx ? "end" : "start");
-      svg.appendChild(el("text", { x: lp[0], y: lp[1] + fontSize * 0.35, "text-anchor": anchor, "font-size": fontSize, "class": "wh-label" }, name));
+      /* A long name goes on two lines so it stays inside the picture. */
+      var lines = [name], sp = name.length > 12 ? name.lastIndexOf(" ") : -1;
+      if (sp > 0) { var mid = name.length / 2, best = -1; for (var c = 0; c < name.length; c++) if (name.charAt(c) === " " && (best < 0 || Math.abs(c - mid) < Math.abs(best - mid))) best = c; lines = [name.slice(0, best), name.slice(best + 1)]; }
+      var lh = fontSize * 1.12;
+      var t = el("text", { x: lp[0], y: lp[1] + fontSize * 0.35 - (lines.length - 1) * lh / 2, "text-anchor": anchor, "font-size": fontSize, "class": "wh-label" });
+      lines.forEach(function (line, k) { t.appendChild(el("tspan", { x: lp[0], dy: k ? lh : 0 }, line)); });
+      svg.appendChild(t);
     });
     svg.appendChild(el("polygon", { points: poly(dec), "class": "wh-dec" }));
     var nowPoly = el("polygon", { points: poly(now), "class": "wh-now" });

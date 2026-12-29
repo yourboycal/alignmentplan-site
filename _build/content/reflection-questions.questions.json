@@ -229,37 +229,41 @@
   },
   "questions": [
    [
-    "How you live: how satisfied are you right now?",
-    "Your home, comforts, what you can afford."
+    "Career: how satisfied are you right now?",
+    "Your work, paid or not."
+   ],
+   [
+    "Money: how satisfied are you right now?",
+    "What comes in, what goes out, what's saved."
    ],
    [
     "Health: how satisfied are you right now?",
     "Body and mind."
    ],
    [
-    "Progress: how satisfied are you right now?",
-    "Work, and anything else you're building."
+    "Family and friends: how satisfied are you right now?",
+    "The people closest to you."
    ],
    [
-    "People: how satisfied are you right now?",
-    "Partner, family, close friends."
+    "Love: how satisfied are you right now?",
+    "A partner, or how you feel about not having one."
    ],
    [
-    "Safety: how satisfied are you right now?",
-    "At home, at work, day to day."
+    "Personal growth: how satisfied are you right now?",
+    "Learning, and getting better at something."
    ],
    [
-    "Belonging: how satisfied are you right now?",
-    "A team, a club, a group of friends."
+    "Fun: how satisfied are you right now?",
+    "Hobbies, play, rest and time off."
    ],
    [
-    "The future: how satisfied are you right now?",
-    "Money, work and health, looking ahead."
+    "Home: how satisfied are you right now?",
+    "Where you live, and how it feels."
    ]
   ],
   "closing": [
    "And your life as a whole, 0 to 10?",
-   "One overall score, asked separately. It's not an average of the seven."
+   "One overall score, asked separately. It's not an average of the eight."
   ]
  }
 ]

@@ -135,12 +135,14 @@
   <p><b>If you say yes</b>, and only then:</p>
   <ul>
     <li>Meta's pixel loads on this site and in the app. It sets Meta's own cookies (<code>_fbp</code> and <code>_fbc</code>) and tells Meta that you viewed a page.</li>
-    <li>The app tells Meta when you start your reflection and when you pay. With those two messages we send a scrambled (hashed) copy of your email address and of your account number, your IP address, your browser type, Meta's cookie and click IDs, and for a payment the amount paid. Meta uses these to match the message to the advert you saw.</li>
+    <li>The app tells Meta three things: when you write your first answer, when you start your free days, and when you pay. The first message says only that an answer was written, never what it says.</li>
+    <li>With each of those messages we send a scrambled (hashed) copy of your email address and of your account number, your IP address, your browser type, Meta's cookie and click IDs, the app page it happened on, and for the free days and the payment the price. Meta uses these to match the message to the advert you saw.</li>
+    <li>If you start your free days after saying yes, we keep those browser details with our payment provider, Stripe, so that the payment at the end of the free days can be reported too.</li>
     <li>Meta uses this to report to us which adverts led to a start or a sale, and to show our adverts to people likely to find them useful. Meta handles what it receives under its own privacy policy and may process it outside the UK.</li>
   </ul>
   <p><b>What Meta never gets:</b> anything you write in your reflection or your plan, and your scores.</p>
   <p><b>If you say no</b>, or do not answer, none of this happens. Nothing from Meta loads, and the app sends Meta nothing about you. The site and the app work the same either way.</p>
-  <p><b>To change your mind</b>, press "Cookie settings" at the foot of any page and choose again. Saying no stops it straight away and removes Meta's cookies from this site and the app.</p>
+  <p><b>To change your mind</b>, press "Cookie settings" at the foot of any page and choose again. Saying no stops it straight away and removes Meta's cookies from this site and the app. If you had already started your free days, it also deletes the browser details we kept, and your payment is not reported to Meta.</p>
   <p><b>Our own counting.</b> The link in an advert carries labels that say which advert it was (for example <code>utm_source</code>). If you open an account, the app keeps those labels with it in our own database, so we can count how many people each advert brought. This is not sent to Meta and does not use a cookie.</p>
 
   <h2>Bringing your free answers into an account</h2>
@@ -156,7 +158,7 @@
   <h2>Who else handles it</h2>
   <ul>
     <li><b>Supabase</b> stores the app's database and handles sign-in. It also receives the signal that a free tool was used, and like any host it may keep your IP address in its own short technical logs.</li>
-    <li><b>Stripe</b> keeps your card, takes the payment and keeps the record of it.</li>
+    <li><b>Stripe</b> keeps your card, takes the payment and keeps the record of it. If you said yes to Meta's cookie before starting your free days, it also holds the browser details described under <a href="#cookies">Cookies and adverts</a>.</li>
     <li><b>Resend</b> delivers the sign-in emails and the Friday question, so it sees your email address. The Friday question quotes one short line you wrote, so that line passes through Resend and sits in your inbox like any email. You can turn the Friday question off on your year screen before it is sent, or from the foot of the email.</li>
     <li><b>Kit</b> (kit.com) stores the old waiting list. Kit is based in the United States.</li>
     <li><b>Our inbox.</b> Email you send us is forwarded by Cloudflare to a mailbox hosted by Microsoft.</li>

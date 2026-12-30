@@ -57,7 +57,7 @@
     "@id": "https://alignmentplan.com/#site"
    },
    "inLanguage": "en-GB",
-   "dateModified": "2026-12-29"
+   "dateModified": "2026-12-30"
   },
   {
    "@type": "BreadcrumbList",
@@ -183,6 +183,12 @@
 <style>
 /* Wheel of life page only. Lets the hidden attribute win over the grid and flex rows in the side column. */
 .wheel-side [hidden] { display: none !important; }
+/* The step from the scores into the app. Shown once a wheel has been scored (wheel.js). */
+.wheel-next { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 20px; display: grid; gap: 10px; justify-items: start; }
+.wheel-next b { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.wheel-next p { font-size: 15px; line-height: 1.5; }
+.wheel-next .btn { background: var(--paper); color: var(--ink); margin-top: 4px; }
+.wheel-next .small { font-size: 13px; opacity: 0.8; }
 </style>
 <section class="page-head gutter"><div class="wrap">
   <h1>Wheel of Life: a free online assessment</h1>
@@ -213,6 +219,12 @@
           <button class="btn btn-ghost" id="print-blank" type="button">Print a blank wheel</button>
         </div>
         <p class="toast" id="toast" role="status"></p>
+        <div class="wheel-next no-print" id="wheel-next" hidden>
+          <b id="wheel-next-head"></b>
+          <p>The Alignment Plan walks you through your year, helps you choose one main goal and gives you a step for every month. Free for 3 days. Then £29 for the year.</p>
+          <a class="btn" href="https://app.alignmentplan.com/?utm_source=alignmentplan.com&amp;utm_medium=site&amp;utm_campaign=wheel-of-life&amp;utm_content=tool">Start your 3 free days</a>
+          <p class="small">Card needed. Nothing taken today. Never renews.</p>
+        </div>
         <p class="note no-print">Small moves from one month to the next mean little. A single score is partly noise.</p>
         <div class="saved" id="saved" hidden>
           <div class="saved-row" id="compare-row"><label class="lbl" for="compare">Compare this month with</label><select id="compare"></select></div>

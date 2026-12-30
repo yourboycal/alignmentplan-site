@@ -49,6 +49,8 @@ a { color: inherit; }
 .page-head .wrap { display: grid; gap: 14px; }
 .page-head h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 500; max-width: 20ch; }
 .page-head .lede { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; max-width: 60ch; color: var(--ink-2); }
+.byline { font-size: 14px; color: var(--ink-2); margin: 0 0 14px; }
+.byline a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; }
 .facts span { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); }
 

@@ -26,7 +26,15 @@ SITE_ID = BASE + "#site"
 # them to the site. (name, address). The advert page (/start/) leaves them out on purpose: one way forward.
 SOCIAL = [("Instagram", "https://www.instagram.com/alignmentplan/"),
           ("Facebook", "https://www.facebook.com/profile.php?id=61598054038670")]
-ORG = {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "url": BASE, "sameAs": [u for _, u in SOCIAL]}
+# Who is behind the site. The About page says it in words; this says it to search engines. AUTHOR is the named person
+# on every guide (the byline under the heading, and "author" in the Article data). COMPANY is the legal owner.
+AUTHOR = "Callum Matthews"
+AUTHOR_ID = BASE + "about/#author"
+COMPANY = "Calco Studios Ltd"
+PERSON = {"@type": "Person", "@id": AUTHOR_ID, "name": AUTHOR, "url": BASE + "about/", "jobTitle": "Founder",
+          "worksFor": {"@id": ORG_ID}}
+ORG = {"@type": "Organization", "@id": ORG_ID, "name": BRAND, "legalName": COMPANY, "url": BASE,
+       "founder": {"@id": AUTHOR_ID}, "sameAs": [u for _, u in SOCIAL]}
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">')
@@ -91,7 +99,7 @@ problems = []
 
 def aside(p):
     """Pages that are not tools or guides: the privacy page and the two sign-up steps. Kept off the tool cards."""
-    return p.get("kind") in ("legal", "step", "landing", "example")
+    return p.get("kind") in ("legal", "step", "landing", "example", "about")
 
 
 def step(p):
@@ -218,12 +226,12 @@ def nav(rel, current, pages, name=None):
 
 def footer(rel, pages):
     links = '<a href="{rel}">Home</a>'.format(rel=rel) + "".join(
-        '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") in ("legal", "example"))
+        '<a href="{rel}{slug}/">{name}</a>'.format(rel=rel, slug=p["slug"], name=esc(p["nav"])) for p in pages if listed(p) or hub(p) or p.get("kind") in ("legal", "example", "about"))
     return ('<footer class="gutter"><div class="wrap">\n'
-            '  <p>{brand}. The free tools keep your scores and answers in your own browser.</p>\n'
+            '  <p>{brand} is run by {company}. The free tools keep your scores and answers in your own browser.</p>\n'
             '  <nav aria-label="Footer">{links}{cookies}</nav>\n'
             '  <nav class="foot-social" aria-label="Social"><span>Follow</span>{social}</nav>\n'
-            '</div></footer>\n{js}').format(brand=BRAND, links=links, cookies=cookie_link(), js=site_js(rel), social="".join(
+            '</div></footer>\n{js}').format(brand=BRAND, company=COMPANY, links=links, cookies=cookie_link(), js=site_js(rel), social="".join(
                 '<a href="{u}" target="_blank" rel="noopener">{n}</a>'.format(u=esc(u), n=n) for n, u in SOCIAL))
 
 
@@ -420,6 +428,21 @@ def questions_html(parts, rel="../", open_parts=None, page="reflection-questions
     return "\n\n".join(out), shown
 
 
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return "{} {} {}".format(d.day, d.strftime("%B"), d.year)
+
+
+def byline(body, page, rel):
+    """One line under a guide's opening: who wrote it and when it first went up. It links to the About page.
+    It goes just before the row of facts in the page head, or after the lede when a guide has no such row."""
+    line = '<p class="byline">By <a href="{rel}about/">{a}</a>{when}</p>\n  '.format(
+        rel=rel, a=esc(AUTHOR), when=" · Published " + long_date(page["published"]) if page.get("published") else "")
+    if '<div class="facts">' in body:
+        return body.replace('<div class="facts">', line + '<div class="facts">', 1)
+    return re.sub(r'(<p class="lede">.*?</p>\n)', lambda m: m.group(1) + "  " + line.rstrip() + "\n", body, count=1, flags=re.S)
+
+
 def graph(page, url, pages=()):
     trail = [("Home", BASE)]
     top = guides_page(pages)
@@ -448,7 +471,11 @@ def graph(page, url, pages=()):
         g.append({"@type": "Article", "headline": page.get("headline", page["og_title"]), "description": page["description"],
                   "mainEntityOfPage": {"@id": url + "#page"}, "image": BASE + "og/" + page["slug"] + ".png",
                   "datePublished": page.get("published", TODAY), "dateModified": TODAY, "inLanguage": "en-GB",
-                  "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}})
+                  "author": {"@id": AUTHOR_ID}, "publisher": {"@id": ORG_ID}})
+        g.append(PERSON)
+    if page.get("kind") == "about":
+        g[2]["@type"] = "AboutPage"
+        g.append(PERSON)
     if page.get("faq"):
         g.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in page["faq"]]})
@@ -488,6 +515,8 @@ def build_page(page, pages):
         qhtml, n = questions_html(parts, rel, page.get("open_parts"), page["slug"])
         body = body.replace("{{QUESTIONS}}", qhtml)
         page["question_count"] = n
+    if page.get("kind") == "guide":
+        body = byline(body, page, rel)
     top = guides_page(pages)
     mid = '<a href="{rel}{s}/">{n}</a> / '.format(rel=rel, s=top["slug"], n=esc(top["crumb"])) if page.get("kind") == "guide" and top else ""
     crumbs = ('<div class="crumbs gutter"><div class="wrap"><a href="{rel}">Home</a> / {mid}{c}</div></div>').format(rel=rel, mid=mid, c=esc(page["crumb"]))

@@ -238,6 +238,21 @@
     var b = document.createElement("b"); b.textContent = head;
     var p = document.createElement("p"); p.textContent = body;
     resultBox.appendChild(b); resultBox.appendChild(p);
+    nextStep(low, low2, order, gap);
+  }
+
+  // The step into the app, under the result. It waits for a wheel the visitor has scored: not the even
+  // wheel the page opens on, and not somebody else's wheel opened from a link.
+  function nextStep(low, low2, order, gap) {
+    var box = document.getElementById("wheel-next");
+    if (!box) return;
+    box.hidden = gap === 0 || !own[active];
+    if (box.hidden) return;
+    var ties = order.filter(function (o) { return o.v === low.v; }).length;
+    var lead = ties === 1 ? labels[low.i] + " came out lowest."
+      : ties === 2 ? labels[low.i] + " and " + labels[low2.i] + " came out lowest."
+      : "A few areas came out low.";
+    document.getElementById("wheel-next-head").textContent = lead + " Turn that into a plan for 2027.";
   }
 
   function refreshSaved() {

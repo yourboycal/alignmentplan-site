@@ -1,4 +1,13 @@
 {"slug": "life-audit", "nav": "Life audit", "in_nav": false, "order": 8, "kind": "tool", "app_name": "Life audit worksheet", "script": "audit.js", "crumb": "Life audit", "tag": "15 minutes", "title": "Life audit: free worksheet and template (15 minutes)", "description": "How to do a life audit in 15 minutes. A free worksheet: score eight areas from 0 to 10, note what works and what does not, pick one change. Printable PDF.", "og_title": "Life audit worksheet", "og_sub": "Eight areas. What works, what does not, one change.", "card_sub": "Score eight areas from 0 to 10, note what is working and what is not, and choose one change for each.", "related": ["wheel-of-life", "yearly-goals-template"], "faq": [["What is a life audit?", "A life audit is a structured review of your whole life in one sitting. You go through each area, such as work, money, health and relationships, score it, and note what is working, what is not and what you would change."], ["How do you do a life audit?", "Set aside fifteen quiet minutes. Score each life area from 0 to 10, write one line on what is working and one on what is not, then choose one small change for each. Finish by picking a single change to do first."], ["How do you score a life audit?", "Give each area a score from 0 to 10 for how satisfied you are with it. 0 means not at all satisfied and 10 means completely satisfied. Score how you feel about the area, not how well you are doing on paper."], ["What are the categories in a life audit?", "This worksheet uses the usual eight: career, money, health, family and friends, love, personal growth, fun and home. Some audits add faith or creativity. If you have renamed the areas on the wheel of life on this site, the worksheet uses your names."], ["How long does a life audit take?", "About fifteen minutes with this worksheet if you write one line in each box. Give it half an hour if you want to work through the three questions for each area further down the page."], ["How often should you do a life audit?", "Twice a year suits most people: once at the turn of the year and once in the summer. A five minute wheel of life once a quarter keeps track in between."], ["Is this life audit worksheet free?", "Yes. It is free, needs no sign-up and works in your browser. You can print it with your answers, print a blank worksheet to fill in by hand, or save either as a PDF."], ["What is the difference between a life audit and the wheel of life?", "Both look at the same areas of life. The wheel of life gives each area a score and shows the result as a picture, which makes it quick to repeat. A life audit also asks what is working, what is not and what you will change."], ["Is my life audit private?", "Yes. What you type is stored in your own browser on this device and is not sent to us or anyone else. Clearing your browsing data removes it, so print it or save a PDF if you want to keep it."]]}
+<style>
+/* Life audit page only. The step from the audit into the app, shown once someone has worked on their own audit (audit.js). */
+.audit-next { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 20px; display: grid; gap: 10px; justify-items: start; margin-top: 16px; }
+.audit-next[hidden] { display: none; }
+.audit-next b { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.audit-next p { font-size: 15px; line-height: 1.5; }
+.audit-next .btn { background: var(--paper); color: var(--ink); margin-top: 4px; }
+.audit-next .small { font-size: 13px; opacity: 0.8; }
+</style>
 <section class="page-head gutter"><div class="wrap">
   <h1>Life audit: a free worksheet and template</h1>
   <p class="lede">A life audit is an honest look at every part of your life at once. Score eight areas from 0 to 10, note what is working and what is not, and choose one change for each. It takes about fifteen minutes, and you can print it as a worksheet.</p>
@@ -12,6 +21,12 @@
     <p class="note no-print" id="a-older" hidden style="margin-bottom:14px;"><span id="a-older-text"></span> <button class="linkish" id="a-older-btn" type="button"></button></p>
     <div class="audit-grid" id="audit"></div>
     <div class="audit-result" id="a-result" aria-live="polite"></div>
+    <div class="audit-next no-print" id="a-next" hidden>
+      <b id="a-next-head"></b>
+      <p>The Alignment Plan walks you through your year, helps you choose one main goal and gives you a step for every month. Free for 3 days. Then £29 for the year.</p>
+      <a class="btn" href="{{APP:tool}}">{{START}}</a>
+      <p class="small">Card needed. Nothing taken today. Never renews.</p>
+    </div>
     <div class="tool-foot">
       <div class="actions">
         <button class="btn btn-green" id="print" type="button">Print or save as PDF</button>

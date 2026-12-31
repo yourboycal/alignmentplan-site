@@ -61,7 +61,7 @@
     "@id": "https://alignmentplan.com/#site"
    },
    "inLanguage": "en-GB",
-   "dateModified": "2026-12-29"
+   "dateModified": "2026-12-31"
   },
   {
    "@type": "BreadcrumbList",
@@ -184,6 +184,15 @@
 </div></div>
 <div class="crumbs gutter"><div class="wrap"><a href="../">Home</a> / Life audit</div></div>
 <main>
+<style>
+/* Life audit page only. The step from the audit into the app, shown once someone has worked on their own audit (audit.js). */
+.audit-next { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 20px; display: grid; gap: 10px; justify-items: start; margin-top: 16px; }
+.audit-next[hidden] { display: none; }
+.audit-next b { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.audit-next p { font-size: 15px; line-height: 1.5; }
+.audit-next .btn { background: var(--paper); color: var(--ink); margin-top: 4px; }
+.audit-next .small { font-size: 13px; opacity: 0.8; }
+</style>
 <section class="page-head gutter"><div class="wrap">
   <h1>Life audit: a free worksheet and template</h1>
   <p class="lede">A life audit is an honest look at every part of your life at once. Score eight areas from 0 to 10, note what is working and what is not, and choose one change for each. It takes about fifteen minutes, and you can print it as a worksheet.</p>
@@ -197,6 +206,12 @@
     <p class="note no-print" id="a-older" hidden style="margin-bottom:14px;"><span id="a-older-text"></span> <button class="linkish" id="a-older-btn" type="button"></button></p>
     <div class="audit-grid" id="audit"></div>
     <div class="audit-result" id="a-result" aria-live="polite"></div>
+    <div class="audit-next no-print" id="a-next" hidden>
+      <b id="a-next-head"></b>
+      <p>The Alignment Plan walks you through your year, helps you choose one main goal and gives you a step for every month. Free for 3 days. Then £29 for the year.</p>
+      <a class="btn" href="https://app.alignmentplan.com/?utm_source=alignmentplan.com&amp;utm_medium=site&amp;utm_campaign=life-audit&amp;utm_content=tool">Start your 3 free days</a>
+      <p class="small">Card needed. Nothing taken today. Never renews.</p>
+    </div>
     <div class="tool-foot">
       <div class="actions">
         <button class="btn btn-green" id="print" type="button">Print or save as PDF</button>

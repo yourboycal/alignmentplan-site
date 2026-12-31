@@ -183,6 +183,21 @@
       });
       top.appendChild(ol); result.appendChild(top);
     }
+    nextStep(order, gap, written);
+  }
+
+  // The step into the app, under the result. It waits until the visitor has worked on this audit:
+  // moved a score or typed here, or written at least one change on an earlier visit.
+  function nextStep(order, gap, written) {
+    var box = document.getElementById("a-next");
+    if (!box) return;
+    box.hidden = gap === 0 || !(written || touched[active]);
+    if (box.hidden) return;
+    var low = order[0], ties = order.filter(function (o) { return o.a.s === low.a.s; }).length;
+    var lead = ties === 1 ? label(low.i) + " came out lowest."
+      : ties === 2 ? label(low.i) + " and " + label(order[1].i) + " came out lowest."
+      : "A few areas came out low.";
+    document.getElementById("a-next-head").textContent = lead + " Turn one change into a plan for 2027.";
   }
 
   // Switching to the older audit and back keeps what you typed under each.
